@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2023 香港大灣盃初一初賽 · 逐題解說</title>
+<style>
+:root{--navy:#0f2a52;--teal:#0d9488;--orange:#f97316;--yellow:#fef08a;--ink:#1e293b;--mut:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 20px 0}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 12px;color:#bfdbfe;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{background:transparent;color:#dbeafe;border:1px solid #3b5b8c;border-bottom:none;border-radius:10px 10px 0 0;padding:10px 26px;font-size:19px;font-weight:700;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--navy)}
+main{padding:16px;max-width:1500px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.pill{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700}
+.techbig{display:inline-block;background:var(--orange);color:#fff;border-radius:10px;padding:8px 18px;font-size:20px;font-weight:800;box-shadow:0 2px 6px rgba(249,115,22,.45)}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:17px;font-weight:700;cursor:pointer}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+/* 解說 layout */
+.watch{display:flex;gap:14px;align-items:flex-start}
+#pdfPanel{flex:0 0 42%;min-width:280px}
+#pdfPanel.wide{flex-basis:60%}
+#pdfPanel.hide{display:none}
+#pdfFrame{width:100%;height:72vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.watchMain{flex:1;min-width:300px}
+video{width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.qstrip{display:flex;gap:8px;overflow-x:auto;padding:10px 4px;position:sticky;top:0;background:var(--bg);z-index:6;scrollbar-width:thin}
+.qstrip button{flex:0 0 auto;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:16px;font-weight:700;white-space:nowrap}
+.qstrip button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.qstrip .sec{font-size:12px;opacity:.75;font-weight:400}
+
+.hl{background:linear-gradient(transparent 55%,var(--yellow) 55%);padding:0 2px}
+.fbox{background:#fef9c3;border:2px solid var(--orange);border-radius:12px;padding:12px 16px;margin-top:12px}
+.fbox h3{margin:0 0 6px;color:var(--navy)}
+/* 技巧重點 */
+.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:16px}
+.fam .card{border-top:6px solid var(--teal)}
+.fam h3{margin:0 0 4px;color:var(--navy)}
+.techgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.techgrid .card{cursor:pointer;padding:0;overflow:hidden}
+.thead{color:#fff;padding:10px 14px;font-weight:700;font-size:17px}
+.tbody{padding:12px 14px}
+.fbig{background:#fef9c3;border:2px solid var(--orange);border-radius:10px;padding:10px 12px;font-size:21px;font-weight:700;color:var(--navy);margin:8px 0}
+.trap{background:#fee2e2;border-radius:8px;padding:6px 10px;font-size:15px;margin-top:8px}
+.techgrid .card:hover{border-color:var(--orange)}
+.techgrid h3{margin:6px 0;color:var(--navy);font-size:20px}
+.kv{font-size:16px}.kv b{color:var(--teal)}
+/* 小測 */
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.qnav button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.qnav button.on{border-color:var(--orange);background:#fff7ed}
+.qnav button.ok{background:#dcfce7;border-color:#16a34a}
+.qnav button.bad{background:#fee2e2;border-color:#dc2626}
+.qnav button.master{box-shadow:inset 0 0 0 2px #16a34a}
+input.ans{font-size:20px;padding:10px 14px;border:2px solid var(--navy);border-radius:10px;width:min(420px,100%)}
+.fb{border-radius:10px;padding:12px 16px;margin-top:12px;display:none}
+.fb.ok{display:block;background:#dcfce7;border:1px solid #16a34a}
+.fb.bad{display:block;background:#fee2e2;border:1px solid #dc2626}
+.fb.warn{display:block;background:#fef9c3;border:1px solid var(--orange)}
+.steps{margin-top:12px;display:none}
+.steps.on{display:block}
+.scorebar{font-size:17px;color:var(--navy);font-weight:700}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:20px}
+@media(max-width:860px){.watch{flex-direction:column}#pdfPanel{flex:none;width:100%}#pdfFrame{height:52vh}}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:15px;margin-bottom:4px"><a href="../" style="color:#fdba74;text-decoration:none;font-weight:700">← omath 主頁</a></div>
+<h1>2023 香港大灣盃 · 初一初賽數學</h1>
+<p>逐題廣東話解說 · 每題講明奧數技巧 · 片尾公式重溫（甲部 Q1–10 每題 4 分；乙部 Q11–20 每題 6 分；滿分 100）</p>
+<nav>
+<button id="tabBtn-watch" class="on" onclick="showTab('watch')">解說</button>
+<button id="tabBtn-tech" onclick="showTab('tech')">技巧重點</button>
+<button id="tabBtn-quiz" onclick="showTab('quiz')">小測</button>
+<button id="tabBtn-wrong" onclick="showTab('wrong')">錯題本</button>
+</nav>
+</header>
+<main>
+<!-- 解說 -->
+<section id="tab-watch" class="tab on">
+<div class="watch">
+<div id="pdfPanel" class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<b>原卷 PDF</b>
+<span>
+<button class="btn sec" onclick="pdfWide()">放大</button>
+<button class="btn sec" onclick="pdfToggle(false)">收起試卷</button>
+</span></div>
+<iframe id="pdfFrame" src="paper.pdf#page=1" title="原卷 PDF"></iframe>
+<p style="font-size:14px;color:var(--mut)">揀題目嗰陣會自動跳去試卷相應頁面。手機上 PDF 可能要㩒入去先睇到。</p>
+</div>
+<div class="watchMain">
+<div class="qstrip" id="qstrip"></div>
+<div id="pdfShowRow" style="display:none;margin-bottom:10px"><button class="btn sec" onclick="pdfToggle(true)">展開試卷 PDF</button></div>
+<h2 id="vTitle" style="margin:0 0 6px"></h2>
+<div><span class="pill" id="vTech"></span> <span id="vSec" style="color:var(--mut)"></span></div>
+<video id="player" controls preload="metadata" playsinline></video>
+<div class="controls">
+<button class="btn sec" onclick="step(-1)">上一題</button>
+<button class="btn" onclick="step(1)">下一題</button>
+<label style="font-size:16px"><input type="checkbox" id="autoNext" checked> 播完自動下一題</label>
+<button class="btn sec" onclick="goQuiz()">去小測做呢題</button>
+</div>
+<div class="fbox"><h3>片尾公式重溫（要記嘅公式）</h3><div id="vFormulas"></div></div>
+<div class="card" style="margin-top:12px"><b>題目：</b><span id="vQtext"></span><br><b>易錯位：</b><span id="vTip"></span></div>
+
+</div>
+</div>
+</section>
+<!-- 技巧重點 -->
+<section id="tab-tech" class="tab">
+<h2>技巧地圖（6 大類）</h2>
+<div class="fam" id="famGrid"></div>
+<h2>逐題技巧卡（㩒卡跳去睇片）</h2>
+<div class="techgrid" id="techGrid"></div>
+<div class="fbox" style="margin-top:16px"><h3>⚠ 第 9 題提提你</h3>
+題目寫「互餘」（∠A+∠B=90°），按定義 ∠A=27°；但官方解析用咗 180°（互補）計到 54°，同題目文字唔一致。溫習記啱定義：<span class="hl">互餘 90°，互補 180°</span>。</div>
+</section>
+<!-- 小測 -->
+<section id="tab-quiz" class="tab">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<span class="scorebar" id="scoreBar"></span>
+<button class="btn sec" onclick="setMode('all')">全卷練習</button>
+<button class="btn sec" onclick="setMode('wrong')">錯題重練</button>
+<button class="btn sec" onclick="resetQuiz()">重置紀錄</button>
+</div>
+<div class="qnav" id="qNav"></div>
+<div class="card">
+<h2 id="qTitle" style="margin-top:0"></h2>
+<div style="margin:8px 0"><span class="techbig" id="qTech"></span></div>
+<p id="qText" style="font-size:20px"></p>
+<input class="ans" id="qInput" autocomplete="off">
+<div class="controls">
+<button class="btn" onclick="submitAns()">提交答案</button>
+<button class="btn sec" onclick="showHint()">技巧提示</button>
+<button class="btn sec" onclick="toggleSteps()">睇解法</button>
+<button class="btn sec" onclick="nextQ()">下一題</button>
+</div>
+<div class="fb" id="qFb"></div>
+<div class="steps" id="qSteps"></div>
+</div>
+<p style="color:var(--mut);font-size:15px">小測用改數練習題：同真卷同一技巧、數字唔同，練熟技巧先至最重要。答錯會入錯題本（上面有獨立「錯題本」tab）；連續答啱兩次先算掌握。紀錄儲喺你部機嘅瀏覽器入面。</p>
+</section>
+
+<!-- 錯題本 -->
+<section id="tab-wrong" class="tab">
+<h2>錯題本</h2>
+<p style="color:var(--mut)">答錯嘅題會自動入嚟呢度。連續答啱兩次先算掌握並離開錯題本；掌握之後再答錯，會重新入返嚟。</p>
+<div id="wrongList"></div>
+<h3 style="margin-top:20px">已掌握</h3>
+<div id="masterList"></div>
+</section>
+</main>
+<footer>2023 香港大灣盃初一初賽 · 20 題逐題解說（廣東話旁白為合成語音）· 第 9 題官方解析與題目定義有出入，片中已說明</footer>
+<script>
+const Q = [{"n": 1, "sec": "甲部", "marks": 4, "tech": "分數分解（裂項相消）", "qtext": "已知 2014×2015=4058210，求下面條式嘅值： 1/20+1/30+1/42+…+1/4054182+1/4058210", "steps": [{"t": "第一步：睇分母規律", "lines": ["20=4×5，30=5×6，42=6×7", "4054182=2013×2014，4058210=2014×2015", "每一項都係 1/k(k+1) 呢種形狀"]}, {"t": "第二步：用分數分解拆開每一項", "lines": ["關鍵公式：1/k(k+1)=1/k-1/k+1", "1/20=1/4-1/5，1/30=1/5-1/6，1/42=1/6-1/7", "最後一項：1/4058210=1/2014-1/2015"]}, {"t": "第三步：中間全部相消", "lines": ["(1/4-1/5)+(1/5-1/6)+(1/6-1/7)+…+(1/2014-1/2015)", "中間嘅 -1/5+1/5、-1/6+1/6 …… 全部 相消", "淨低：1/4-1/2015=2015-4/8060=2011/8060"]}], "tip": "第一項由 1/4 開始，唔係 1/5；最後係減 1/2015", "formulas": ["分數分解公式：1/[k(k+1)]=1/k-1/k+1", "見到分母係兩個連續整數相乘，就用分數分解", "拆開之後中間全部相消，淨係留頭尾"], "ans": "2011/8060", "num": 0.24950372208436725, "ph": "例如：3/7", "trigger": "分母係兩個連續整數相乘", "pdfpage": 1, "video": "videos/q01.mp4", "vq": "計算 1/12 + 1/20 + 1/30 + … + 1/420 的值。", "vtip": "第一項由 1/3 開始拆、最後減 1/21，唔好漏頭尾。", "vans": "2/7", "vnum": 0.2857142857142857, "vsteps": "每項用 1/[k(k+1)] = 1/k − 1/(k+1) 拆開，由 k=3 到 k=20；中間全部相消，淨返 1/3 − 1/21 = 2/7。"}, {"n": 2, "sec": "甲部", "marks": 4, "tech": "非負性質（平方和為零）", "qtext": "實數 a、b 滿足 (2a-5)^2+(b+4)^2=0，求方程 ax-3b=7 嘅解。", "steps": [{"t": "第一步：兩個平方和等於零", "lines": ["任何實數嘅平方都 唔會係負數：(2a-5)^2≥0，(b+4)^2≥0", "兩個非負數相加等於 0，唯一可能：兩個都等於 0"]}, {"t": "第二步：求 a 同 b", "lines": ["2a-5=0 ⇒ a=5/2", "b+4=0 ⇒ b=-4"]}, {"t": "第三步：代入求 x", "lines": ["代入 ax-3b=7：5/2x-3×(-4)=7", "5/2x+12=7 ⇒ 5/2x=-5 ⇒ x=-2"]}], "tip": "-3b 代入 b=-4 係 +12，負負得正，唔好寫成 -12", "formulas": ["平方同絕對值都唔會係負數：a^2≥0、|a|≥0", "非負數加埋等於零 ⇒ 每個都等於零"], "ans": "−2", "num": -2, "ph": "例如：5", "trigger": "平方和等於零", "pdfpage": 1, "video": "videos/q02.mp4", "vq": "已知 (3a−2)² + (b+1)² = 0，求方程 2ax − 5b = 9 的解 x。", "vtip": "−5b 嗰度 b=−1，−5×(−1)=+5，負負得正。", "vans": "3", "vnum": 3, "vsteps": "平方和為零 ⇒ 3a−2=0、b+1=0，得 a=2/3、b=−1；代入得 (4/3)x + 5 = 9，x=3。"}, {"n": 3, "sec": "甲部", "marks": 4, "tech": "去分母解方程", "qtext": "求線性方程 x/3=2x/7+9 嘅解。", "steps": [{"t": "第一步：兩邊乘最小公倍數", "lines": ["分母有 3 同 7，最小公倍數係 21", "兩邊同時乘 21：7x=6x+189"]}, {"t": "第二步：移項求解", "lines": ["將 6x 移去左邊：7x-6x=189", "x=189"]}], "tip": "乘 21 嗰陣，右邊嘅 +9 都要乘，變 189，唔好漏", "formulas": ["去分母：等式兩邊同乘分母嘅最小公倍數", "移項要變號：加變減、減變加"], "ans": "189", "num": 189, "ph": "例如：12", "trigger": "方程有分數分母", "pdfpage": 1, "video": "videos/q03.mp4", "vq": "解方程 x/2 = 2x/5 + 6。", "vtip": "去分母乘 10 嗰陣，右邊嘅 6 都要一齊乘。", "vans": "60", "vnum": 60, "vsteps": "兩邊同乘最小公倍數 10 去分母：5x = 4x + 60，x=60。"}, {"n": 4, "sec": "甲部", "marks": 4, "tech": "加減消元法（聯立方程）", "qtext": "求線性方程組解入面 x 嘅值： beginarrayl5x+6y=262x-3y=5endarray.", "steps": [{"t": "第一步：令 y 嘅係數變相反數", "lines": ["第一式：5x+6y=26 …… (1)", "第二式乘 2：4x-6y=10 …… (2)", "而家 y 嘅係數係 +6 同 -6，啱啱相反"]}, {"t": "第二步：兩式相加，y 消失", "lines": ["(1) + (2)：9x=36", "x=4"]}], "tip": "第二式乘 2，右邊嘅 5 都要變 10", "formulas": ["加減消元：令某個未知數嘅係數變成相反數", "兩式相加或者相減，消走嗰個未知數"], "ans": "4", "num": 4, "ph": "例如：3", "trigger": "聯立方程只問其中一個未知數", "pdfpage": 1, "video": "videos/q04.mp4", "vq": "聯立方程 3x+4y=18，5x−2y=4，求 x。", "vtip": "第二式乘 2 嗰陣，右邊嘅 4 都要乘 2。", "vans": "2", "vnum": 2, "vsteps": "第二式乘 2 得 10x−4y=8，同第一式相加消走 y：13x=26，x=2。"}, {"n": 5, "sec": "甲部", "marks": 4, "tech": "分數分解（間隔裂項）", "qtext": "求下面條式嘅值： 4/3×7+4/7×11+4/11×15+…+4/83×87", "steps": [{"t": "第一步：睇間隔規律", "lines": ["分母：3×7、7×11、11×15 …… 每個數相差 4", "分子全部都係 4，啱啱等於間隔"]}, {"t": "第二步：拆項", "lines": ["公式：4/k(k+4)=1/k-1/k+4", "4/3×7=1/3-1/7，4/7×11=1/7-1/11，4/83×87=1/83-1/87"]}, {"t": "第三步：相消求和", "lines": ["(1/3-1/7)+(1/7-1/11)+…+(1/83-1/87)", "中間全部相消，淨低 1/3-1/87=29-1/87=28/87"]}], "tip": "間隔係 4 先拆得咁乾淨；分子唔係間隔嗰陣，要先抽個系數出嚟", "formulas": ["間隔裂項公式：d/k(k+d)=1/k-1/k+d", "分子要等於分母兩數嘅差，先可以直接拆"], "ans": "28/87", "num": 0.3218390804597701, "ph": "例如：2/9", "trigger": "分母兩數相差固定、分子等於個差", "pdfpage": 1, "video": "videos/q05.mp4", "vq": "計算 3/(2×5) + 3/(5×8) + … + 3/(26×29) 的值。", "vtip": "分子 3 要等於分母兩數之差，先可以直接拆。", "vans": "27/58", "vnum": 0.46551724137931033, "vsteps": "用 3/[k(k+3)] = 1/k − 1/(k+3) 拆項；相消後淨返 1/2 − 1/29 = 27/58。"}, {"n": 6, "sec": "甲部", "marks": 4, "tech": "容斥原理（包含排除）", "qtext": "求首 2022 個自然數入面，能被 13 或 17 整除嘅數目。", "steps": [{"t": "第一步：分開數兩組", "lines": ["被 13 整除：lfloor2022/13rfloor=155 個（13×155=2015）", "被 17 整除：lfloor2022/17rfloor=118 個（17×118=2006）"]}, {"t": "第二步：扣返重複數咗嘅", "lines": ["同時被 13 同 17 整除，即係被 13×17=221 整除", "lfloor2022/221rfloor=9 個，呢 9 個被數咗兩次，要扣返一次"]}, {"t": "第三步：容斥公式", "lines": ["155+118-9=264", "公式：|A∪ B|=|A|+|B|-|A∩ B|"]}], "tip": "唔扣重疊會數多咗；同時整除要睇最小公倍數，唔係求其乘", "formulas": ["容斥公式：|A∪ B|=|A|+|B|-|A∩ B|", "倍數個數：總數除以 d，捨去小數"], "ans": "264", "num": 264, "ph": "例如：100", "trigger": "數「被 A 或 B 整除」", "pdfpage": 2, "video": "videos/q06.mp4", "vq": "首 1000 個自然數中，能被 7 或 11 整除的有多少個？", "vtip": "唔好唔記得扣返 77 的倍數（重疊嗰部分）。", "vans": "220", "vnum": 220, "vsteps": "7 的倍數 142 個、11 的倍數 90 個、77 的倍數 12 個；容斥：142+90−12=220。"}, {"n": 7, "sec": "甲部", "marks": 4, "tech": "等比數列求和（補項法）", "qtext": "求 7/24+7/48+7/96+7/192+6/384 嘅值。", "steps": [{"t": "第一步：睇分母倍增規律", "lines": ["分母：24, 48, 96, 192, 384，每項乘 2", "即係每項都係前一項嘅一半，係一個等比數列"]}, {"t": "第二步：補項，抽公因式", "lines": ["最後一項 6/384 差少少：寫成 7/384-1/384", "原式 =7/24×(1+1/2+1/4+1/8+1/16)-1/384"]}, {"t": "第三步：等比求和", "lines": ["1+1/2+1/4+1/8+1/16=31/16", "7/24×31/16-1/384=217-1/384=216/384=9/16"]}], "tip": "最後一項分子係 6 唔係 7，要補項先抽到公因式，記得減返補嗰 1", "formulas": ["等比數列求和：S=fraca(1-r^n)1-r", "1+1/2+1/4+1/8+1/16=31/16"], "ans": "9/16", "num": 0.5625, "ph": "例如：1/2", "trigger": "分數逐項減半、有一項唔啱規律", "pdfpage": 2, "video": "videos/q07.mp4", "vq": "計算 5/12 + 5/24 + 5/48 + 5/96 + 4/192 的值。", "vtip": "最後一項分子係 4 唔係 5，補項之後要減返 1/192。", "vans": "77/96", "vnum": 0.8020833333333334, "vsteps": "最後一項 4/192 補項成 5/192 − 1/192；抽 5/12，括號 1+1/2+1/4+1/8=15/8；5/12×15/8=25/32，再加 1/48 得 77/96。"}, {"n": 8, "sec": "甲部", "marks": 4, "tech": "絕對值化簡（由內至外）", "qtext": "求 |-2|+|3-13|/(3-9)×|5-|5-7|| 嘅值。", "steps": [{"t": "第一步：先計分子", "lines": ["|-2|=2（絕對值去掉負號）", "|3-13|=|-10|=10", "分子 =2+10=12"]}, {"t": "第二步：再計分母（由內到外）", "lines": ["最入層：|5-7|=|-2|=2", "中層：|5-2|=3", "分母：(3-9)×3=-6×3=-18"]}, {"t": "第三步：相除", "lines": ["12/-18=-2/3"]}], "tip": "|5-|5-7|| 要由內到外拆；(3-9) 係 -6，唔好漏咗負號", "formulas": ["絕對值：正數同零照舊，負數變正數", "巢狀絕對值：由最入嗰層拆起"], "ans": "−2/3", "num": -0.6666666666666666, "ph": "例如：−1/4", "trigger": "絕對值一層包一層", "pdfpage": 2, "video": "videos/q08.mp4", "vq": "計算 (|−3| + |2−9|) ÷ ((4−10) × |6−|6−8||) 的值。", "vtip": "分母兩層絕對值要由最入面拆起；(4−10) 係負數。", "vans": "−5/12", "vnum": -0.4166666666666667, "vsteps": "分子：3+7=10；分母由內至外：|6−8|=2，|6−2|=4，(4−10)×4=−24；10÷(−24)=−5/12。"}, {"n": 9, "sec": "甲部", "marks": 4, "tech": "餘角定義＋設元法", "qtext": "已知 ∠ A 同 ∠ B 互餘，且 7∠ A=3∠ B，求 ∠ A 嘅值。", "steps": [{"t": "第一步：互餘即係和等於 90 度", "lines": ["互餘：∠ A+∠ B=90^°（直角）", "互補先至係 ∠ A+∠ B=180^°（平角），唔好撈亂"]}, {"t": "第二步：按題目定義計算", "lines": ["∠ B=90^°-∠ A，代入 7∠ A=3∠ B：", "7∠ A=3(90^°-∠ A) ⇒ 10∠ A=270^° ⇒ ∠ A=27^°"]}, {"t": "重要提醒：官方解析有出入", "lines": ["PDF 附嘅官方解析用咗 180^° 計算：7∠ A=3(180^°-∠ A)，得 ∠ A=54^°", "即係官方將「互餘」當咗「互補」嚟計，同題目文字（互餘／complementary）唔一致", "溫習要記啱定義：互餘 90 度，互補 180 度；如果比賽按官方答案表評分，要留意呢個出入"]}], "tip": "互餘同互補撈亂，成題就會錯", "formulas": ["互餘：∠ A+∠ B=90^°（直角）", "互補：∠ A+∠ B=180^°（平角）"], "ans": "27°（按題目「互餘」定義）", "num": 27, "ph": "例如：45", "trigger": "見到「互餘」兩個字", "pdfpage": 2, "video": "videos/q09.mp4", "vq": "∠A 與 ∠B 互餘，且 5∠A = 4∠B，求 ∠A。", "vtip": "互餘 90°、互補 180°；用 180° 會計到 80°，係陷阱。", "vans": "40°", "vnum": 40, "vsteps": "互餘即 A+B=90°，B=90°−A；代入 5A=4(90−A)，9A=360°，A=40°。"}, {"n": 10, "sec": "甲部", "marks": 4, "tech": "尾數週期規律", "qtext": "求 666^555×777^777×888^999×999^333 嘅個位數。", "steps": [{"t": "第一步：只睇底數嘅個位", "lines": ["乘積嘅個位，只由每個數嘅個位決定", "即係睇 6^555×7^777×8^999×9^333 嘅個位"]}, {"t": "第二步：搵每個數嘅週期", "lines": ["6：個位永遠係 6", "7：7,9,3,1 四個一循環；777div4 餘 1，個位係 7", "8：8,4,2,6 四個一循環；999div4 餘 3，個位係 2", "9：9,1 兩個一循環；333 係單數，個位係 9"]}, {"t": "第三步：個位相乘", "lines": ["6×7×2×9=756，個位係 6"]}], "tip": "指數除週期餘 0 嗰陣，要攞週期最後一個，唔係第一個", "formulas": ["尾數週期：6to6；7to7,9,3,1；8to8,4,2,6；9to9,1", "指數除週期，睇餘數揀第幾個"], "ans": "6", "num": 6, "ph": "例如：8", "trigger": "求大冪乘積嘅個位數", "pdfpage": 2, "video": "videos/q10.mp4", "vq": "求 222²²² × 444⁴⁴⁴ × 777⁷⁷⁷ × 888⁸⁸⁸ 的個位數。", "vtip": "指數除週期餘 0 嗰陣，要攞週期最後一個數。", "vans": "8", "vnum": 8, "vsteps": "尾數週期：2²²² 個位 4、4⁴⁴⁴ 個位 6、7⁷⁷⁷ 個位 7、8⁸⁸⁸ 個位 6；4×6×7×6=1008，個位係 8。"}, {"n": 11, "sec": "乙部", "marks": 6, "tech": "配方法＋平方差公式", "qtext": "因式分解 x^2-y^2+8x-10y-9。", "steps": [{"t": "第一步：分組配方", "lines": ["將 x 嘅項同 y 嘅項分開組：", "(x^2+8x+16)-(y^2+10y+25)", "常數：16-25=-9，啱啱對返題目嘅 -9"]}, {"t": "第二步：配成平方", "lines": ["(x+4)^2-(y+5)^2"]}, {"t": "第三步：平方差公式", "lines": ["A^2-B^2=(A+B)(A-B)", "(x+4+y+5)(x+4-y-5)=(x+y+9)(x-y-1)"]}], "tip": "y 組前面係負號，配方嗰陣成組要括住：-(y^2+10y+25)", "formulas": ["平方差公式：A^2-B^2=(A+B)(A-B)", "配方法：x^2+bx=(x+b/2)^2-(b/2)^2"], "ans": "(x+y+9)(x−y−1)", "num": null, "ph": "例如：(x+1)(y−2)", "trigger": "二次式要因式分解、有 x²−y²", "pdfpage": 3, "video": "videos/q11.mp4", "vq": "因式分解 x² − y² + 8x − 6y + 7。", "vtip": "y 組前面有負號，配方嗰陣要將成組括住。", "vans": "(x+y+7)(x−y+1)", "vnum": null, "vsteps": "配方法：(x+4)² − (y+3)²，再用平方差公式得 (x+y+7)(x−y+1)。"}, {"n": 12, "sec": "乙部", "marks": 6, "tech": "非負性質＋配對相消", "qtext": "實數 x、y 滿足 |x-2022|+(y+2023)^2=0，求 (x+y)+(x+y)^2+…+(x+y)^2021 嘅值。", "steps": [{"t": "第一步：絕對值同平方都非負", "lines": ["|x-2022|≥0，(y+2023)^2≥0，和等於 0", "所以 x-2022=0，y+2023=0，即 x=2022，y=-2023"]}, {"t": "第二步：求 x+y", "lines": ["x+y=2022-2023=-1", "原式變成 (-1)+(-1)^2+(-1)^3+…+(-1)^2021"]}, {"t": "第三步：正負配對", "lines": ["(-1) 嘅奇數次方 =-1，偶數次方 =+1", "每兩個一組：(-1)+1=0，共 1010 組，淨低最後一項 (-1)^2021=-1", "總和 =-1"]}], "tip": "項數係奇數定偶數好關鍵；奇數項先會淨低一個 -1", "formulas": ["(-1) 奇數次方 =-1，偶數次方 =+1", "正負配對：一負一正加埋等於零"], "ans": "−1", "num": -1, "ph": "例如：0", "trigger": "絕對值加平方等於零、之後係長串冪相加", "pdfpage": 3, "video": "videos/q12.mp4", "vq": "已知 |x−2020| + (y+2019)² = 0，求 (x+y) + (x+y)² + … + (x+y)²⁰²⁰ 的值。", "vtip": "x+y=1 唔係 −1，唔好用配對相消嗰招。", "vans": "2020", "vnum": 2020, "vsteps": "非負和為零 ⇒ x=2020、y=−2019，x+y=1；1 加 2020 次等於 2020。"}, {"n": 13, "sec": "乙部", "marks": 6, "tech": "容斥原理＋組合概率", "qtext": "由印有號碼 5 至 49 嘅 45 張卡片入面，不重置抽兩張，兩張號碼都係 3 或 5 嘅倍數嘅概率係幾多？", "steps": [{"t": "第一步：數啱資格嘅卡", "lines": ["3 嘅倍數（5 至 49）：6,9,…,48，共 15 張", "5 嘅倍數：5,10,…,45，共 9 張", "同時係 15 嘅倍數：15,30,45，共 3 張（重複數咗）"]}, {"t": "第二步：容斥得總數", "lines": ["啱資格嘅卡：15+9-3=21 張"]}, {"t": "第三步：組合概率", "lines": ["有利組合：C^21_2=21×20/2=210", "全部組合：C^45_2=45×44/2=990", "概率 =210/990=7/33"]}], "tip": "卡由 5 開始數，唔係由 1；3 嘅倍數要由 6 數起", "formulas": ["組合數：C^n_2=n(n-1)/2", "概率 = 有利組合 div 全部組合"], "ans": "7/33", "num": 0.21212121212121213, "ph": "例如：1/5", "trigger": "抽卡概率、資格係「或」", "pdfpage": 3, "video": "videos/q13.mp4", "vq": "卡片號碼 3 至 32 共 30 張，不重置抽兩張，兩張都是 2 或 3 的倍數的概率是多少？", "vtip": "卡由 3 號開始，數倍數嗰陣唔好數多 2 號。", "vans": "38/87", "vnum": 0.4367816091954023, "vsteps": "2 或 3 的倍數：15+10−5=20 張；概率 = C(20,2)/C(30,2) = 190/435 = 38/87。"}, {"n": 14, "sec": "乙部", "marks": 6, "tech": "整體消元（去分母相減）", "qtext": "求線性方程組解入面 x 嘅值： beginarrayl4x+2y/8+4x-4y/9=94x+2y/6+4x-4y/5=20endarray.", "steps": [{"t": "第一步：觀察結構，唔好硬展開", "lines": ["兩條式都有 (4x+2y) 同 (4x-4y) 兩嚿嘢", "題目只問 x，我哋嘅目標係消走 y，唔使求 y"]}, {"t": "第二步：去分母", "lines": ["第一式乘 72：9(4x+2y)+8(4x-4y)=648，即 68x-14y=648", "第二式乘 30：5(4x+2y)+6(4x-4y)=600，即 44x-14y=600"]}, {"t": "第三步：兩式相減，y 消失", "lines": ["兩式相減：24x=48", "x=2"]}], "tip": "去分母嗰陣右邊都要乘：9×72=648，20×30=600", "formulas": ["去分母：兩邊同乘分母嘅最小公倍數", "整體消元：兩式相減，消走唔需要嘅未知數"], "ans": "2", "num": 2, "ph": "例如：7", "trigger": "分數聯立方程、只問 x", "pdfpage": 3, "video": "videos/q14.mp4", "vq": "聯立方程 (3x+y)/4 + (3x−2y)/6 = 7，(3x+y)/3 + (3x−2y)/4 = 11，求 x。", "vtip": "去分母嗰陣右邊常數都要乘；只求 x 就專心消 y。", "vans": "4", "vnum": 4, "vsteps": "去分母得 15x−y=84、21x−2y=132；第一式乘 2 減第二式消走 y：9x=36，x=4。"}, {"n": 15, "sec": "乙部", "marks": 6, "tech": "解一元一次不等式", "qtext": "符合一次不等式 2x-9/7<15 嘅正整數 x 有幾多個？", "steps": [{"t": "第一步：解不等式", "lines": ["兩邊乘 7：14x-9<105", "14x<114，即 x<57/7=81/7"]}, {"t": "第二步：數正整數", "lines": ["正整數即係 1,2,3,…，而且要細過 81/7", "符合嘅有 1,2,3,4,5,6,7,8，共 8 個"]}], "tip": "邊界係 81/7，8 係符合嘅；如果邊界啱啱係整數，要睇清楚係 < 定 ≤", "formulas": ["不等式兩邊乘正數，方向唔變", "乘負數嗰陣，方向要掉轉"], "ans": "8", "num": 8, "ph": "例如：5", "trigger": "不等式問正整數有幾多個", "pdfpage": 4, "video": "videos/q15.mp4", "vq": "符合 3x − 5/4 < 10 的正整數 x 有多少個？", "vtip": "邊界係 3.75：3 符合、4 唔符合。", "vans": "3", "vnum": 3, "vsteps": "兩邊乘 4：12x−5<40，x<3.75；正整數有 1、2、3，共 3 個。"}, {"n": 16, "sec": "乙部", "marks": 6, "tech": "立方和公式（提取公因式）", "qtext": "求 7^3+14^3+21^3+…+42^3+49^3+56^3 嘅值。", "steps": [{"t": "第一步：抽 7 的三次方", "lines": ["每個底數都係 7 嘅倍數：7,14,21,…,56 即 7×1 至 7×8", "原式 =7^3×(1^3+2^3+3^3+…+8^3)"]}, {"t": "第二步：立方和公式", "lines": ["公式：1^3+2^3+…+n^3=[n(n+1)/2]^2", "n=8：(8×9/2)^2=36^2=1296"]}, {"t": "第三步：乘返公因式", "lines": ["7^3×1296=343×1296=444528"]}], "tip": "抽嘅係 7^3 唔係 7；公式入面係先加 1 至 n 再平方", "formulas": ["立方和公式：1^3+2^3+…+n^3=[n(n+1)/2]^2", "提取公因式：每項抽返相同嘅因式出嚟"], "ans": "444528", "num": 444528, "ph": "例如：1000", "trigger": "一串立方數相加、底數有公倍數", "pdfpage": 4, "video": "videos/q16.mp4", "vq": "計算 3³ + 6³ + 9³ + … + 24³ 的值。", "vtip": "抽公因式抽嘅係 3³，唔好抽漏個指數。", "vans": "34992", "vnum": 34992, "vsteps": "抽 3³ 出嚟：27×(1³+…+8³)；立方和公式 [8×9/2]²=1296；27×1296=34992。"}, {"n": 17, "sec": "乙部", "marks": 6, "tech": "絕對值分段討論（零點法）", "qtext": "若 |x+9|-|x-14|=7，求 x 嘅值。", "steps": [{"t": "第一步：搵零點，分三段", "lines": ["令 x+9=0 得 x=-9；令 x-14=0 得 x=14", "數線分三段：x<-9、-9≤ x<14、x≥14"]}, {"t": "第二步：逐段拆絕對值", "lines": ["段一 x<-9：-(x+9)+(x-14)=-23≠7，無解", "段二 -9≤ x<14：(x+9)-(14-x)=2x-5=7，得 x=6", "段三 x≥14：(x+9)-(x-14)=23≠7，無解"]}, {"t": "第三步：驗算", "lines": ["代入 x=6：|6+9|-|6-14|=15-8=7，正確"]}], "tip": "每段計到嘅解，要檢查係咪真係落喺嗰段範圍入面", "formulas": ["零點法：搵令絕對值入面等於零嘅點", "分段討論：每段拆完要驗證解喺唔喺該段"], "ans": "6", "num": 6, "ph": "例如：−3", "trigger": "絕對值方程", "pdfpage": 4, "video": "videos/q17.mp4", "vq": "解方程 |x+5| − |x−9| = 4。", "vtip": "每段計到解之後，要檢查個解係咪喺該段範圍。", "vans": "4", "vnum": 4, "vsteps": "零點 −5、9 分三段；中段 (x+5)−(9−x)=2x−4=4，x=4，喺段內成立；其餘兩段無解。"}, {"n": 18, "sec": "乙部", "marks": 6, "tech": "海倫公式", "qtext": "求邊長分別為 9、11 同 18 嘅三角形面積。（答案以最簡根式表示）", "steps": [{"t": "第一步：知三邊，用海倫公式", "lines": ["唔知高、唔知角，但知齊三邊，用海倫公式：", "面積 =√s(s-a)(s-b)(s-c)，其中 s 係半周界"]}, {"t": "第二步：計半周界", "lines": ["s=9+11+18/2=19", "s-a=10，s-b=8，s-c=1"]}, {"t": "第三步：代入化簡", "lines": ["面積 =√19×10×8×1=√1520", "√1520=√16×95=4√95"]}], "tip": "s 係半周界，要除 2；根式要化到最簡，抽晒平方因數", "formulas": ["海倫公式：面積 =√s(s-a)(s-b)(s-c)", "半周界：s=a+b+c/2"], "ans": "4√95", "num": 38.98717737923585, "ph": "例如：3√7", "trigger": "知三角形三邊求面積", "pdfpage": 4, "video": "videos/q18.mp4", "vq": "三角形邊長 5、6、7，求面積（最簡根式）。", "vtip": "s 係半周界要除 2；√216 化簡得 6√6。", "vans": "6√6", "vnum": 14.696938456699067, "vsteps": "半周界 s=9；海倫公式 √(9×4×3×2)=√216=6√6。"}, {"n": 19, "sec": "乙部", "marks": 6, "tech": "根的判別式＋不等式", "qtext": "已知實數 a>2，且方程 ax^2+11x+4c=0 有實根，整數 c 最大係幾多？", "steps": [{"t": "第一步：有實根即係判別式非負", "lines": ["判別式 Δ=b^2-4ac（留意：呢度嘅 c 係題目嘅 4c）", "Δ=11^2-4cdot acdot4c=121-16ac≥0"]}, {"t": "第二步：用 a>2 放縮", "lines": ["121≥16ac，而 a>2", "當 c>0：16ac>32c，所以 121>32c，即 c<121/32approx3.78"]}, {"t": "第三步：整數最大值同驗證", "lines": ["c 係整數又細過 3.78，最大可能係 3", "驗證 c=3 真係得：取 a=2.1，Δ=121-16×2.1×3=20.2>0，有實根", "c=4 就要 a≤121/64<2，同 a>2 矛盾，唔得"]}], "tip": "a>2 係嚴格大過；求最大值要驗證嗰個值真係攞得到", "formulas": ["判別式：Δ=b^2-4ac", "有實根嘅條件：Δ≥0"], "ans": "3", "num": 3, "ph": "例如：2", "trigger": "二次方程有實根、求整數最大值", "pdfpage": 4, "video": "videos/q19.mp4", "vq": "a>3，方程 ax² + 10x + 3c = 0 有實根，整數 c 最大是多少？", "vtip": "a>3 係嚴格大過；求到界限要驗證 2 真係攞得到。", "vans": "2", "vnum": 2, "vsteps": "判別式 Δ=100−12ac≥0；a>3 ⇒ c<100/36≈2.78，最大整數 2（a=3.1 時 Δ>0，驗證成立）。"}, {"n": 20, "sec": "乙部", "marks": 6, "tech": "割補法（面積法）", "qtext": "求坐標平面上以 A(2,9)、B(8,5) 同 C(-6,-3) 為頂點嘅三角形面積。", "steps": [{"t": "第一步：將三角形補入矩形", "lines": ["x 由 -6 至 8，寬 14；y 由 -3 至 9，高 12", "矩形面積 =14×12=168"]}, {"t": "第二步：減走三個直角三角形", "lines": ["矩形減去三角形以外嘅三個直角三角形：", "8×14/2=56，6×4/2=12，12×8/2=48"]}, {"t": "第三步：相減得面積", "lines": ["168-56-12-48=52"]}], "tip": "矩形嘅寬同高要用坐標最大值減最小值；三個三角形唔好漏減", "formulas": ["割補法：目標面積 = 矩形面積 - 外圍三角形面積", "矩形寬 =Δ x，高 =Δ y"], "ans": "52", "num": 52, "ph": "例如：30", "trigger": "坐標三角形求面積", "pdfpage": 4, "video": "videos/q20.mp4", "vq": "三角形頂點 A(1,6)、B(7,2)、C(−3,−2)，求面積。", "vtip": "寬高用坐標最大值減最小值；三個外圍三角形唔好漏減。", "vans": "32", "vnum": 32, "vsteps": "割補法：矩形寬 10、高 8，面積 80；減外圍三個三角形 12、20、16；80−48=32。"}];
+const FAM = [["分數分解", "Q1、Q5", "分母係乘積就拆開，中間相消"], ["非負性質", "Q2、Q12", "平方、絕對值和為零 ⇒ 逐個等於零"], ["消元法", "Q4、Q14", "只問一個未知數就消走另一個"], ["容斥原理", "Q6、Q13", "加埋再扣返重疊"], ["數列與規律", "Q7、Q10、Q16", "等比求和、尾數週期、立方和公式"], ["幾何與方程", "Q9、Q11、Q17、Q18、Q19、Q20", "餘角定義、配方法、分段討論、海倫公式、判別式、割補法"]];
+let cur = 0, qcur = 0, mode = 'all';
+const LS = 'dawanbei-quiz-v1';
+let state = JSON.parse(localStorage.getItem(LS) || '{}');
+function save(){ localStorage.setItem(LS, JSON.stringify(state)); }
+function st(n){ if(!state[n]) state[n] = {streak:0, mastered:false, wrong:false, tried:false, lastOk:null}; return state[n]; }
+function showTab(t){
+  ['watch','tech','quiz','wrong'].forEach(x=>{
+    document.getElementById('tab-'+x).classList.toggle('on', x===t);
+    document.getElementById('tabBtn-'+x).classList.toggle('on', x===t);
+  });
+  if(t==='wrong') renderWrong(); window.scrollTo(0,0);
+}
+/* ---- 解說 ---- */
+const player = document.getElementById('player');
+function loadVideo(i, play){
+  cur = Math.max(0, Math.min(19, i));
+  const q = Q[cur];
+  player.src = q.video;
+  document.getElementById('vTitle').textContent = '第 ' + q.n + ' 題 · ' + q.sec;
+  document.getElementById('vTech').textContent = '奧數技巧：' + q.tech;
+  document.getElementById('vSec').textContent = '（' + q.marks + ' 分）';
+  document.getElementById('vQtext').textContent = q.qtext;
+  document.getElementById('vTip').textContent = q.tip;
+  document.getElementById('vFormulas').innerHTML = q.formulas.map(f=>'<div>• ' + f + '</div>').join('');
+  document.getElementById('pdfFrame').src = 'paper.pdf#page=' + q.pdfpage;
+  document.querySelectorAll('#qstrip button').forEach((b,j)=>{b.classList.toggle('on', j===cur); if(j===cur) b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});});
+  if(play) player.play();
+}
+function step(d){ loadVideo(cur+d, true); }
+player.addEventListener('ended', ()=>{ if(document.getElementById('autoNext').checked && cur<19) loadVideo(cur+1, true); });
+function pdfToggle(show){
+  document.getElementById('pdfPanel').classList.toggle('hide', !show);
+  document.getElementById('pdfShowRow').style.display = show ? 'none' : 'block';
+}
+function pdfWide(){ document.getElementById('pdfPanel').classList.toggle('wide'); }
+function goQuiz(){ showTab('quiz'); loadQ(cur); }
+document.getElementById('qstrip').innerHTML = Q.map((q,i)=>
+  '<button onclick="loadVideo('+i+',true)">第 '+q.n+' 題 <span class="sec">'+q.tech.split('（')[0]+'</span></button>').join('');
+/* ---- 技巧重點 ---- */
+document.getElementById('famGrid').innerHTML = FAM.map(f=>
+  '<div class="card"><h3>'+f[0]+'</h3><div style="color:var(--mut);font-size:14px">'+f[1]+'</div><div>'+f[2]+'</div></div>').join('');
+const FAMCOL = ['#0d9488','#7c3aed','#2563eb','#db2777','#ea580c','#0891b2'];
+function famOf(n){ if(n===1||n===5) return 0; if(n===2||n===12) return 1; if(n===4||n===14) return 2; if(n===6||n===13) return 3; if(n===7||n===10||n===16) return 4; return 5; }
+document.getElementById('techGrid').innerHTML = Q.map((q,i)=>
+  '<div class="card" onclick="showTab(\'watch\');loadVideo('+i+',true)">'+
+  '<div class="thead" style="background:'+FAMCOL[famOf(q.n)]+'">第 '+q.n+' 題 · '+q.sec+'　'+q.tech+'</div>'+
+  '<div class="tbody"><div class="kv">▶ <b>見到：</b>'+q.trigger+'</div>'+
+  '<div class="fbig">'+q.formulas.join('<br>')+'</div>'+
+  '<div class="trap">⚠ 易錯位：'+q.tip+'</div></div></div>').join('');
+/* ---- 小測 ---- */
+function norm(s){
+  return (s||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    .replace(/[Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    .replace(/−|–|—/g,'-').replace(/，|,/g,'').replace(/°/g,'')
+    .replace(/^\s*[xX]\s*=\s*/,'').replace(/\s+/g,'').trim();
+}
+function parseVal(s){
+  s = norm(s);
+  let m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*[*x×]?\s*(?:√|sqrt\(?|√\()?(\d+(?:\.\d+)?)\)?$/i);
+  if(s.includes('√') || /sqrt/i.test(s)){
+    const parts = s.split(/√|sqrt\(?/i);
+    const a = parts[0]===''||parts[0]==='+' ? 1 : parseFloat(parts[0].replace(/[*x×]$/,''));
+    const b = parseFloat((parts[1]||'').replace(/[()]/g,''));
+    if(!isNaN(a) && !isNaN(b)) return a*Math.sqrt(b);
+    return NaN;
+  }
+  m = s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+  if(m) return parseFloat(m[1])/parseFloat(m[2]);
+  m = s.match(/^[+-]?\d+(?:\.\d+)?$/);
+  if(m) return parseFloat(s);
+  return NaN;
+}
+function isCorrect(q, raw){
+  if(q.n===11){
+    const s = norm(raw).toLowerCase();
+    return s==='(x+y+7)(x-y+1)' || s==='(x-y+1)(x+y+7)';
+  }
+  const v = parseVal(raw);
+  if(isNaN(v) || q.vnum===null) return false;
+  return Math.abs(v-q.vnum) < 1e-9*Math.max(1, Math.abs(q.vnum));
+}
+function score(){
+  let sc=0, mastered=0, wrong=0;
+  Q.forEach(q=>{ const s=st(q.n); if(s.lastOk) sc+=q.marks; if(s.mastered) mastered++; if(s.wrong) wrong++; });
+  document.getElementById('scoreBar').textContent = '得分（按最近一次作答）：'+sc+' / 100 · 已掌握 '+mastered+' 題 · 錯題本 '+wrong+' 題';
+}
+function renderNav(){
+  document.getElementById('qNav').innerHTML = Q.map((q,i)=>{
+    const s=st(q.n);
+    let cls = i===qcur ? 'on' : '';
+    if(s.mastered) cls += ' master ok'; else if(s.wrong) cls += ' bad'; else if(s.tried && s.lastOk) cls += ' ok';
+    if(mode==='wrong' && !s.wrong) cls += '';
+    return '<button class="'+cls+'" onclick="loadQ('+i+')">'+q.n+'</button>';
+  }).join('');
+}
+function loadQ(i){
+  qcur = Math.max(0, Math.min(19, i));
+  const q = Q[qcur];
+  document.getElementById('qTitle').textContent = '第 ' + q.n + ' 題 · ' + q.sec + '（' + q.marks + ' 分）';
+  document.getElementById('qText').textContent = q.vq;
+  document.getElementById('qTech').textContent = '奧數技巧：' + q.tech;
+  const inp = document.getElementById('qInput'); inp.value=''; inp.placeholder = q.ph;
+    const fb=document.getElementById('qFb'); fb.className='fb'; fb.innerHTML='';
+  const stp=document.getElementById('qSteps'); stp.className='steps';
+  stp.innerHTML = '<p><b>解法：</b>'+q.vsteps+'</p>' +
+    '<p><b>答案：</b>'+q.vans+'</p><p><b>易錯位：</b>'+q.tip+'</p><div class="fbig">'+q.formulas.join('<br>')+'</div>';
+  renderNav(); score();
+}
+function showHint(){
+  const q=Q[qcur]; const el=document.getElementById('qTech');
+  el.style.display='inline-block'; el.textContent='奧數技巧：'+q.tech+'（見到：'+q.trigger+'）';
+}
+function toggleSteps(){ document.getElementById('qSteps').classList.toggle('on'); }
+function submitAns(){
+  const q=Q[qcur], s=st(q.n), raw=document.getElementById('qInput').value;
+  const fb=document.getElementById('qFb');
+  if(!norm(raw)){ fb.className='fb warn'; fb.textContent='未入答案呀，入咗先提交啦。'; return; }
+  s.tried=true;
+  const ok=isCorrect(q, raw);
+  if(ok){
+    s.lastOk=true; s.streak++;
+    if(s.streak>=2){ s.mastered=true; s.wrong=false; }
+    fb.className='fb ok';
+    fb.innerHTML='答啱咗！答案係 '+q.vans+'。'+(s.mastered?'呢題已經掌握（連續答啱兩次）。':'連對 '+s.streak+'/2，再啱一次就掌握。');
+  }else{
+    const wasMastered=s.mastered;
+    s.lastOk=false; s.streak=0; s.mastered=false; s.wrong=true;
+    if(q.n===9 && Math.abs(parseVal(raw)-80)<1e-9){
+      fb.className='fb warn';
+      fb.innerHTML='你答咗 80°——呢個係用 180°（互補）計出嚟嘅，撈亂咗。題目寫「互餘」即係 A+B=90°，按定義 ∠A=40°。記住：互餘 90°，互補 180°。';
+    }else{
+      fb.className='fb bad';
+      fb.innerHTML='唔啱喎。'+(wasMastered?'呢題之前已經掌握，而家答錯咗，要重新入錯題本再練過。':'')+'㩒「技巧提示」或者「睇解法」溫返先。';
+    }
+  }
+  save(); renderNav(); score();
+}
+function nextQ(){
+  if(mode==='wrong'){
+    const idxs=Q.map((q,i)=>st(q.n).wrong?i:-1).filter(i=>i>=0);
+    if(!idxs.length){ alert('錯題本係空嘅，冇題要重練。'); return; }
+    const nxt=idxs.find(i=>i>qcur); loadQ(nxt===undefined?idxs[0]:nxt);
+  }else loadQ(Math.min(19,qcur+1));
+}
+function setMode(m){ mode=m; if(m==='wrong'){ const i=Q.findIndex(q=>st(q.n).wrong); if(i>=0) loadQ(i); else alert('錯題本係空嘅，先做全卷練習啦。'); } renderNav(); }
+function resetQuiz(){ if(confirm('確定要重置小測紀錄？')){ state={}; save(); loadQ(0); } }
+document.getElementById('qInput').addEventListener('keydown', e=>{ if(e.key==='Enter') submitAns(); });
+
+function renderWrong(){
+  const wl = Q.map((q,i)=>({q,i,s:st(q.n)})).filter(x=>x.s.wrong);
+  const ml = Q.map((q,i)=>({q,i,s:st(q.n)})).filter(x=>x.s.mastered);
+  document.getElementById('wrongList').innerHTML = wl.length ? wl.map(x=>
+    '<div class="card" style="margin-bottom:10px"><span class="techbig" style="font-size:16px">第 '+x.q.n+' 題 · '+x.q.tech+'</span>'+
+    '<p>'+x.q.vq+'</p><p style="color:var(--mut)">連對進度：'+x.s.streak+'/2</p>'+
+    '<button class="btn" onclick="showTab(\'quiz\');loadQ('+x.i+')">重練呢題</button> '+
+    '<button class="btn sec" onclick="showTab(\'watch\');loadVideo('+x.i+',true)">睇返解說片</button></div>').join('')
+    : '<div class="card">錯題本係空嘅，做得好！去小測繼續練啦。</div>';
+  document.getElementById('masterList').innerHTML = ml.length ? ml.map(x=>
+    '<span class="pill" style="margin:2px;background:#16a34a">第 '+x.q.n+' 題 '+x.q.tech.split('（')[0]+'</span>').join(' ')
+    : '<span style="color:var(--mut)">未有題目達到掌握（連續答啱兩次）。</span>';
+}
+
+loadVideo(0,false); loadQ(0);
+</script>
+</body>
+</html>
