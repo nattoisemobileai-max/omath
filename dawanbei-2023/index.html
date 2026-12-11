@@ -433,30 +433,51 @@ function maybeRecordSelfTest(){
   const fb=document.getElementById('qFb'); fb.className='fb ok';
   fb.innerHTML += '<br>🎉 全卷完成！自測紀錄已儲存：'+marks+' 分（滿分 100），預估等級「'+rec.band+'」。去「個人成績」睇返啦。';
 }
+/* 主技巧分組：個人成績以主技巧（技巧家族）為單位統計，旗下技巧作子項 */
+const FAMILIES = [
+  {name:'分數分解', techs:['分數分解（裂項相消）','分數分解（間隔裂項）']},
+  {name:'非負＋絕對值', techs:['非負性質（平方和為零）','絕對值化簡（由內至外）','非負性質＋配對相消','絕對值分段討論（零點法）']},
+  {name:'方程消元', techs:['去分母解方程','加減消元法（聯立方程）','整體消元（去分母相減）','解一元一次不等式','根的判別式＋不等式']},
+  {name:'容斥＋概率', techs:['容斥原理（包含排除）','容斥原理＋組合概率']},
+  {name:'數列求和', techs:['等比數列求和（補項法）','立方和公式（提取公因式）']},
+  {name:'幾何', techs:['餘角定義＋設元法','海倫公式','割補法（面積法）']},
+  {name:'代數變形', techs:['配方法＋平方差公式']},
+  {name:'規律', techs:['尾數週期規律']}
+];
 function renderStats(){
-  const techs = [...new Set(Q.map(q=>q.tech))];
   let mastered=0, strong=[], weak=[];
-  const rows = techs.map(t=>{
-    const s = techStats[t] || {att:0, cor:0};
-    const acc = s.att? Math.round(s.cor/s.att*100) : null;
+  const th = 'style="background:var(--navy);color:#fff;padding:8px;text-align:left"';
+  const rows = FAMILIES.map(f=>{
+    let att=0, cor=0, allMastered=true;
+    const subs = f.techs.map(t=>{
+      const s = techStats[t] || {att:0, cor:0};
+      att += s.att; cor += s.cor;
+      const sAcc = s.att? Math.round(s.cor/s.att*100) : null;
+      const sOk = s.cor>=2;
+      if(!sOk) allMastered = false;
+      const qns = Q.filter(q=>q.tech===t).map(q=>'Q'+q.n).join('、');
+      return '<tr><td style="padding:6px 8px 6px 26px;color:var(--mut)">↳ '+t+'（'+qns+'）</td><td style="padding:6px 8px">'+s.att+'</td><td style="padding:6px 8px">'+s.cor+'</td><td style="padding:6px 8px">'+(sAcc===null?'—':sAcc+'%')+'</td><td style="padding:6px 8px"><span style="color:'+(sOk?'#16a34a':'#64748b')+';font-weight:700">'+(sOk?'已掌握':(s.att?'練習中':'未開始'))+'</span></td></tr>';
+    }).join('');
+    const acc = att? Math.round(cor/att*100) : null;
     let status, col;
-    if(s.cor>=2){ status='已掌握'; col='#16a34a'; mastered++; strong.push(t); }
-    else if(s.att>=2 && acc<50){ status='要加強'; col='#dc2626'; weak.push(t); }
-    else { status = s.att? '練習中' : '未開始'; col='#64748b'; }
-    return '<tr><td>'+t+'</td><td>'+s.att+'</td><td>'+s.cor+'</td><td>'+(acc===null?'—':acc+'%')+'</td><td><span style="color:'+col+';font-weight:800">'+status+'</span></td></tr>';
+    if(allMastered && att>0){ status='已掌握'; col='#16a34a'; mastered++; strong.push(f.name); }
+    else if(att>=2 && acc<50){ status='要加強'; col='#dc2626'; weak.push(f.name); }
+    else { status = att? '練習中' : '未開始'; col='#64748b'; }
+    const head = '<tr style="background:#fff7ed"><td style="padding:8px;font-weight:900;color:var(--navy)"><span style="background:var(--orange);color:#fff;border-radius:999px;padding:1px 12px">主技巧：'+f.name+'</span></td><td style="padding:8px;font-weight:800">'+att+'</td><td style="padding:8px;font-weight:800">'+cor+'</td><td style="padding:8px;font-weight:800">'+(acc===null?'—':acc+'%')+'</td><td style="padding:8px"><span style="color:'+col+';font-weight:900">'+status+'</span></td></tr>';
+    return head + subs;
   }).join('');
   let msg;
-  if(mastered>=10) msg='勁呀！已經掌握咗 '+mastered+' 種技巧，繼續衝，考試穩陣晒！💪';
-  else if(mastered>=5) msg='好好呀，已經掌握 '+mastered+' 種技巧，強項愈嚟愈多！';
-  else if(mastered>=1) msg='有進步喇，已經掌握 '+mastered+' 種技巧，繼續練落去就得！';
-  else msg='啱啱開始唔緊要，每種技巧答中兩題就會變成你嘅強項，加油！';
+  if(mastered>=6) msg='勁呀！已經掌握咗 '+mastered+' 個主技巧，繼續衝，考試穩陣晒！💪';
+  else if(mastered>=3) msg='好好呀，已經掌握 '+mastered+' 個主技巧，強項愈嚟愈多！';
+  else if(mastered>=1) msg='有進步喇，已經掌握 '+mastered+' 個主技巧，繼續練落去就得！';
+  else msg='啱啱開始唔緊要，逐個主技巧攻破，佢哋就會變成你嘅強項，加油！';
   document.getElementById('statsBox').innerHTML =
     '<div class="fbox"><h3>🌟 '+msg+'</h3>' +
-    (strong.length? '<p><b>強項（已掌握）：</b>'+strong.map(t=>t.split('（')[0]).join('、')+'</p>' : '') +
-    (weak.length? '<p><b>弱項（要加強）：</b>'+weak.map(t=>t.split('（')[0]).join('、')+' — 去小測㩒「再出一題同類題」集中練呢啲。</p>' : '') +
+    (strong.length? '<p><b>強項（已掌握主技巧）：</b>'+strong.join('、')+'</p>' : '') +
+    (weak.length? '<p><b>弱項（要加強主技巧）：</b>'+weak.join('、')+' — 去小測㩒「再出一題同類題」集中練呢啲。</p>' : '') +
     '</div><div class="tblwrap" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff">' +
-    '<tr><th style="background:var(--navy);color:#fff;padding:8px;text-align:left">技巧</th><th style="background:var(--navy);color:#fff;padding:8px;text-align:left">作答</th><th style="background:var(--navy);color:#fff;padding:8px;text-align:left">答中</th><th style="background:var(--navy);color:#fff;padding:8px;text-align:left">正確率</th><th style="background:var(--navy);color:#fff;padding:8px;text-align:left">狀態</th></tr>' +
-    rows + '</table></div><p style="color:var(--mut);font-size:14px">掌握規則：同一技巧答中兩題（包括同類練習題）即算已掌握。</p>';
+    '<tr><th '+th+'>主技巧 / 旗下技巧</th><th '+th+'>作答</th><th '+th+'>答中</th><th '+th+'>正確率</th><th '+th+'>狀態</th></tr>' +
+    rows + '</table></div><p style="color:var(--mut);font-size:14px">掌握規則：每種技巧答中兩題（包括同類練習題）即算該技巧已掌握；一個主技巧旗下全部技巧都掌握，嗰個主技巧先算已掌握。</p>';
   const mine = JSON.parse(localStorage.getItem(LS_SELF) || '[]').filter(r=>r.label.startsWith(YEAR+'-'));
   document.getElementById('selfTestBox').innerHTML = mine.length ? mine.slice().reverse().map(r=>
     '<div class="card" style="margin-bottom:8px"><b>'+r.label+'</b> · '+new Date(r.time).toLocaleString('zh-HK')+' · <b>'+r.marks+' 分</b>（滿分 100）· 預估等級：<b>'+r.band+'</b></div>').join('')
