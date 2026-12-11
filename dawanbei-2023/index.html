@@ -117,6 +117,12 @@ img,video,iframe{max-width:100%}
   .scorebar{gap:6px;font-size:15px}
   h2{font-size:21px} h3{font-size:18px}
 }
+
+/* ---- stacked fractions (numerator over denominator) ---- */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1.2;font-size:.94em}
+.frac .num{padding:0 .2em;border-bottom:.09em solid currentColor}
+.frac .den{padding:0 .2em}
+.fbig .frac{font-size:.9em}
 </style>
 </head>
 <body>
@@ -373,7 +379,40 @@ function renderWrong(){
     : '<span style="color:var(--mut)">未有題目達到掌握（連續答啱兩次）。</span>';
 }
 
+
+/* ---- render a/b as stacked fractions ---- */
+function fracHTML(n,d){ return '<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>'; }
+function fmtText(t){
+  t = t.replace(/([A-Za-z]\([^()]*\))\/([A-Za-z]\([^()]*\))/g, (m,a,b)=>fracHTML(a,b));
+  t = t.replace(/(\d+)\/\[([^\]]+)\]/g, (m,a,b)=>fracHTML(a,b));
+  t = t.replace(/(\d+)\/\(([^()]+)\)/g, (m,a,b)=>fracHTML(a,b));
+  t = t.replace(/\(([^()]+)\)\/(\d+)/g, (m,a,b)=>fracHTML(a,b));
+  t = t.replace(/(-?\d+)\/(-?\d+)/g, (m,a,b)=>fracHTML(a,b));
+  t = t.replace(/([a-zA-Z])\/(\d+)/g, (m,a,b)=>fracHTML(a,b));
+  t = t.replace(/(\d+)\/([a-zA-Z])(?![a-zA-Z])/g, (m,a,b)=>fracHTML(a,b));
+  return t;
+}
+function fmtFracs(root){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode(n){
+    const p = n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
+    if(p.closest('script,style,input,textarea,video,iframe,.frac')) return NodeFilter.FILTER_REJECT;
+    return n.nodeValue.includes('/') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  }});
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  for(const n of nodes){
+    const html = fmtText(n.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;'));
+    if(html !== n.nodeValue){
+      const span = document.createElement('span'); span.innerHTML = html;
+      n.parentNode.replaceChild(span, n);
+    }
+  }
+}
+let fmtBusy=false;
+const fmtObs = new MutationObserver(()=>{ if(fmtBusy) return; fmtBusy=true; fmtObs.disconnect(); fmtFracs(document.body); fmtObs.observe(document.body,{childList:true,subtree:true}); fmtBusy=false; });
+fmtObs.observe(document.body,{childList:true,subtree:true});
+
 loadVideo(0,false); loadQ(0);
+fmtFracs(document.body);
 </script>
 </body>
 </html>
