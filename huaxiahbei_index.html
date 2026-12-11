@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華夏盃 · 限時模擬試卷（中一）· omath</title>
+<style>
+:root{--navy:#0f2a52;--teal:#0d9488;--orange:#f97316;--orangeD:#c2410c;--yellow:#fef08a;--ink:#1e293b;--mut:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.65}
+header{background:var(--navy);color:#fff;padding:20px}
+header h1{margin:0;font-size:28px}
+header p{margin:4px 0 0;color:#bfdbfe;font-size:16px}
+header a{color:#bfdbfe}
+main{padding:18px 16px 40px;max-width:900px;margin:0 auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+.frac .num{border-bottom:2px solid currentColor;padding:0 5px}
+.frac .den{padding:0 5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.rules li{margin:6px 0}
+.btn{display:inline-block;border:none;border-radius:12px;padding:14px 26px;font-size:19px;font-weight:800;cursor:pointer;background:var(--orange);color:#fff}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.timerbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timerbar .t{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.timerbar.warn .t{color:#fca5a5}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.qno{font-weight:900;color:var(--navy);font-size:20px}
+.marks{background:var(--yellow);border:2px solid var(--orange);border-radius:999px;padding:1px 12px;font-weight:800;font-size:15px}
+.qtext{font-size:21px;margin:10px 0}
+.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ansrow input{font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:280px;max-width:100%}
+.ansrow input:focus{border-color:var(--teal);outline:none}
+.answered{color:var(--green);font-weight:800;font-size:15px}
+.scorebig{font-size:44px;font-weight:900;color:var(--navy)}
+.techtag{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px;margin:4px 0}
+.fbox{background:#fffbeb;border:2px solid var(--orange);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:19px}
+.fbox b{color:var(--orangeD)}
+.ok{color:var(--green);font-weight:900}
+.bad{color:var(--red);font-weight:900}
+.tabs{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 20px;font-size:17px;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.mut{color:var(--mut);font-size:16px}
+.progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--teal)}
+@media(max-width:560px){body{font-size:17px}.qtext{font-size:19px}.ansrow input{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<h1>華夏盃 · 限時模擬試卷（中一級）</h1>
+<p><a href="index.html">← omath 主頁</a> · 練習用模擬卷，唔係正式比賽報名</p>
+</header>
+<main>
+<div id="intro">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--navy)">考試規則（跟足華夏盃中學組初賽形式）</h2>
+    <ul class="rules">
+      <li>限時 <b>75 分鐘</b>，時間到自動交卷。</li>
+      <li>全卷 <b>20 道填充題</b>，只需填寫答案，唔使寫步驟。</li>
+      <li>第 1 至 10 題每題 <b>5 分</b>，第 11 至 20 題每題 <b>7 分</b>，總分 <b>120 分</b>。</li>
+      <li>唔可以用計數機。</li>
+      <li>答題期間唔會顯示技巧提示同答案；交卷之後先有逐題檢討、技巧標籤同公式。</li>
+      <li>答案可以用分數（例如 3/4）、根式（例如 4√6 或 sqrt(96)）、因式分解形式輸入，等值答案都會計啱。</li>
+      <li>答錯嘅題會自動入「華夏盃錯題本」，連續答啱兩次先算掌握（同大灣盃錯題本分開記錄）。</li>
+    </ul>
+    <button class="btn" id="startBtn">開始計時（75 分鐘）</button>
+    <p class="mut" id="lastScore"></p>
+  </div>
+  <div class="tabs"><button class="on" id="tabIntro">模擬試卷</button><button id="tabWrong">華夏盃錯題本 <span id="wbCount"></span></button></div>
+  <div id="wrongBook" style="display:none"></div>
+</div>
+
+<div id="exam" style="display:none">
+  <div class="timerbar" id="timerbar">
+    <span>剩餘時間 <span class="t" id="clock">75:00</span></span>
+    <span id="answeredCount">已答 0 / 20</span>
+    <button class="btn teal" id="submitBtn">交卷</button>
+  </div>
+  <div class="progress"><i id="prog" style="width:0%"></i></div>
+  <div id="qlist"></div>
+  <p style="text-align:center"><button class="btn" id="submitBtn2">交卷</button></p>
+</div>
+
+<div id="result" style="display:none">
+  <div class="card" style="text-align:center">
+    <div class="mut">你的得分</div>
+    <div class="scorebig"><span id="scoreNum">0</span> / 120</div>
+    <p id="scoreNote"></p>
+    <button class="btn" id="retryBtn">再做一次</button>
+    <button class="btn ghost" id="toWrongBtn">睇華夏盃錯題本</button>
+  </div>
+  <h2 style="color:var(--navy)">逐題檢討</h2>
+  <div id="review"></div>
+</div>
+</main>
+<script>
+const Q = [{"n": 1, "marks": 5, "tech": "分數分解（裂項相消）", "q": "計算：<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">1×2</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2×3</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3×4</span></span> + … + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">19×20</span></span> = ______", "ans": "19/20", "ansShow": "<span class=\"frac\"><span class=\"num\">19</span><span class=\"den\">20</span></span>", "formula": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k(k+1)</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k+1</span></span>", "sol": "逐項裂開相消：原式 = (1 − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) + (<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>) + … + (<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">19</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">20</span></span>) = 1 − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">20</span></span> = <span class=\"frac\"><span class=\"num\">19</span><span class=\"den\">20</span></span>。"}, {"n": 2, "marks": 5, "tech": "非負性質（平方和為零）", "q": "若 (x + 3)² + |y − 2| = 0，求 x + y = ______", "ans": "-1", "ansShow": "−1", "formula": "平方 ≥ 0、絕對值 ≥ 0；和為 0 ⇒ 每一項都係 0", "sol": "(x+3)² ≥ 0，|y−2| ≥ 0，和為 0 所以兩項都係 0：x = −3，y = 2，x + y = −1。"}, {"n": 3, "marks": 5, "tech": "去分母解方程", "q": "解方程：<span class=\"frac\"><span class=\"num\">x − 1</span><span class=\"den\">2</span></span> − <span class=\"frac\"><span class=\"num\">x + 2</span><span class=\"den\">3</span></span> = 1，x = ______", "ans": "13", "ansShow": "13", "formula": "去分母：兩邊同乘分母嘅最小公倍數", "sol": "兩邊乘 6：3(x−1) − 2(x+2) = 6，即 3x−3−2x−4 = 6，x = 13。"}, {"n": 4, "marks": 5, "tech": "加減消元法", "q": "已知 3x + 2y = 17，x + y = 6，求 x = ______", "ans": "5", "ansShow": "5", "formula": "加減消元：將一條式乘大，令某未知數系數相同再相減", "sol": "第二式乘 2：2x + 2y = 12；同第一式相減：x = 5。"}, {"n": 5, "marks": 5, "tech": "尾數週期規律", "q": "7²⁰²⁶ 嘅個位數字係 ______", "ans": "9", "ansShow": "9", "formula": "7 嘅冪尾數週期：7, 9, 3, 1（每 4 個一循環）", "sol": "2026 ÷ 4 餘 2，週期第二個係 9。"}, {"n": 6, "marks": 5, "tech": "容斥原理（包含排除）", "q": "由 1 至 100 嘅整數入面，能被 3 或 5 整除嘅數共有 ______ 個", "ans": "47", "ansShow": "47", "formula": "|A ∪ B| = |A| + |B| − |A ∩ B|；倍數個數 = ⌊N/d⌋", "sol": "3 嘅倍數 ⌊100/3⌋ = 33 個；5 嘅倍數 20 個；15 嘅倍數 6 個。33 + 20 − 6 = 47。"}, {"n": 7, "marks": 5, "tech": "等比數列求和", "q": "計算：1 + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">16</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">32</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">64</span></span> = ______", "ans": "127/64", "ansShow": "<span class=\"frac\"><span class=\"num\">127</span><span class=\"den\">64</span></span>", "formula": "S = <span class=\"frac\"><span class=\"num\">a(1 − rⁿ)</span><span class=\"den\">1 − r</span></span>（r ≠ 1）", "sol": "a = 1，r = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>，n = 7：S = <span class=\"frac\"><span class=\"num\">1 − (1/2)⁷</span><span class=\"den\">1 − 1/2</span></span> = <span class=\"frac\"><span class=\"num\">127</span><span class=\"den\">64</span></span>。"}, {"n": 8, "marks": 5, "tech": "絕對值化簡（由內至外）", "q": "計算：| |−4| − 9 | = ______", "ans": "5", "ansShow": "5", "formula": "絕對值由最入面嗰層開始化簡", "sol": "|−4| = 4；|4 − 9| = |−5| = 5。"}, {"n": 9, "marks": 5, "tech": "餘角定義＋設元法", "q": "∠A 同 ∠B 互餘，且 ∠A = 2∠B，求 ∠A = ______ 度", "ans": "60", "ansShow": "60°", "formula": "互餘：兩角和 = 90°（互補先係 180°）", "sol": "設 ∠B = x，則 ∠A = 2x；2x + x = 90，x = 30，∠A = 60°。"}, {"n": 10, "marks": 5, "tech": "取整函數化簡", "q": "計算：⌊−2.3⌋ + ⌊5.7⌋ = ______（⌊ ⌋ 表示不大於該數嘅最大整數）", "ans": "2", "ansShow": "2", "formula": "⌊x⌋ = 不大於 x 嘅最大整數；負數要向左行：⌊−2.3⌋ = −3", "sol": "⌊−2.3⌋ = −3（唔係 −2！），⌊5.7⌋ = 5，和 = 2。"}, {"n": 11, "marks": 7, "tech": "配方法＋平方差公式", "q": "分解因式：x² − y² + 6x + 9 = ______", "ans": "(x+y+3)(x-y+3)", "ansShow": "(x + y + 3)(x − y + 3)", "formula": "a² − b² = (a + b)(a − b)；先將 x² + 6x + 9 配成 (x + 3)²", "sol": "x² + 6x + 9 = (x+3)²；(x+3)² − y² = (x + 3 + y)(x + 3 − y)。"}, {"n": 12, "marks": 7, "tech": "非負性質＋配對相消", "q": "已知 a² + b² − 4a + 6b + 13 = 0，求 a − b = ______", "ans": "5", "ansShow": "5", "formula": "(a − 2)² + (b + 3)² = 0 ⇒ a = 2，b = −3", "sol": "a² − 4a + 4 加 b² + 6b + 9：(a−2)² + (b+3)² = 0，所以 a = 2，b = −3，a − b = 5。"}, {"n": 13, "marks": 7, "tech": "容斥原理＋組合概率", "q": "袋入面有 5 個紅球、3 個藍球。隨機抽出 2 個球，兩球同色嘅概率係 ______", "ans": "13/28", "ansShow": "<span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">28</span></span>", "formula": "組合 C(n,2) = <span class=\"frac\"><span class=\"num\">n(n−1)</span><span class=\"den\">2</span></span>；概率 = 有利組合 ÷ 全部組合", "sol": "全部 C(8,2) = 28；同色 = C(5,2) + C(3,2) = 10 + 3 = 13；概率 = <span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">28</span></span>。"}, {"n": 14, "marks": 7, "tech": "整體消元（去分母相減）", "q": "已知 <span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">3</span></span> = 4，<span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">2</span></span> − <span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">3</span></span> = 2，求 x = ______", "ans": "6", "ansShow": "6", "formula": "兩式相加，整體消去 y 嘅部分", "sol": "兩式相加：x = 6（<span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">2</span></span> = x，<span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">3</span></span> 消去）。"}, {"n": 15, "marks": 7, "tech": "解一元一次不等式", "q": "不等式 3x − 5 &lt; 16 嘅最大整數解係 ______", "ans": "6", "ansShow": "6", "formula": "解不等式同解方程一樣；最大整數解要嚴格細過界線", "sol": "3x &lt; 21，x &lt; 7，最大整數解係 6。"}, {"n": 16, "marks": 7, "tech": "立方和公式", "q": "計算：1³ + 2³ + 3³ + … + 10³ = ______", "ans": "3025", "ansShow": "3025", "formula": "1³ + … + n³ = [<span class=\"frac\"><span class=\"num\">n(n+1)</span><span class=\"den\">2</span></span>]²", "sol": "n = 10：[<span class=\"frac\"><span class=\"num\">10×11</span><span class=\"den\">2</span></span>]² = 55² = 3025。"}, {"n": 17, "marks": 7, "tech": "絕對值分段討論（零點法）", "q": "方程 |x − 2| + |x + 1| = 5 嘅正數解係 x = ______", "ans": "3", "ansShow": "3", "formula": "零點法：用 −1、2 將數線分三段逐段去絕對值", "sol": "x ≥ 2 嗰段：(x−2) + (x+1) = 5，2x = 6，x = 3（合乎 x ≥ 2）。"}, {"n": 18, "marks": 7, "tech": "海倫公式", "q": "一個三角形三邊長分別係 4、5、7，佢嘅面積係 ______", "ans": "4√6", "ansShow": "4√6", "formula": "面積 = √[s(s−a)(s−b)(s−c)]，s = (a+b+c)/2", "sol": "s = 8；面積 = √(8×4×3×1) = √96 = 4√6。"}, {"n": 19, "marks": 7, "tech": "根的判別式", "q": "方程 x² − 6x + k = 0 有兩個相等嘅實根，求 k = ______", "ans": "9", "ansShow": "9", "formula": "判別式 Δ = b² − 4ac；相等實根 ⇒ Δ = 0", "sol": "Δ = 36 − 4k = 0，k = 9。"}, {"n": 20, "marks": 7, "tech": "割補法（面積法）", "q": "座標平面上一個三角形嘅三個頂點係 (1, 1)、(7, 2)、(3, 6)，佢嘅面積係 ______", "ans": "14", "ansShow": "14", "formula": "割補法：用大矩形面積減去三個直角三角形面積", "sol": "包住三角形嘅矩形 6×5 = 30；減去三個直角三角形 3 + 8 + 5 = 16；面積 = 30 − 16 = 14。"}];
+const KEY = "huaxiahbei-mock-v1";
+const $ = s => document.querySelector(s);
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {wrong:{}, mastered:[], attempts:[]}; }catch(e){ return {wrong:{}, mastered:[], attempts:[]}; } }
+function save(st){ localStorage.setItem(KEY, JSON.stringify(st)); }
+let state = load();
+
+// ---------- answer grading: numeric equivalence with variables ----------
+function normalize(s){
+  if(s==null) return "";
+  s = String(s).trim().toLowerCase();
+  s = s.replace(/，/g,",").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/–/g,"-")
+       .replace(/√/g,"sqrt").replace(/度/g,"").replace(/°/g,"").replace(/\s+/g,"")
+       .replace(/\^/g,"**").replace(/²/g,"**2").replace(/³/g,"**3");
+  s = s.replace(/sqrt(\d+(?:\.\d+)?)/g,"sqrt($1)");
+  return s;
+}
+function evalExpr(expr, vars){
+  // safe recursive-descent evaluator: + - * / ** parentheses sqrt, variables x y a b
+  let i = 0;
+  function peek(){ return expr[i]; }
+  function parseExpr(){ let v = parseTerm(); while(peek()==="+"||peek()==="-"){ const op=expr[i++]; const r=parseTerm(); v = op==="+"? v+r : v-r; } return v; }
+  function parseTerm(){ let v = parsePow(); while(true){ const c=peek(); if(c==="*"&&expr[i+1]!=="*"){ i++; v*=parsePow(); } else if(c==="/"){ i++; v/=parsePow(); } else if(c==="("||/[0-9a-z]/.test(c||"")){ v*=parsePow(); } else break; } return v; }
+  function parsePow(){ let v = parseAtom(); if(expr[i]==="*"&&expr[i+1]==="*"){ i+=2; v = Math.pow(v, parsePow()); } return v; }
+  function parseAtom(){
+    if(peek()==="-"){ i++; return -parseAtom(); }
+    if(peek()==="+"){ i++; return parseAtom(); }
+    if(expr.startsWith("sqrt", i)){ i+=4; return Math.sqrt(parseAtom()); }
+    if(peek()==="("){ i++; const v=parseExpr(); if(peek()===")") i++; return v; }
+    const m = /^[0-9]*\.?[0-9]+/.exec(expr.slice(i));
+    if(m){ i+=m[0].length; return parseFloat(m[0]); }
+    const c = expr[i];
+    if(c && vars && c in vars){ i++; return vars[c]; }
+    throw new Error("bad token");
+  }
+  const v = parseExpr();
+  if(i < expr.length) throw new Error("trailing");
+  return v;
+}
+function grade(userAns, correctAns){
+  const u = normalize(userAns), c = normalize(correctAns);
+  if(!u) return false;
+  if(u === c) return true;
+  const samples = [ {x:1,y:2,a:3,b:4}, {x:3,y:-1,a:0,b:5}, {x:-2,y:4,a:2,b:-3}, {x:0.5,y:0.25,a:1.5,b:2.5} ];
+  try{
+    for(const vars of samples){
+      const uv = evalExpr(u, vars), cv = evalExpr(c, vars);
+      if(!isFinite(uv) || !isFinite(cv)) return false;
+      if(Math.abs(uv-cv) > 1e-6 * Math.max(1, Math.abs(cv))) return false;
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+// ---------- exam flow ----------
+let timer = null, remain = 75*60, submitted = false;
+function renderQuestions(){
+  $("#qlist").innerHTML = Q.map(q => `
+   <div class="qcard" id="qc${q.n}">
+     <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="marks">${q.marks} 分</span></div>
+     <div class="qtext">${q.q}</div>
+     <div class="ansrow"><label>答案：</label><input id="a${q.n}" autocomplete="off" placeholder="填寫答案"><span class="answered" id="tick${q.n}"></span></div>
+   </div>`).join("");
+  Q.forEach(q => { $("#a"+q.n).addEventListener("input", updateProgress); });
+  updateProgress();
+}
+function updateProgress(){
+  const n = Q.filter(q => $("#a"+q.n).value.trim()).length;
+  $("#answeredCount").textContent = `已答 ${n} / 20`;
+  $("#prog").style.width = (n/20*100)+"%";
+  Q.forEach(q => { $("#tick"+q.n).textContent = $("#a"+q.n).value.trim() ? "✓ 已填" : ""; });
+}
+function tick(){
+  remain--;
+  const m = Math.floor(remain/60), s = remain%60;
+  $("#clock").textContent = `${m}:${String(s).padStart(2,"0")}`;
+  if(remain <= 300) $("#timerbar").classList.add("warn");
+  if(remain <= 0){ clearInterval(timer); submit(true); }
+}
+function submit(auto){
+  if(submitted) return;
+  if(!auto && !confirm("確定交卷？交卷之後唔可以再改答案。")) return;
+  submitted = true;
+  clearInterval(timer);
+  let score = 0; const results = [];
+  Q.forEach(q => {
+    const v = $("#a"+q.n).value;
+    const ok = grade(v, q.ans);
+    if(ok) score += q.marks;
+    results.push({q, v, ok});
+    if(!ok && !state.mastered.includes(q.n)){ state.wrong[q.n] = {streak: 0}; }
+    if(ok && state.wrong[q.n]){ delete state.wrong[q.n]; if(!state.mastered.includes(q.n)) state.mastered.push(q.n); }
+  });
+  state.attempts.push({t: new Date().toISOString(), score});
+  save(state);
+  $("#exam").style.display = "none";
+  $("#result").style.display = "block";
+  $("#scoreNum").textContent = score;
+  $("#scoreNote").textContent = (auto ? "時間到，系統已自動交卷。" : "") + `答啱 ${results.filter(r=>r.ok).length} / 20 題。答錯嘅題已入華夏盃錯題本，連續答啱兩次先算掌握。`;
+  $("#review").innerHTML = results.map(({q, v, ok}) => `
+   <div class="qcard">
+     <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="${ok?'ok':'bad'}">${ok? '✓ 答啱 +' + q.marks + ' 分' : '✗ 答錯'}</span></div>
+     <span class="techtag">技巧：${q.tech}</span>
+     <div class="qtext">${q.q}</div>
+     <p>你的答案：<b>${v.trim() || "（冇填）"}</b>　正確答案：<b>${q.ansShow}</b></p>
+     <div class="fbox"><b>要記嘅公式：</b> ${q.formula}</div>
+     <p>${q.sol}</p>
+   </div>`).join("");
+  window.scrollTo(0,0);
+  refreshWrongBadge();
+}
+function startExam(){
+  submitted = false; remain = 75*60;
+  $("#intro").style.display = "none";
+  $("#result").style.display = "none";
+  $("#exam").style.display = "block";
+  $("#timerbar").classList.remove("warn");
+  $("#clock").textContent = "75:00";
+  renderQuestions();
+  clearInterval(timer);
+  timer = setInterval(tick, 1000);
+  window.scrollTo(0,0);
+}
+// ---------- wrong book ----------
+function refreshWrongBadge(){
+  const n = Object.keys(state.wrong).length;
+  $("#wbCount").textContent = n ? `(${n})` : "";
+  const last = state.attempts[state.attempts.length-1];
+  if(last) $("#lastScore").textContent = `上次成績：${last.score} / 120（${new Date(last.t).toLocaleString("zh-HK")}）`;
+}
+function renderWrongBook(){
+  const box = $("#wrongBook");
+  const ids = Object.keys(state.wrong).map(Number).sort((a,b)=>a-b);
+  if(!ids.length){ box.innerHTML = `<div class="card">錯題本暫時係空嘅${state.mastered.length? `；已掌握 ${state.mastered.length} 題（第 ${state.mastered.join("、")} 題）` : ""}。做一次模擬卷，答錯嘅題會自動入嚟。</div>`; return; }
+  box.innerHTML = ids.map(n => { const q = Q.find(x=>x.n===n); const w = state.wrong[n]; return `
+   <div class="qcard">
+     <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="marks">連續答啱 ${w.streak} / 2</span></div>
+     <span class="techtag">技巧：${q.tech}</span>
+     <div class="qtext">${q.q}</div>
+     <div class="fbox"><b>要記嘅公式：</b> ${q.formula}</div>
+     <div class="ansrow"><label>重做答案：</label><input id="w${q.n}" autocomplete="off"><button class="btn teal" onclick="redoWrong(${q.n})">提交</button><span id="wm${q.n}"></span></div>
+   </div>`; }).join("") + (state.mastered.length? `<div class="card">已掌握：第 ${state.mastered.join("、")} 題（連續答啱兩次）</div>`:"");
+}
+function redoWrong(n){
+  const q = Q.find(x=>x.n===n);
+  const v = $("#w"+n).value;
+  const ok = grade(v, q.ans);
+  const msg = $("#wm"+n);
+  if(ok){
+    state.wrong[n].streak++;
+    if(state.wrong[n].streak >= 2){ delete state.wrong[n]; if(!state.mastered.includes(n)) state.mastered.push(n); msg.innerHTML = `<span class="ok">✓ 連續答啱兩次，已掌握！</span>`; }
+    else msg.innerHTML = `<span class="ok">✓ 答啱！再連續答啱一次就掌握。</span>`;
+  } else {
+    state.wrong[n].streak = 0;
+    msg.innerHTML = `<span class="bad">✗ 未啱，正確答案係 ${q.ansShow}。${q.sol}</span>`;
+  }
+  save(state); refreshWrongBadge();
+  setTimeout(renderWrongBook, ok && state.wrong[n]===undefined ? 1200 : 4000);
+}
+// ---------- wiring ----------
+$("#startBtn").addEventListener("click", startExam);
+$("#submitBtn").addEventListener("click", () => submit(false));
+$("#submitBtn2").addEventListener("click", () => submit(false));
+$("#retryBtn").addEventListener("click", () => { $("#result").style.display="none"; $("#intro").style.display="block"; refreshWrongBadge(); });
+$("#toWrongBtn").addEventListener("click", () => { $("#result").style.display="none"; $("#intro").style.display="block"; showWrong(true); });
+$("#tabIntro").addEventListener("click", () => showWrong(false));
+$("#tabWrong").addEventListener("click", () => showWrong(true));
+function showWrong(on){
+  $("#wrongBook").style.display = on? "block":"none";
+  $("#tabWrong").classList.toggle("on", on);
+  $("#tabIntro").classList.toggle("on", !on);
+  if(on) renderWrongBook();
+}
+refreshWrongBadge();
+</script>
+</body>
+</html>
