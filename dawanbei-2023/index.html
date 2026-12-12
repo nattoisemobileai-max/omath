@@ -123,6 +123,25 @@ img,video,iframe{max-width:100%}
 .frac .num{padding:0 .2em;border-bottom:.09em solid currentColor}
 .frac .den{padding:0 .2em}
 .fbig .frac{font-size:.9em}
+
+/* ---- 重點技巧專題（accordion sets）---- */
+.jset{background:var(--card);border:2px solid var(--orange);border-radius:14px;margin:0 0 14px;overflow:hidden}
+.jhead{width:100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff7ed;border:none;padding:14px 16px;cursor:pointer;text-align:left;font-family:inherit}
+.jhead .jlabel{background:var(--orange);color:#fff;border-radius:999px;padding:4px 16px;font-size:19px;font-weight:900;box-shadow:0 2px 6px rgba(249,115,22,.45)}
+.jhead .jsub{color:var(--mut);font-size:15px;font-weight:700}
+.jhead .jarrow{margin-left:auto;font-size:22px;font-weight:900;color:var(--orange);transition:transform .35s ease}
+.jset.open .jhead .jarrow{transform:rotate(180deg)}
+.jbody{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.jinner{padding:6px 18px 18px;font-size:18px}
+.jinner p{margin:10px 0}
+.jinner ol,.jinner ul{margin:8px 0;padding-left:28px}
+.jinner li{margin:6px 0}
+.jinner video{margin:10px 0 4px}
+.jinner .fbig{font-size:22px}
+.jinner table{border-collapse:collapse;margin:10px 0;font-size:17px}
+.jinner td,.jinner th{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.jinner th{background:#fff7ed;color:var(--navy)}
+@media(max-width:560px){.jinner{padding:4px 12px 14px;font-size:16px}.jhead .jlabel{font-size:16px}.jinner .fbig{font-size:18px}}
 </style>
 </head>
 <body>
@@ -184,6 +203,137 @@ img,video,iframe{max-width:100%}
 </section>
 <!-- 技巧重點 -->
 <section id="tab-tech" class="tab">
+<h2>⭐ 重點技巧專題（㩒標題展開／收起）</h2>
+<p style="color:var(--mut);font-size:16px;margin-top:-6px">呢六招係特別拆開嚟講嘅重點技巧：每招有廣東話技巧片（有片嗰啲）同文字講解，㩒橙色標題就可以展開或者收起。</p>
+
+<div class="jset open">
+<button class="jhead" aria-expanded="true" onclick="toggleJset(this)"><span class="jlabel">技巧：容斥原理</span><span class="jsub">Inclusion–Exclusion · 見到「或」字就用</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="../jiqiao/videos/rongchi.mp4"></video>
+<p><b>概念：加埋，再扣返重疊嗰部分。</b>數兩樣嘢加埋有幾多嗰陣，重疊嗰部分會數多咗一次，要扣返一次。「容」係包容（加埋），「斥」係排斥（扣返重疊）。</p>
+<p><b>生活例子：</b>一班有 20 人鍾意足球，15 人鍾意籃球，兩樣都鍾意嘅有 8 人。鍾意足球<b>或</b>籃球嘅人數唔係 20+15=35，因為嗰 8 人數咗兩次，要扣返：20+15−8=<b>27 人</b>。</p>
+<div class="fbig">容斥公式：|A 或 B| = |A| + |B| − |A 同 B 都係|</div>
+<p><b>實戰 2023 Q13：</b>45 張卡（號碼 5 至 49），數有幾多張係 3 或 5 嘅倍數：</p>
+<ul>
+<li>3 嘅倍數：6, 9, 12, <b>15</b>, 18, 21, 24, 27, <b>30</b>, 33, 36, 39, 42, <b>45</b>, 48 —— 共 15 張</li>
+<li>5 嘅倍數：5, 10, <b>15</b>, 20, 25, <b>30</b>, 35, 40, <b>45</b> —— 共 9 張</li>
+<li>15、30、45 同時係兩邊嘅倍數，數咗兩次，要扣返 3 張</li>
+</ul>
+<div class="fbig">啱資格嘅卡：15 + 9 − 3 = 21 張</div>
+<div class="trap">易錯位：啲卡由 5 號開始，唔係由 1 號開始，數倍數嗰陣唔好將 3 都數埋。訊號字：見到題目有個「<b>或</b>」字，就係用容斥。</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：概率</span><span class="jsub">Probability · 中三課程，揀法計數係中五</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="../jiqiao/videos/gailu.mp4"></video>
+<p><b>概念：</b>概率係香港<b>中三數學</b>嘅課程；「揀法計數」正式嚟講係中五嘅排列組合，奧數會早啲用，未學過好正常。</p>
+<div class="fbig">概率 = <span class="frac"><span class="num">啱心水嘅結果數</span><span class="den">全部可能嘅結果數</span></span>（答案永遠喺 0 同 1 之間）</div>
+<ul>
+<li>掟銀仔出字：全部 2 種，啱心水 1 種，概率 = <span class="frac"><span class="num">1</span><span class="den">2</span></span></li>
+<li>掟骰仔出 6：全部 6 種，啱心水 1 種，概率 = <span class="frac"><span class="num">1</span><span class="den">6</span></span></li>
+<li>掟骰仔出雙數：2、4、6 共 3 種，概率 = <span class="frac"><span class="num">3</span><span class="den">6</span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span></li>
+</ul>
+<p><b>抽兩張點數種數？</b>用細例子：4 張卡 A、B、C、D 抽兩張，逐對寫係 AB、AC、AD、BC、BD、CD，共 6 種。用乘法：第一張 4 個選擇、第二張剩 3 個，4×3=12；但「先抽 A 再抽 B」同「先抽 B 再抽 A」係同一對，每對數咗兩次，所以要除返 2：4×3÷2=6。</p>
+<div class="fbig">揀兩個唔分先後：n × (n−1) ÷ 2</div>
+<p><b>實戰 2023 Q13：</b>21 張啱資格（容斥數出嚟），45 張卡抽兩張，兩張都啱資格嘅概率：</p>
+<ul>
+<li>全部抽法：45×44÷2 = 990 種</li>
+<li>啱心水抽法：21×20÷2 = 210 種</li>
+</ul>
+<div class="fbig">概率 = <span class="frac"><span class="num">210</span><span class="den">990</span></span> = <span class="frac"><span class="num">7</span><span class="den">33</span></span>（約 21%）</div>
+<div class="trap">記住：分母用全部卡數，分子用啱資格卡數，兩個都用同一招 n(n−1)÷2 嚟數抽法；唔分先後先要除 2。</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：絕對值零點分段</span><span class="jsub">2023 Q17 · 代數字入三個區</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="../jiqiao/videos/jueduizhi.mp4"></video>
+<p><b>題目（2023 Q17）：</b>|x+9| − |x−14| = 7，求 x。絕對值即係距離，永遠係正數；拆嗰陣要睇入面正定負：正就直接拆，負就變號拆。x 係未知數，唔知正負，所以要<b>分段討論</b>。</p>
+<p><b>搵分界線（零點）：</b>x+9=0 → x=−9；x−14=0 → x=14。兩條分界線將數線切做三個區（段數 = 零點數 + 1）。</p>
+<p><b>代數字入三個區睇：</b></p>
+<table>
+<tr><th>區</th><th>代入</th><th>計算</th><th>結果</th></tr>
+<tr><td>左區 x &lt; −9（兩個都負）</td><td>x = −10</td><td>|−1| − |−24| = 1 − 24</td><td><b>−23</b></td></tr>
+<tr><td>中區 −9 ≤ x &lt; 14（一正一負）</td><td>x = 3</td><td>|12| − |−11| = 12 − 11</td><td><b>1</b></td></tr>
+<tr><td>右區 x ≥ 14（兩個都正）</td><td>x = 20</td><td>|29| − |6| = 29 − 6</td><td><b>23</b></td></tr>
+</table>
+<p>左區點代都係 −23，右區點代都係 23，得中區跟住 x 變（x 每大 1，答案大 2），所以目標 7 只可以喺中區搵。</p>
+<div class="fbig">中區：(x+9) − (14−x) = 2x − 5 = 7 → x = 6（check：6 喺中區 ✓）</div>
+<p><b>直接計法（唔使逐區試）：</b>左區永遠係 −23、右區永遠係 23（嗰個數就係兩條分界線嘅距離：14−(−9)=23）。目標喺 −距離 至 +距離 之間，答案一定喺中區，直接用中區條式計，計完 check 範圍就得。</p>
+<div class="fbig">快公式：|x+a| − |x−c| = k → x = <span class="frac"><span class="num">k + c − a</span><span class="den">2</span></span></div>
+<ul>
+<li>Q17：x = (7+14−9)÷2 = <b>6</b> ✓</li>
+<li>2022 Q19 |x+4|−|x−8|=6：x = (6+8−4)÷2 = <b>5</b> ✓</li>
+<li>練習 |x+2|−|x−6|=4：x = (4+6−2)÷2 = <b>4</b>（check：4 喺 −2 同 6 之間 ✓）</li>
+</ul>
+<div class="trap">四步曲：① 搵零點 ② 分區（段數 = 零點數+1）③ 逐區睇正負嚟拆 ④ 計到解要 check 係咪落返嗰段範圍。</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：配方法＋平方差公式</span><span class="jsub">2023 Q11 · 點解加 16 同 25？</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="videos/q11.mp4"></video>
+<p><b>題目（2023 Q11）：</b>因式分解 x² − y² + 8x − 10y − 9。最易唔明嘅一步：點解無端端加 16 同 25？</p>
+<div class="fbig">配方法規矩：x² + bx 要加 <span class="frac"><span class="num">b</span><span class="den">2</span></span> 嘅平方，即係加 (b÷2)²</div>
+<ul>
+<li>x 組 x²+8x：8 嘅一半係 4，4² = <b>16</b>，加 16 先配到 (x+4)²</li>
+<li>y 組 y²+10y：10 嘅一半係 5，5² = <b>25</b>，加 25 先配到 (y+5)²</li>
+<li>Check 常數：16 − 25 = −9，啱啱係題目個常數，條式冇變</li>
+</ul>
+<p>成條式變成 (x+4)² − (y+5)²，再用平方差公式 A²−B² = (A+B)(A−B)：</p>
+<div class="fbig">答案：(x + y + 9)(x − y − 1)</div>
+<p><b>簡單版例子：</b>x² − y² + 6x − 8y − 7。x 組加 (6÷2)²=9 → (x+3)²；y 組加 (8÷2)²=16 → (y+4)²；常數 9−16=−7 ✓。答案 <b>(x+y+7)(x−y−1)</b>。</p>
+<p><b>難少少例子：</b>4x² − y² + 12x − 6y。x 組配 (2x+3)²（加 9），y 組配 (y+3)²（加 9），常數 9−9=0 ✓。A=2x+3、B=y+3，A+B=2x+y+6，A−B=2x−y，答案 <b>(2x+y+6)(2x−y)</b>。</p>
+<div class="trap">易錯位：括號入面嘅數係「一半」嗰個數（例如 3），唔係「加咗嗰個數」（例如 9）。唔肯定就將答案乘返開 check。y 組前面有負號，配方嗰陣成組要括住。</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：分組分解＋十字相乘</span><span class="jsub">2022 Q14 · 搵共同括號</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<p><b>題目（2022 Q14）：</b>因式分解 6x²y − 4x² + 21xy + 9y − 14x − 6。呢題唔係配方法，係<b>分組分解＋提取公因式</b>。</p>
+<p><b>第一步：跟共同字母分組。</b>頭三項有 y，尾三項冇 y：</p>
+<ul>
+<li>有 y 嗰組：6x²y + 21xy + 9y，抽 3y → 3y(2x² + 7x + 3)</li>
+<li>冇 y 嗰組：−4x² − 14x − 6，抽 −2 → −2(2x² + 7x + 3)</li>
+</ul>
+<p>兩邊括號都係 <b>2x²+7x+3</b>，一模一樣——呢個就係分啱組嘅訊號。再抽一次公因式：(3y−2)(2x²+7x+3)。</p>
+<p><b>第二步：十字相乘拆 2x²+7x+3。</b>諗法係倒轉乘法：頭 2x² 拆做 2x × x，尾 3 拆做 1 × 3，交叉乘加埋要等於中間嘅 7x：</p>
+<ul>
+<li>試 2x 配 1、x 配 3：交叉和 = 2x×3 + x×1 = 7x ✓</li>
+<li>橫住寫返做括號：(2x+1)(x+3)</li>
+</ul>
+<div class="fbig">答案：(3y − 2)(2x + 1)(x + 3)</div>
+<div class="trap">口訣：頭拆頭、尾拆尾，交叉乘加埋要等於中間。尾數拆法唔止一種嗰陣逐種試。自己 check 嘅方法：將答案乘返開，對唔上原式就知錯。分完組兩邊括號唔一樣，即係分錯組，換個分法再試。</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：海倫公式＋畢氏定理</span><span class="jsub">2023 Q18 · 知三邊求面積</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="videos/q18.mp4"></video>
+<p><b>海倫公式</b>係初中數學（約中二至中三）嘅內容：淨係知三角形三條邊、唔知高唔知角嗰陣，用佢計面積。</p>
+<div class="fbig">面積 = √[ s(s−a)(s−b)(s−c) ]，其中 s = <span class="frac"><span class="num">a + b + c</span><span class="den">2</span></span>（半周界）</div>
+<p>a、b、c 係三條邊；s 係<b>半周界</b>（三邊加埋再除 2）；將 s、s−a、s−b、s−c 四個數乘埋再開平方根，就係面積。s 一定要除 2，係最常見錯位。</p>
+<p><b>實戰 2023 Q18：</b>三邊 9、11、18。s = (9+11+18)÷2 = 19；s−a=10、s−b=8、s−c=1。</p>
+<div class="fbig">面積 = √(19×10×8×1) = √1520 = 4√95</div>
+<p><b>條公式點嚟？源頭係畢氏定理</b>（中二課程）：直角三角形兩條短邊平方和等於斜邊平方，a²+b²=c²。例如 3²+4²=9+16=25=5²，所以 3、4、5 係直角三角形。常見畢氏數組：3-4-5、5-12-13、6-8-10、8-15-17。記住：只適用於直角三角形，c 一定係斜邊。</p>
+<p><b>推導諗法：</b>喺最長邊畫一條高 h，將底切做 x 同 (c−x)，畢氏定理用兩次解 x 再計 h，最後底×高÷2。海倫（古希臘數學家，約公元 60 年）將呢四步用字母做一次通用版，化簡完 x 同 h 全部消晒，剩低海倫公式。即係話：<b>海倫公式 = 畢氏定理四步曲嘅濃縮版</b>，畢氏定理係原理，海倫公式係捷徑。</p>
+<p><b>用 Q18 數字驗證：</b>喺邊 18 上面畫高 h，底切做 x 同 (18−x)：</p>
+<ol>
+<li>畢氏定理兩次：h² = 81−x²；h² = 121−(18−x)²。相等解得 x = <span class="frac"><span class="num">71</span><span class="den">9</span></span></li>
+<li>h² = 81 − (71/9)² = <span class="frac"><span class="num">1520</span><span class="den">81</span></span>，h = √1520 ÷ 9</li>
+<li>面積 = 18×h÷2 = 9h = √1520 = 4√95 ✓ 同海倫公式一樣</li>
+</ol>
+<p><b>再驗證多個：</b>三邊 5、5、6。海倫：s=8，面積 = √(8×3×3×2) = √144 = 12。底×高：高 = √(5²−3²) = 4，面積 = 6×4÷2 = 12 ✓ 兩個方法答案一樣。</p>
+<div class="trap">幾時用海倫公式？見到俾齊三邊、冇俾高，就係佢。易錯位：s 唔記得除 2、根式冇化到最簡（抽晒平方因數）。</div>
+</div></div>
+</div>
+
 <h2>技巧地圖（6 大類）</h2>
 <div class="fam" id="famGrid"></div>
 <h2>逐題技巧卡（㩒卡跳去睇片）</h2>
@@ -756,6 +906,21 @@ fmtObs.observe(document.body,{childList:true,subtree:true});
 
 loadVideo(0,false); loadQ(0);
 fmtFracs(document.body);
+
+/* ---- 重點技巧專題 accordion ---- */
+function toggleJset(btn){
+  var set = btn.parentElement, body = set.querySelector('.jbody');
+  var open = set.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
+  if(!open){ var v = body.querySelector('video'); if(v && !v.paused) v.pause(); }
+}
+window.addEventListener('load', function(){
+  document.querySelectorAll('.jset.open .jbody').forEach(function(b){ b.style.maxHeight = b.scrollHeight + 'px'; });
+});
+window.addEventListener('resize', function(){
+  document.querySelectorAll('.jset.open .jbody').forEach(function(b){ b.style.maxHeight = b.scrollHeight + 'px'; });
+});
 </script>
 </body>
 </html>
