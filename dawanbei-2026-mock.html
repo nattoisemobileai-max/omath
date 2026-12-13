@@ -200,7 +200,27 @@ function submit(auto){
   $("#exam").style.display = "none";
   $("#result").style.display = "block";
   $("#scoreNum").textContent = score;
-  $("#scoreNote").textContent = (auto ? "時間到，系統已自動交卷。" : "") + `答啱 ${results.filter(r=>r.ok).length} / 20 題。答錯嘅題已入 2026 模擬錯題本，連續答啱兩次先算掌握。`;
+  (function(){ const lvl = score>=78?'一等獎':score>=64?'二等獎':score>=50?'三等獎':'未達三等獎估計線';
+    const gap = score>=78?0:score>=64?78-score:score>=50?64-score:50-score;
+    const nxt = score>=78?'':score>=64?'一等獎':score>=50?'二等獎':'三等獎';
+    const aOk = results.filter(r=>r.q.n<=10 && r.ok).length;
+    const bOk = results.filter(r=>r.q.n>10 && r.ok).length;
+    const TARGETS = {'一等獎':[[9,7],[8,8],[10,7]],'二等獎':[[7,6],[8,6],[10,4]],'三等獎':[[7,4],[8,3],[5,5]]};
+    let comboTxt = '';
+    if(nxt){
+      let best=null;
+      TARGETS[nxt].forEach(c=>{
+        const da=Math.max(0,c[0]-aOk), db=Math.max(0,c[1]-bOk);
+        const need=da+db, tot=c[0]*4+c[1]*6;
+        if(!best || need<best.need || (need===best.need && tot<best.tot)) best={c:c,da:da,db:db,need:need,tot:tot};
+      });
+      comboTxt = '最接近'+nxt+'嘅組合係甲部 '+best.c[0]+'/10＋乙部 '+best.c[1]+'/10（'+best.tot+' 分）：你甲部仲差 '+best.da+' 題、乙部仲差 '+best.db+' 題。';
+    } else {
+      comboTxt = '已經達到一等獎估計組合（甲9＋乙7／甲8＋乙8／甲10＋乙7），守住就得。';
+    }
+    $("#scoreNote").textContent = '🏆 預估獲獎級別（估計，唔係官方標準）：'+lvl+(nxt?'，距離'+nxt+'估計線仲差約 '+gap+' 分。':'。')
+      +' 你今次甲部答啱 '+aOk+' / 10、乙部答啱 '+bOk+' / 10。'+comboTxt+' '; })();
+  $("#scoreNote").textContent += (auto ? "時間到，系統已自動交卷。" : "") + `答啱 ${results.filter(r=>r.ok).length} / 20 題。答錯嘅題已入 2026 模擬錯題本，連續答啱兩次先算掌握。`;
   $("#review").innerHTML = results.map(({q, v, ok}) => `
    <div class="qcard">
      <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="${ok?'ok':'bad'}">${ok? '✓ 答啱 +' + q.marks + ' 分' : '✗ 答錯'}</span></div>

@@ -62,6 +62,8 @@ footer{color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:1100px;marg
 <h2>個人成績（各年份總覽）</h2>
 <div id="aggBar"></div>
 <div id="aggBox"></div>
+<h3>🏆 預估獲獎級別</h3>
+<div id="awardBox"></div>
 <h3>自測紀錄</h3>
 <div id="aggTests"></div>
 <p class="note">完成一次全卷練習（20 題全部作答）就會自動記錄一次自測（例如「2023-self test」）。預估等級只係按分數估算嘅鼓勵參考（90+ 優異·前列、75–89 良好、60–74 中等、40–59 需加強、40 以下起步），唔係官方名次。</p>
@@ -418,6 +420,113 @@ function renderAggregate(){
     : '<div class="card">未有自測紀錄。喺年份頁面完成一次全卷練習（20 題）就會自動記錄。</div>';
 }
 renderAggregate();
+
+/* ---- 預估獲獎級別（估計，唔係官方標準）----
+   官方比例：大灣盃預選賽 一等獎該級首8%、二等獎首16%、三等獎首24%（奧冠邀請函）；
+   華夏盃初賽 一等獎首10%、二等獎次20%、三等獎次30%（HKMO邀請函）。
+   官方冇公布分數線，下面分數帶只係按比例推測嘅估計，唔係官方標準。 */
+function awardEstimate(score,total,contest){
+  if(score==null||!total) return null;
+  const pct=score/total*100;
+  const bands = contest==='huaxia'
+    ? [{min:80,name:'一等獎',top:'首10%'},{min:65,name:'二等獎',top:'次20%'},{min:45,name:'三等獎',top:'次30%'}]
+    : [{min:78,name:'一等獎',top:'首8%'},{min:64,name:'二等獎',top:'首16%'},{min:50,name:'三等獎',top:'首24%'}];
+  for(let i=0;i<bands.length;i++){
+    if(pct>=bands[i].min){
+      const next=i>0?bands[i-1]:null;
+      return {level:bands[i].name,top:bands[i].top,pct:pct,
+        nextLevel:next?next.name:null,
+        gap:next?Math.max(0,Math.ceil(next.min/100*total)-score):0};
+    }
+  }
+  const low=bands[bands.length-1];
+  return {level:'未達三等獎估計線',top:null,pct:pct,nextLevel:'三等獎',
+    gap:Math.max(0,Math.ceil(low.min/100*total)-score)};
+}
+function bestAttempt(key){
+  try{ const st=JSON.parse(localStorage.getItem(key)||'{}');
+    const at=st.attempts||[]; if(!at.length) return null;
+    return at.reduce((b,r)=>(!b||r.score>b.score)?r:b,null);
+  }catch(e){ return null; }
+}
+
+/* 甲部/乙部最少答對目標（估計分數帶推算，唔係官方標準） */
+const AWARD_TARGETS=[
+ {level:'🏆 一等獎',band:'≥78',combos:[[9,7],[8,8],[10,7]]},
+ {level:'🥈 二等獎',band:'64–77',combos:[[7,6],[8,6],[10,4]]},
+ {level:'🥉 三等獎',band:'50–63',combos:[[7,4],[8,3],[5,5]]}
+];
+function awardTargetsHtml(){
+  let rows='';
+  AWARD_TARGETS.forEach(g=>{
+    g.combos.forEach((c,i)=>{
+      rows+='<tr>'+(i===0?'<td rowspan="3" style="padding:6px 8px;font-weight:800">'+g.level+'</td><td rowspan="3" style="padding:6px 8px">'+g.band+'</td>':'')
+        +'<td style="padding:6px 8px">甲部 '+c[0]+' / 10</td><td style="padding:6px 8px">乙部 '+c[1]+' / 10</td><td style="padding:6px 8px"><b>'+(c[0]*4+c[1]*6)+' 分</b></td></tr>';
+    });
+  });
+  return '<div class="fbox"><div style="font-size:20px;font-weight:900">🎯 甲部／乙部最少要答對幾多題？</div>'
+    +'<p>大灣盃滿分 100：甲部 10 題 × 4 分＝40 分，乙部 10 題 × 6 分＝60 分。下面係按估計分數帶（一等≥78、二等≥64、三等≥50）計出嘅最少答對組合：</p>'
+    +'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:15px"><thead><tr>'
+    +'<th style="text-align:left;padding:6px 8px">獎項</th><th style="text-align:left;padding:6px 8px">估計分數</th><th style="text-align:left;padding:6px 8px">甲部最少</th><th style="text-align:left;padding:6px 8px">乙部最少</th><th style="text-align:left;padding:6px 8px">總分</th>'
+    +'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<p><b>實戰策略：</b>甲部盡量攞 8–9 題（甲部通常易啲，唔好失分），乙部穩攞 6–7 題，就已經喺二等至一等邊緣。乙部每題 6 分，一題等於甲部一題半，所以乙部唔好輕易放棄任何一題。</p>'
+    +'<p class="note">⚠️ 只係估計，唔係官方標準：官方按名次比例頒獎（一等首8%、二等首16%、三等首24%），冇公布分數線，嗰年卷難易會影響實際分數線。</p></div>';
+}
+function renderAward(){
+  const box=document.getElementById('awardBox'); if(!box) return;
+  const cands=[];
+  const mock=bestAttempt('dawanbei2026-mock-v1');
+  if(mock) cands.push({label:'2026模擬題目',score:mock.score,total:100,contest:'dawanbei'});
+  try{ (JSON.parse(localStorage.getItem('omath-selftests')||'[]')).forEach(r=>{
+    if(typeof r.marks==='number') cands.push({label:r.label||'自測',score:r.marks,total:100,contest:'dawanbei'});
+  }); }catch(e){}
+  const hx=bestAttempt('huaxiahbei-mock-v1');
+  const weakHint=(function(){
+    try{
+      const agg={};
+      ['omath-stats-2023','omath-stats-2022'].forEach(k=>{
+        const st=JSON.parse(localStorage.getItem(k)||'{}');
+        Object.keys(st).forEach(t=>{ const r=st[t]||{};
+          FAMILIES_X.forEach(f=>{ if(f.techs.indexOf(t)>=0){
+            agg[f.name]=agg[f.name]||{att:0,cor:0};
+            agg[f.name].att+=r.att||0; agg[f.name].cor+=r.cor||0; }});
+        });
+      });
+      const rows=Object.keys(agg).filter(n=>agg[n].att>=2)
+        .map(n=>({n:n,acc:agg[n].cor/agg[n].att}))
+        .sort((a,b)=>a.acc-b.acc);
+      return rows.length?rows[0].n:null;
+    }catch(e){ return null; }
+  })();
+  if(!cands.length && !hx){
+    box.innerHTML='<div class="card">未有成績，做一次模擬卷先有預估。'
+      +'<p><a href="dawanbei-2026-mock.html">▶ 去做 2026 模擬題目（75分鐘）</a></p>'
+      +'<p class="note">預估按官方獲獎比例推算分數帶，只係估計，唔係官方標準。</p></div>'
+      +awardTargetsHtml();
+    return;
+  }
+  let html='';
+  if(cands.length){
+    const best=cands.reduce((b,c)=>c.score>b.score?c:b,cands[0]);
+    const est=awardEstimate(best.score,best.total,'dawanbei');
+    html+='<div class="fbox"><div style="font-size:26px;font-weight:900">大灣盃預估：'+est.level
+      +(est.top?'（官方比例：該級'+est.top+'）':'')+'</div>'
+      +'<p>依據：'+best.label+' 最佳成績 <b>'+best.score+' / '+best.total+'</b>（'+Math.round(est.pct)+'%）'
+      +(est.nextLevel?'；距離'+est.nextLevel+'估計線仲差約 <b>'+est.gap+' 分</b>':'；已經係最高級別估計，守住就得')+'</p>'
+      +(weakHint?'<p>弱項主技巧：<b>'+weakHint+'</b> — 集中練呢個家族最易升分。</p>':'')
+      +'<p class="note">⚠️ 只係估計，唔係官方標準：官方按名次比例頒獎（一等首8%、二等首16%、三等首24%），冇公布分數線；估計分數帶：一等≥78、二等64–77、三等50–63（滿分100）。</p></div>';
+  }
+  if(hx){
+    const est=awardEstimate(hx.score,120,'huaxia');
+    html+='<div class="fbox"><div style="font-size:22px;font-weight:900">華夏盃預估：'+est.level
+      +(est.top?'（官方比例：'+est.top+'）':'')+'</div>'
+      +'<p>依據：華夏盃模擬卷最佳成績 <b>'+hx.score+' / 120</b>（'+Math.round(est.pct)+'%）'
+      +(est.nextLevel?'；距離'+est.nextLevel+'估計線仲差約 <b>'+est.gap+' 分</b>':'')+'</p>'
+      +'<p class="note">⚠️ 只係估計，唔係官方標準：官方一等首10%、二等次20%、三等次30%兼指定分數；估計分數帶：一等≥96、二等78–95、三等54–77（滿分120）。</p></div>';
+  }
+  box.innerHTML=html+awardTargetsHtml();
+}
+renderAward();
 </script>
 </body>
 </html>
