@@ -69,6 +69,7 @@ main{padding:18px 16px 40px;max-width:900px;margin:0 auto}
     <p class="mut" id="lastScore"></p>
   </div>
   <div class="tabs"><button class="on" id="tabIntro">模擬試卷</button><button id="tabWrong">2026 模擬錯題本 <span id="wbCount"></span></button></div>
+  <div id="omathScoresBar"></div>
   <div id="wrongBook" style="display:none"></div>
 </div>
 
@@ -278,6 +279,242 @@ $("#tabWrong").addEventListener("click", () => {
   renderWrongBook();
 });
 refreshWrongBadge();
+</script>
+<script>
+/* ---- 個人成績：檢視切換（按主技巧／按題號）＋ 成績匯出/匯入備份 ---- */
+const OMATH_SCORE_KEYS=['dawanbei-quiz-v1','dawanbei2022-quiz-v1','omath-stats-2023','omath-stats-2022','omath-selftests','dawanbei2026-mock-v1','huaxiahbei-mock-v1'];
+function omathView(){ try{ return localStorage.getItem('omath-stats-view')==='q' ? 'q' : 'skill'; }catch(e){ return 'skill'; } }
+function setOmathView(v){ try{ localStorage.setItem('omath-stats-view', v); }catch(e){}
+  if(typeof renderStats==='function') renderStats();
+  if(typeof renderAggregate==='function') renderAggregate(); }
+function omathStatus(att, cor){
+  if(cor>=2) return ['已掌握','#16a34a'];
+  if(att>=2 && cor/att<0.5) return ['要加強','#dc2626'];
+  if(att) return ['練習中','#64748b'];
+  return ['未開始','#64748b'];
+}
+function omathLastExport(){
+  try{ const m=JSON.parse(localStorage.getItem('omath-scores-meta')||'{}'); return m.lastExport||null; }catch(e){ return null; }
+}
+function omathBarHTML(){
+  const v=omathView();
+  const btn=(val,label)=>'<button onclick="setOmathView(\''+val+'\')" style="padding:8px 18px;border-radius:999px;border:2px solid var(--orange,#f97316);font-weight:900;font-size:16px;cursor:pointer;'+(v===val?'background:var(--orange,#f97316);color:#fff':'background:#fff;color:var(--navy,#1e3a5f)')+'">'+label+'</button>';
+  const last=omathLastExport();
+  return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0">'
+    +'<span style="font-weight:900">檢視方式：</span>'+btn('skill','按主技巧')+btn('q','按題號')
+    +'<span style="flex:1"></span>'
+    +'<button onclick="exportScores()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer">⬇ 匯出成績</button>'
+    +'<button onclick="document.getElementById(\'omathImportFile\').click()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#fff;color:#166534;font-weight:900;font-size:16px;cursor:pointer">⬆ 匯入成績</button>'
+    +'<input type="file" id="omathImportFile" accept=".json,application/json" style="display:none" onchange="importScores(this)">'
+    +'</div><p style="color:#64748b;font-size:14px;margin:4px 0 12px">成績平時存喺呢部裝置嘅瀏覽器入面。㩒「匯出成績」會下載一個 JSON 備份檔（可以自己存入 Google Drive）；換裝置或者清咗瀏覽器資料之後，用「匯入成績」揀返個檔就可以還原。'
+    +(last? '上次匯出：'+new Date(last).toLocaleString('zh-HK')+'。' : '未匯出過，建議而家備份一次。')+'</p>' + omathSyncHTML();
+}
+function collectScores(){
+  const data={};
+  OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{ data[k]=JSON.parse(raw); }catch(e){ data[k]=raw; } } });
+  return {app:'omath-scores', version:1, exportedAt:new Date().toISOString(), data:data};
+}
+function exportScores(){
+  const payload=collectScores();
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  const name='omath-scores-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  try{ localStorage.setItem('omath-scores-meta', JSON.stringify({lastExport:payload.exportedAt})); }catch(e){}
+  if(typeof renderStats==='function') renderStats();
+  if(typeof renderAggregate==='function') renderAggregate();
+  const bar=document.getElementById('omathScoresBar'); if(bar) bar.innerHTML=omathBarHTML();
+}
+function mergeScores(cur, inc){
+  const out={};
+  const keys=new Set([].concat(Object.keys(cur||{}), Object.keys(inc||{})));
+  keys.forEach(k=>{
+    const a=(cur||{})[k], b=(inc||{})[k];
+    if(a===undefined){ out[k]=b; return; }
+    if(b===undefined){ out[k]=a; return; }
+    if(k.indexOf('omath-stats-')===0){
+      const m={}; new Set([].concat(Object.keys(a),Object.keys(b))).forEach(t=>{
+        const x=a[t]||{att:0,cor:0}, y=b[t]||{att:0,cor:0};
+        m[t]={att:Math.max(x.att||0,y.att||0), cor:Math.max(x.cor||0,y.cor||0)};
+        const last=[x.last,y.last].filter(Boolean).sort().pop(); if(last) m[t].last=last;
+      }); out[k]=m; return;
+    }
+    if(k==='omath-selftests'){
+      const seen={}, m=[];
+      [].concat(a,b).forEach(r=>{ const id=(r.time||'')+'|'+(r.label||'')+'|'+(r.marks); if(!seen[id]){seen[id]=1;m.push(r);} });
+      out[k]=m.sort((x,y)=>String(x.time).localeCompare(String(y.time))); return;
+    }
+    if(k.indexOf('mock-v1')>0){
+      const wrong={}; new Set([].concat(Object.keys(a.wrong||{}),Object.keys(b.wrong||{}))).forEach(n=>{
+        wrong[n]={streak:Math.max(((a.wrong||{})[n]||{}).streak||0, ((b.wrong||{})[n]||{}).streak||0)}; });
+      const mastered=[...new Set([].concat(a.mastered||[], b.mastered||[]))];
+      mastered.forEach(n=>{ delete wrong[n]; });
+      const seen={}, attempts=[];
+      [].concat(a.attempts||[], b.attempts||[]).forEach(r=>{ const id=(r.t||'')+'|'+r.score; if(!seen[id]){seen[id]=1;attempts.push(r);} });
+      out[k]={wrong:wrong, mastered:mastered, attempts:attempts.sort((x,y)=>String(x.t).localeCompare(String(y.t)))}; return;
+    }
+    if(k.indexOf('quiz-v1')>0){
+      const m={}; new Set([].concat(Object.keys(a),Object.keys(b))).forEach(n=>{
+        const x=a[n]||{}, y=b[n]||{};
+        const mastered=!!(x.mastered||y.mastered);
+        m[n]={streak:Math.max(x.streak||0,y.streak||0), mastered:mastered,
+              wrong: mastered? false : !!(x.wrong||y.wrong), tried:!!(x.tried||y.tried),
+              lastOk:(x.lastOk===true||y.lastOk===true)? true : (x.lastOk===false||y.lastOk===false? false : null)};
+      }); out[k]=m; return;
+    }
+    out[k]=a;
+  });
+  return out;
+}
+function importScores(input){
+  const file=input.files && input.files[0]; input.value='';
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(){
+    let payload;
+    try{ payload=JSON.parse(reader.result); }catch(e){ alert('匯入失敗：呢個檔案唔係有效嘅 JSON。'); return; }
+    if(!payload || payload.app!=='omath-scores' || !payload.data || typeof payload.data!=='object'){
+      alert('匯入失敗：呢個唔係 omath 成績備份檔（要「匯出成績」下載嗰個 JSON）。'); return; }
+    const inc={}; let count=0;
+    OMATH_SCORE_KEYS.forEach(k=>{ if(payload.data[k]!==undefined){ inc[k]=payload.data[k]; count++; } });
+    if(!count){ alert('匯入失敗：備份檔入面冇任何成績資料。'); return; }
+    const merge=confirm('備份檔有 '+count+' 組成績資料（匯出時間：'+(payload.exportedAt? new Date(payload.exportedAt).toLocaleString('zh-HK'):'不明')+'）。\n\n㩒「確定」＝合併（保留兩邊較好嘅紀錄，唔會唔見嘢）\n㩒「取消」＝下一步揀取代或者放棄');
+    let finalData;
+    if(merge){
+      const cur={}; OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{cur[k]=JSON.parse(raw);}catch(e){} } });
+      finalData=mergeScores(cur, inc);
+    }else{
+      if(!confirm('真係要用備份檔「取代」而家呢部裝置嘅全部成績？而家嘅紀錄會被覆蓋。')) return;
+      finalData=inc;
+    }
+    Object.keys(finalData).forEach(k=>localStorage.setItem(k, JSON.stringify(finalData[k])));
+    alert('匯入完成！已'+(merge?'合併':'取代')+' '+Object.keys(finalData).length+' 組成績資料，頁面會重新載入。');
+    location.reload();
+  };
+  reader.readAsText(file);
+}
+
+/* OMATH-SYNC-START — 自動同步（Google Apps Script + 你自己嘅 Drive） */
+function omathSyncConfig(){
+  try{ const c=JSON.parse(localStorage.getItem('omath-sync-config')||'null');
+    if(c && c.url && c.key) return c; }catch(e){}
+  return null;
+}
+function omathSyncMeta(){
+  try{ return JSON.parse(localStorage.getItem('omath-sync-meta')||'{}'); }catch(e){ return {}; }
+}
+function omathSyncSetMeta(m){
+  try{ localStorage.setItem('omath-sync-meta', JSON.stringify(m)); }catch(e){}
+}
+function omathEsc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function omathSyncStatusText(){
+  const cfg=omathSyncConfig(), meta=omathSyncMeta();
+  if(!cfg) return '未設定同步：跟 SETUP-同步設定.txt 部署好 Apps Script 之後，將 URL 同密碼貼入下面，手機同 PC 各設定一次，之後就會自動同步。';
+  if(meta.lastError) return '⚠️ 上次同步失敗（'+meta.lastError+'）。成績照舊存喺本機，唔會唔見；檢查網絡／URL／密碼之後㩒「立即同步」。';
+  if(meta.lastSync) return '✅ 已同步，上次同步：'+new Date(meta.lastSync).toLocaleString('zh-HK')+'。開頁同答完題都會自動同步。';
+  return '已設定同步，㩒「立即同步」試一次。';
+}
+function omathSyncHTML(){
+  const cfg=omathSyncConfig()||{url:'',key:''};
+  const inp='style="flex:1;min-width:200px;padding:8px 12px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px"';
+  return '<div style="border:2px dashed #16a34a;border-radius:14px;padding:12px 14px;margin:10px 0;background:#f0fdf4">'
+    +'<div style="font-weight:900;font-size:17px;margin-bottom:6px">☁️ 設定同步（手機 ↔ PC 自動同步去你嘅 Google Drive）</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
+    +'<input id="omathSyncUrl" placeholder="Apps Script Web app URL（https://script.google.com/macros/s/…/exec）" value="'+omathEsc(cfg.url)+'" '+inp+'>'
+    +'<input id="omathSyncKey" type="password" placeholder="同步密碼（Code.gs 入面嘅 SECRET）" value="'+omathEsc(cfg.key)+'" '+inp+'>'
+    +'<button onclick="omathSyncSaveConfig()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#fff;color:#166534;font-weight:900;font-size:16px;cursor:pointer">儲存設定</button>'
+    +'<button onclick="omathSyncNow(true)" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer">立即同步</button>'
+    +'</div>'
+    +'<p id="omathSyncStatus" style="color:#475569;font-size:14px;margin:8px 0 0">'+omathSyncStatusText()+'</p>'
+    +'<p style="color:#94a3b8;font-size:13px;margin:4px 0 0">URL＋密碼等於你成績嘅鎖匙，唔好公開分享。匯出／匯入按鈕保留做備份。</p>'
+    +'</div>';
+}
+function omathSyncRefreshUI(){
+  const el=(typeof document!=='undefined') && document.getElementById('omathSyncStatus');
+  if(el) el.textContent=omathSyncStatusText();
+}
+function omathSyncSaveConfig(){
+  const url=(document.getElementById('omathSyncUrl').value||'').trim();
+  const key=(document.getElementById('omathSyncKey').value||'').trim();
+  if(!url || !key){ alert('請填晒 Apps Script URL 同同步密碼。'); return; }
+  try{ localStorage.setItem('omath-sync-config', JSON.stringify({url:url, key:key})); }catch(e){}
+  omathSyncRefreshUI();
+  omathSyncNow(true);
+}
+let omathSyncBusy=false, omathSyncTimer=null, omathSyncApplying=false;
+function omathSyncSchedule(){
+  if(!omathSyncConfig()) return;
+  clearTimeout(omathSyncTimer);
+  omathSyncTimer=setTimeout(()=>omathSyncNow(false), 2500);
+}
+function omathSyncApplyData(data){
+  omathSyncApplying=true;
+  try{ OMATH_SCORE_KEYS.forEach(k=>{ if(data && data[k]!==undefined) localStorage.setItem(k, JSON.stringify(data[k])); }); }
+  finally{ omathSyncApplying=false; }
+}
+function omathSyncLocalData(){
+  const cur={};
+  OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{cur[k]=JSON.parse(raw);}catch(e){} } });
+  return cur;
+}
+async function omathSyncNow(manual){
+  const cfg=omathSyncConfig();
+  if(!cfg){ if(manual) alert('未設定同步：請先貼入 Apps Script URL 同密碼，再㩒「儲存設定」。'); return false; }
+  if(omathSyncBusy) return false;
+  omathSyncBusy=true;
+  try{
+    const sep=cfg.url.indexOf('?')>=0 ? '&' : '?';
+    const getRes=await fetch(cfg.url+sep+'key='+encodeURIComponent(cfg.key), {method:'GET'});
+    if(!getRes.ok) throw new Error('下載失敗 HTTP '+getRes.status);
+    const got=await getRes.json();
+    if(!got.ok) throw new Error(got.error==='wrong key' ? '密碼唔啱' : ('伺服器錯誤：'+(got.error||'unknown')));
+    const remote=(got.payload && got.payload.data) || {};
+    const merged=mergeScores(omathSyncLocalData(), remote);
+    omathSyncApplyData(merged);
+    const payload={app:'omath-scores', version:1, exportedAt:new Date().toISOString(), data:merged};
+    const postRes=await fetch(cfg.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({key:cfg.key, payload:payload})});
+    if(!postRes.ok) throw new Error('上載失敗 HTTP '+postRes.status);
+    const posted=await postRes.json();
+    if(!posted.ok) throw new Error(posted.error==='wrong key' ? '密碼唔啱' : ('伺服器錯誤：'+(posted.error||'unknown')));
+    if(posted.payload && posted.payload.data) omathSyncApplyData(mergeScores(omathSyncLocalData(), posted.payload.data));
+    omathSyncSetMeta({lastSync:new Date().toISOString(), lastError:null});
+    omathSyncRefreshUI();
+    if(typeof renderStats==='function') renderStats();
+    if(typeof renderAggregate==='function') renderAggregate();
+    const bar=(typeof document!=='undefined') && document.getElementById('omathScoresBar');
+    if(bar && typeof omathBarHTML==='function') bar.innerHTML=omathBarHTML();
+    if(manual) alert('✅ 同步完成！手機同 PC 嘅成績已經合併。');
+    return true;
+  }catch(err){
+    const msg=(err && err.message) ? err.message : String(err);
+    omathSyncSetMeta({lastSync:omathSyncMeta().lastSync||null, lastError:msg});
+    omathSyncRefreshUI();
+    if(manual) alert('⚠️ 同步失敗：'+msg+'\n成績照舊存喺本機，唔會唔見。');
+    return false;
+  }finally{
+    omathSyncBusy=false;
+  }
+}
+/* 答完題／成績有變就自動同步：攔截成績 key 嘅寫入（debounce 2.5 秒） */
+(function(){
+  try{
+    const origSet=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){
+      origSet(k,v);
+      if(!omathSyncApplying && OMATH_SCORE_KEYS.indexOf(k)>=0) omathSyncSchedule();
+    };
+  }catch(e){}
+  /* 開頁自動同步一次（有設定先行，失敗唔影響做題） */
+  if(typeof window!=='undefined' && window.addEventListener){
+    window.addEventListener('load', ()=>setTimeout(()=>omathSyncNow(false), 800));
+  }
+})();
+/* OMATH-SYNC-END */
+
+document.getElementById('omathScoresBar').innerHTML = omathBarHTML();
 </script>
 </body>
 </html>
