@@ -49,11 +49,11 @@ footer{color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:1100px;marg
 <main>
 <h2>年份</h2>
 <div class="cards">
-<a class="card" href="dawanbei-2023.html"><div class="yr">2023</div><span class="st live">已上線</span><p>20 題逐題解說影片、技巧重點、改數小測、錯題本、個人成績，連原卷 PDF。</p></a>
-<a class="card" href="dawanbei-2022.html"><div class="yr">2022</div><span class="st live">已上線</span><p>20 題逐題解說影片、技巧重點、改數小測、錯題本、個人成績，連原卷 PDF。</p></a>
-<a class="card" href="dawanbei-2021.html"><div class="yr">2021</div><span class="st wait">試卷待上傳</span><p>將 2021 年試卷 PDF 俾我，即可生成影片同小測。</p></a>
-<a class="card" href="dawanbei-2020.html"><div class="yr">2020</div><span class="st wait">試卷待上傳</span><p>將 2020 年試卷 PDF 俾我，即可生成影片同小測。</p></a>
-<a class="card" href="dawanbei-2019.html"><div class="yr">2019</div><span class="st wait">試卷待上傳</span><p>將 2019 年試卷 PDF 俾我，即可生成影片同小測。</p></a>
+<a class="card" href="dawanbei-2023/dawanbei-2023.html"><div class="yr">2023</div><span class="st live">已上線</span><p>20 題逐題解說影片、技巧重點、改數小測、錯題本、個人成績，連原卷 PDF。</p></a>
+<a class="card" href="dawanbei-2022/dawanbei-2022.html"><div class="yr">2022</div><span class="st live">已上線</span><p>20 題逐題解說影片、技巧重點、改數小測、錯題本、個人成績，連原卷 PDF。</p></a>
+<a class="card" href="dawanbei-2021/dawanbei-2021.html"><div class="yr">2021</div><span class="st wait">試卷待上傳</span><p>將 2021 年試卷 PDF 俾我，即可生成影片同小測。</p></a>
+<a class="card" href="dawanbei-2020/dawanbei-2020.html"><div class="yr">2020</div><span class="st wait">試卷待上傳</span><p>將 2020 年試卷 PDF 俾我，即可生成影片同小測。</p></a>
+<a class="card" href="dawanbei-2019/dawanbei-2019.html"><div class="yr">2019</div><span class="st wait">試卷待上傳</span><p>將 2019 年試卷 PDF 俾我，即可生成影片同小測。</p></a>
 </div>
 
 <h2>模擬與技巧</h2>
@@ -426,7 +426,7 @@ function renderAggregate(){
     const qWrong=Object.values(quiz).filter(s=>s.wrong).length;
     yearCards+='<div class="card" style="margin-bottom:10px"><div class="yr" style="font-size:20px">'+y+' 年</div>'
       +'<p>小測進度：已掌握 <b>'+qMastered+'</b> 題 · 錯題本 <b>'+qWrong+'</b> 題</p>'
-      +'<p><a href="dawanbei-'+y+'.html">去 '+y+' 年頁面繼續練 →</a></p></div>';
+      +'<p><a href="dawanbei-'+y+'/dawanbei-'+y+'.html">去 '+y+' 年頁面繼續練 →</a></p></div>';
   });
   let msg;
   if(!anyData) msg='未有成績紀錄。去 2023 或 2022 年頁面做小測，呢度就會按主技巧顯示你嘅強項、弱項同自測紀錄。加油！';
@@ -545,7 +545,7 @@ function yearPaperHtml(){
     const r=yearPaperEstimate(y,stats,quiz);
     html+='<div style="border-top:2px solid var(--line);padding:10px 0 4px"><div style="font-size:19px;font-weight:900;color:var(--navy)">'+y+' 年真題</div>';
     if(!r.hasData){
-      html+='<p>未有紀錄 — <a href="dawanbei-'+y+'.html">去 '+y+' 年頁面做小測</a>，做完呢度就會有預估。</p></div>';
+      html+='<p>未有紀錄 — <a href="dawanbei-'+y+'/dawanbei-'+y+'.html">去 '+y+' 年頁面做小測</a>，做完呢度就會有預估。</p></div>';
       return;
     }
     html+='<p style="margin:6px 0">已掌握：甲部 <b>'+r.aMastered+' / 10</b> 題 · 乙部 <b>'+r.bMastered+' / 10</b> 題（已練習 '+r.attempted+' / 20 題）</p>'
