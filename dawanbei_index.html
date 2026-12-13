@@ -481,23 +481,26 @@ function bestAttempt(key){
 
 /* 甲部/乙部最少答對目標（估計分數帶推算，唔係官方標準） */
 const AWARD_TARGETS=[
- {level:'🏆 一等獎',band:'≥78',combos:[[9,7],[8,8],[10,7]]},
- {level:'🥈 二等獎',band:'64–77',combos:[[7,6],[8,6],[10,4]]},
- {level:'🥉 三等獎',band:'50–63',combos:[[7,4],[8,3],[5,5]]}
+ {level:'🏆 一等獎',band:'≥78',combo:[9,7]},
+ {level:'🥈 二等獎',band:'64–77',combo:[7,6]},
+ {level:'🥉 三等獎',band:'50–63',combo:[7,4]}
 ];
 function awardTargetsHtml(){
-  let rows='';
-  AWARD_TARGETS.forEach(g=>{
-    g.combos.forEach((c,i)=>{
-      rows+='<tr>'+(i===0?'<td rowspan="3" style="padding:6px 8px;font-weight:800">'+g.level+'</td><td rowspan="3" style="padding:6px 8px">'+g.band+'</td>':'')
-        +'<td style="padding:6px 8px">甲部 '+c[0]+' / 10</td><td style="padding:6px 8px">乙部 '+c[1]+' / 10</td><td style="padding:6px 8px"><b>'+(c[0]*4+c[1]*6)+' 分</b></td></tr>';
-    });
-  });
+  const cell='padding:12px 8px;text-align:center';
+  const rows=AWARD_TARGETS.map(g=>
+    '<tr style="border-top:1px solid #e5e0d5">'
+    +'<td style="'+cell+';text-align:left;font-weight:900;white-space:nowrap">'+g.level+'</td>'
+    +'<td style="'+cell+'">'+g.band+'</td>'
+    +'<td style="'+cell+'"><b>'+g.combo[0]+'</b> 題</td>'
+    +'<td style="'+cell+'"><b>'+g.combo[1]+'</b> 題</td>'
+    +'<td style="'+cell+';font-weight:900">'+(g.combo[0]*4+g.combo[1]*6)+' 分</td></tr>'
+  ).join('');
   return '<div class="fbox"><div style="font-size:20px;font-weight:900">🎯 甲部／乙部最少要答對幾多題？</div>'
-    +'<p>大灣盃滿分 100：甲部 10 題 × 4 分＝40 分，乙部 10 題 × 6 分＝60 分。下面係按估計分數帶（一等≥78、二等≥64、三等≥50）計出嘅最少答對組合：</p>'
-    +'<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:15px"><thead><tr>'
-    +'<th style="text-align:left;padding:6px 8px">獎項</th><th style="text-align:left;padding:6px 8px">估計分數</th><th style="text-align:left;padding:6px 8px">甲部最少</th><th style="text-align:left;padding:6px 8px">乙部最少</th><th style="text-align:left;padding:6px 8px">總分</th>'
-    +'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<p>大灣盃滿分 100：甲部 10 題 × 4 分，乙部 10 題 × 6 分。記住下面三行就夠：</p>'
+    +'<table style="border-collapse:collapse;width:100%;font-size:18px"><thead><tr>'
+    +'<th style="'+cell+';text-align:left">獎項</th><th style="'+cell+'">估計分數</th><th style="'+cell+'">甲部最少</th><th style="'+cell+'">乙部最少</th><th style="'+cell+'">總分</th>'
+    +'</tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<p class="note">其他組合都可以，總分夠估計線就得。</p>'
     +'<p><b>實戰策略：</b>甲部盡量攞 8–9 題（甲部通常易啲，唔好失分），乙部穩攞 6–7 題，就已經喺二等至一等邊緣。乙部每題 6 分，一題等於甲部一題半，所以乙部唔好輕易放棄任何一題。</p>'
     +'<p class="note">⚠️ 只係估計，唔係官方標準：官方按名次比例頒獎（一等首8%、二等首16%、三等首24%），冇公布分數線，嗰年卷難易會影響實際分數線。</p></div>';
 }
