@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>強化題型掌握測試 · 第二輪（同類改數字）· omath</title>
+<style>
+body{font-family:"Noto Sans TC","PingFang HK",sans-serif;background:#f4f7fb;color:#16324f;margin:0;padding:16px;font-size:19px;line-height:1.65}
+.wrap{max-width:900px;margin:auto}h1{font-size:30px}
+.card{background:#fff;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 8px #0001}
+.tag{display:inline-block;background:#ff8c1a;color:#fff;border-radius:20px;padding:2px 14px;font-weight:700}
+input{font-size:21px;padding:9px;width:70%;border:2px solid #9db8d2;border-radius:8px}
+button{font-size:18px;padding:9px 18px;border:0;border-radius:8px;background:#16324f;color:#fff;cursor:pointer;margin:8px 6px 0 0}
+button.alt{background:#ff8c1a}.ok{color:#0a7d2c;font-weight:700}.bad{color:#c0392b;font-weight:700}
+.sol{display:none;background:#eef6ff;border-radius:8px;padding:12px;margin-top:10px}
+#score{position:sticky;top:0;background:#16324f;color:#fff;padding:11px 16px;border-radius:10px;font-weight:700;z-index:5}
+.note{background:#fff3a6;border-radius:10px;padding:12px 16px}
+.frac{display:inline-block;vertical-align:middle;text-align:center}.frac>span{display:block;padding:0 5px;line-height:1.25}.frac .n{border-bottom:2px solid}
+</style></head><body><div class="wrap">
+<h1>🎯 強化題型掌握測試 · 第二輪</h1>
+<p class="note"><b>點用：</b>唔使 12 題做晒。第一輪邊招錯，就做返呢度同一招嘅第二題；睇完第一輪解說先做，答啱先算嗰招真正掌握（連續兩次同類答啱）。第一輪全啱嘅話，抽做第 10、12 題（割補／海倫、判別式）就夠。</p>
+<div id="score">第二輪答啱：0 / 12　錯題清單：未有</div>
+<div id="quiz"></div>
+<p style="text-align:center"><a href="qianghua-test.html">← 第一輪</a>　<a href="dawanbei_index.html">返回大灣盃主頁</a>　<a href="jiqiao-all.html">📌 終極技巧大匯合</a></p>
+</div>
+<script>
+const Q=[
+["分組分解＋十字相乘","分解因式：6x²y + 10xy + 4y + 9x² + 15x + 6 = ______",["(2y+3)(3x+2)(x+1)","(3x+2)(x+1)(2y+3)","(x+1)(3x+2)(2y+3)"],"有 y 一組：2y(3x²+5x+2)；冇 y 一組：3(3x²+5x+2)。提取共同括號得 (2y+3)(3x²+5x+2)，十字相乘 3x²+5x+2=(3x+2)(x+1)。答案 (2y+3)(3x+2)(x+1)。"],
+["非負＋絕對值","若 |a+3| + (b−2)² = 0，求 aᵇ 的值。",["9"],"兩項都 ≥0，和為 0 所以每項為 0：a=−3、b=2，aᵇ=(−3)²=9。小心負數平方變正。"],
+["容斥＋概率","由 1 至 120 的整數中隨機抽一個，能被 4 或 6 整除的概率是多少？（以最簡分數表示）",["1/3","40/120"],"能被 4 整除 30 個、被 6 整除 20 個、同時被 12 整除 10 個。容斥：30+20−10=40，概率 = 40/120 = 1/3。"],
+["循環小數","求 5.4̇6̇ − 1.2̇3̇ 的值。（可用循環小數或分數表示；唔好寫成有限小數）",["4.2̇3̇","419/99"],"5.4̇6̇=5+46/99，1.2̇3̇=1+23/99，相減=4+23/99=4.2̇3̇。"],
+["正因子和","求 2023 的正因子和。",["2456"],"2023=7×17²。因子和=(1+7)(1+17+289)=8×307=2456。"],
+["平行線＋等腰三角形","AB // CD，∠CEH = 50°，由此 ∠GFH = 130°；FG = FH，∠AGH 與 ∠FGH 互補。求 ∠AGH。",["155","155°"],"等腰 FG=FH，底角 ∠FGH=(180°−130°)÷2=25°；∠AGH=180°−25°=155°。記住：答案 = 180° − θ/2（θ=50°）。"],
+["韓信點兵","一個三位數除以 7 餘 3，除以 11 餘 5。這個三位數最小是多少？",["115"],"除以 11 餘 5：5、16、27、38…38 除以 7 餘 3，第一個解 38；之後加 LCM 77：38、115，三位數最小 115。"],
+["裂項相消（間隔）","求 1/(1×3) + 1/(3×5) + … + 1/(19×21) 的值。",["10/21"],"間隔 2 要乘 1/2：每項 =(1/2)(1/k − 1/(k+2))，中間全消，剩 (1/2)(1 − 1/21) = (1/2)(20/21) = 10/21。"],
+["配方法","求 x² + 8x + 20 的最小值。",["4"],"配方：(x+4)²+4，平方 ≥0，最小值 4（x=−4 時）。"],
+["割補／海倫公式","三角形三邊長 13、14、15，求它的面積。",["84"],"s=(13+14+15)/2=21，面積=√[21×8×7×6]=√7056=84。"],
+["時鐘追趕","4 時至 5 時之間，時針與分針第一次重疊是在 4 時幾分？（例如：21又9/11分）",["21又9/11分","21又9/11","4時21又9/11分"],"4 時正兩針相差 120°，分針每分鐘追 5.5°，120÷5.5=21又9/11 分，即 4 時 21又9/11 分。"],
+["根的判別式","方程 x² + 6x + k = 0 有兩個不同的實根，求整數 k 的最大值。",["8"],"Δ=36−4k>0 → k<9，整數 k 最大係 8。"]
+];
+const done={},wrong=new Set();
+function norm(s){return s.replace(/[\s　]/g,'').replace(/−/g,'-').replace(/（/g,'(').replace(/）/g,')').toLowerCase()}
+const quiz=document.getElementById('quiz');
+Q.forEach((q,i)=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<span class="tag">第二輪第 ${i+1} 題 · ${q[0]}</span><p>${q[1]}</p>
+ <input id="in${i}" placeholder="填寫答案"><button onclick="check(${i})">提交答案</button>
+ <button class="alt" onclick="document.getElementById('sol${i}').style.display='block'">睇解說</button>
+ <div id="msg${i}"></div><div class="sol" id="sol${i}">📖 ${q[3]}</div>`;
+ quiz.appendChild(d);
+});
+function update(){
+ const n=Object.values(done).filter(Boolean).length;
+ document.getElementById('score').textContent=`第二輪答啱：${n} / 12　錯題清單：${wrong.size?[...wrong].map(i=>'第'+(i+1)+'題').join('、'):'未有'}`;
+}
+function check(i){
+ const v=norm(document.getElementById('in'+i).value);
+ const ok=Q[i][2].some(a=>norm(a)===v);
+ done[i]=ok; if(ok)wrong.delete(i); else wrong.add(i);
+ document.getElementById('msg'+i).innerHTML=ok?'<p class="ok">✅ 答啱——第一輪嗰招如果都啱／睇完解說再啱，呢招算掌握。</p>':'<p class="bad">❌ 答錯，入錯題清單——睇解說，話我知邊一步唔明，我逐招補。</p>';
+ if(ok)document.getElementById('sol'+i).style.display='block';
+ update();
+}
+</script></body></html>

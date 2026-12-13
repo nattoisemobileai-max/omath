@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今年最強要強化題型匯總＋掌握測試 · omath</title>
+<style>
+body{font-family:"Noto Sans TC","PingFang HK",sans-serif;background:#f4f7fb;color:#16324f;margin:0;padding:16px;font-size:18px;line-height:1.6}
+.wrap{max-width:900px;margin:auto}h1{font-size:30px}h2{margin-top:32px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #cfdcea;padding:8px;text-align:left;vertical-align:top}
+th{background:#16324f;color:#fff}.card{background:#fff;border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 2px 8px #0001}
+.tag{display:inline-block;background:#ff8c1a;color:#fff;border-radius:20px;padding:2px 12px;font-weight:700}
+.formula{background:#fff3a6;padding:8px 12px;border-radius:8px;font-weight:700}
+input{font-size:20px;padding:8px;width:70%;border:2px solid #9db8d2;border-radius:8px}
+button{font-size:18px;padding:8px 18px;border:0;border-radius:8px;background:#16324f;color:#fff;cursor:pointer;margin:6px 6px 0 0}
+button.alt{background:#ff8c1a}.ok{color:#0a7d2c;font-weight:700}.bad{color:#c0392b;font-weight:700}
+.sol{display:none;background:#eef6ff;border-radius:8px;padding:10px;margin-top:10px}
+#score{position:sticky;top:0;background:#16324f;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cell{background:#fff;border:2px solid #cfdcea;border-radius:14px;overflow:hidden}
+.cell h3{background:#ff8c1a;color:#fff;margin:0;padding:8px 14px;font-size:20px}
+.cell .src{color:#5a6e82;font-size:14px;padding:8px 14px 0}
+.cell .formula{margin:10px 14px 14px}
+.sqrt{border-top:2px solid;padding:0 2px}
+.dot{position:relative}.dot::after{content:"·";position:absolute;top:-.55em;left:50%;transform:translateX(-50%);font-weight:900}
+.frac{display:inline-block;vertical-align:middle;text-align:center}.frac>span{display:block;padding:0 4px}.frac .n{border-bottom:2px solid}
+</style></head><body><div class="wrap">
+<h1>🎯 今年最強要強化題型匯總＋掌握測試</h1>
+<p>根據 2021／2022／2023 真卷＋奧冠模擬試題＋你嘅弱項（2023 Q19 判別式、Q20 割補；2026 模擬 74 分，差 4 分到一等估計線）。</p>
+<p><b>掌握規則：</b>每招一題，答啱先算掌握；答錯入錯題清單，要重做同類題，連續答啱兩次先算真正掌握。</p>
+<div id="score">已掌握：0 / 12　錯題清單：未有</div>
+
+<h2>📋 強化匯總（優先次序）</h2>
+<div class="grid"><div class="cell"><h3>1 分組分解＋十字相乘</h3><div class="src">乙部 6 分大題年年有：2021 Q12、2023 Q11、模擬 Q13/Q14</div><div class="formula">有 y 一組、冇 y 一組 → 提取共同括號 → 十字相乘</div></div><div class="cell"><h3>2 非負＋絕對值</h3><div class="src">2021 Q3/Q5、2022 Q2、2023 Q2/Q12</div><div class="formula">|a| ≥ 0，a<sup>2</sup> ≥ 0；和 = 0 → 每一項 = 0</div></div><div class="cell"><h3>3 容斥＋概率</h3><div class="src">2023 Q6/Q13、模擬乙部常客</div><div class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|<br>概率 = <span class="frac"><span class="n">有利數目</span><span>總數</span></span></div></div><div class="cell"><h3>4 循環小數</h3><div class="src">奧冠模擬試題新題型，2024–26 有機會出</div><div class="formula">0.<span class="dot">a</span><span class="dot">b</span> = <span class="frac"><span class="n">ab</span><span>99</span></span>（ab 是兩位數）<br>先化成分數，再相減</div></div><div class="cell"><h3>5 正因子和</h3><div class="src">奧冠模擬試題（2019）、模擬 Q3（2026）</div><div class="formula">n = p<sup>a</sup>q<sup>b</sup><br>因子和 = (1 + p + … + p<sup>a</sup>)(1 + q + … + q<sup>b</sup>)</div></div><div class="cell"><h3>6 平行線＋等腰三角形</h3><div class="src">奧冠模擬試題（30° → 165°）</div><div class="formula">平行線同位角相等；等腰底角相等<br>∠AGH = 180° − <span class="frac"><span class="n">θ</span><span>2</span></span></div></div><div class="cell"><h3>7 韓信點兵</h3><div class="src">華夏盃常出、模擬 Q4；大灣盃甲部有機會借用</div><div class="formula">逐步滿足搵第一個解，之後加 LCM 跳</div></div><div class="cell"><h3>8 裂項相消</h3><div class="src">2023 Q1/Q5 甲部頭題</div><div class="formula"><span class="frac"><span class="n">1</span><span>k(k + 1)</span></span> = <span class="frac"><span class="n">1</span><span>k</span></span> − <span class="frac"><span class="n">1</span><span>k + 1</span></span><br>中間全部消去，只剩頭尾</div></div><div class="cell"><h3>9 配方法</h3><div class="src">2023 Q11（16 = (8÷2)<sup>2</sup>）、最值題</div><div class="formula">x<sup>2</sup> + bx = (x + <span class="frac"><span class="n">b</span><span>2</span></span>)<sup>2</sup> − (<span class="frac"><span class="n">b</span><span>2</span></span>)<sup>2</sup></div></div><div class="cell"><h3>10 割補／海倫公式</h3><div class="src">你弱項：2023 Q18/Q20、2021 Q9/Q16</div><div class="formula">s = <span class="frac"><span class="n">a + b + c</span><span>2</span></span><br>面積 = √<span class="sqrt">s(s − a)(s − b)(s − c)</span></div></div><div class="cell"><h3>11 時鐘追趕</h3><div class="src">2021 Q13、2022 Q15；2023 冇出，輪到返嚟</div><div class="formula">分針每分鐘追 5.5°<br>時間 = <span class="frac"><span class="n">角度差</span><span>5.5°</span></span></div></div><div class="cell"><h3>12 根的判別式</h3><div class="src">你弱項：2023 Q19 未答啱過</div><div class="formula">Δ = b<sup>2</sup> − 4ac<br>Δ &gt; 0 兩根、Δ = 0 重根、Δ &lt; 0 無實根</div></div></div>
+
+<h2>✏️ 掌握測試（12 題，改數字版）</h2>
+<div id="quiz"></div>
+<p style="text-align:center"><a href="dawanbei_index.html">← 返回大灣盃主頁</a>　<a href="jiqiao-all.html">📌 終極技巧大匯合</a></p>
+</div>
+<script>
+const Q=[
+["分組分解＋十字相乘","分解因式：4x²y + 10xy + 6y − 6x² − 15x − 9 = ______",["(2y-3)(2x+3)(x+1)","(x+1)(2x+3)(2y-3)","(2x+3)(x+1)(2y-3)"],"有 y 一組：2y(2x²+5x+3)；冇 y 一組：−3(2x²+5x+3)。提取共同括號得 (2y−3)(2x²+5x+3)，十字相乘 2x²+5x+3=(2x+3)(x+1)。答案 (2y−3)(2x+3)(x+1)。"],
+["非負＋絕對值","若 |a+2| + (b−3)² = 0，求 aᵇ 的值。",["-8"],"兩項都 ≥0，和為 0 所以每項為 0：a=−2、b=3，aᵇ=(−2)³=−8。"],
+["容斥＋概率","由 1 至 100 的整數中隨機抽一個，能被 3 或 5 整除的概率是多少？（以分數表示）",["47/100"],"能被 3 整除 33 個、被 5 整除 20 個、同時被 15 整除 6 個。容斥：33+20−6=47，概率 47/100。"],
+["循環小數","求 6.3̇7̇ − 2.0̇5̇ 的值，並以循環小數表示。",["4.32","4.3̇2̇"],"6.3̇7̇=6+37/99，2.0̇5̇=2+5/99，相減=4+32/99=4.3̇2̇。"],
+["正因子和","求 2024 的正因子和。",["4320"],"2024=2³×11×23。因子和=(1+2+4+8)(1+11)(1+23)=15×12×24=4320。"],
+["平行線＋等腰三角形","AB // CD，FG = FH，∠CEH = 40°（圖同模擬試題），求 ∠AGH。",["160","160°"],"平行線得 ∠GFH=180°−40°=140°；等腰 FG=FH，底角 ∠FGH=(180°−140°)÷2=20°；∠AGH=180°−20°=160°。"],
+["韓信點兵","一個三位數除以 5 餘 2，除以 9 餘 4。這個三位數最小是多少？",["112"],"除以 9 餘 4：4、13、22…22 除以 5 餘 2，第一個解 22；之後加 LCM 45：22、67、112，三位數最小 112。"],
+["裂項相消","求 1/(1×2) + 1/(2×3) + … + 1/(19×20) 的值。",["19/20"],"每項拆做 1/k−1/(k+1)，中間全消，剩 1−1/20=19/20。"],
+["配方法","求 x² − 6x + 11 的最小值。",["2"],"配方：(x−3)²+2，平方 ≥0，最小值 2（x=3 時）。"],
+["割補／海倫公式","三角形三邊長 10、10、12，求它的面積。",["48"],"s=(10+10+12)/2=16，面積=√[16×6×6×4]=√2304=48。"],
+["時鐘追趕","7 時至 8 時之間，時針與分針第一次重疊是在 7 時幾分？（例如：38又2/11分）",["38又2/11分","38又2/11","7時38又2/11分"],"7 時正兩針相差 210°，分針每分鐘追 5.5°，210÷5.5=38又2/11 分，即 7 時 38又2/11 分。"],
+["根的判別式","方程 x² − 4x + k = 0 有兩個不同的實根，求整數 k 的最大值。",["3"],"Δ=16−4k>0 → k<4，整數 k 最大係 3。"]
+];
+const done={},wrong=new Set();
+function norm(s){return s.replace(/[\s　]/g,'').replace(/−/g,'-').replace(/（/g,'(').replace(/）/g,')').toLowerCase()}
+const quiz=document.getElementById('quiz');
+Q.forEach((q,i)=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<span class="tag">第 ${i+1} 題 · ${q[0]}</span><p>${q[1]}</p>
+ <input id="in${i}" placeholder="填寫答案"><button onclick="check(${i})">提交答案</button>
+ <button class="alt" onclick="document.getElementById('sol${i}').style.display='block'">睇解說</button>
+ <div id="msg${i}"></div><div class="sol" id="sol${i}">📖 ${q[3]}</div>`;
+ quiz.appendChild(d);
+});
+function update(){
+ const n=Object.values(done).filter(Boolean).length;
+ document.getElementById('score').textContent=`已掌握：${n} / 12　錯題清單：${wrong.size?[...wrong].map(i=>'第'+(i+1)+'題').join('、'):'未有'}${n===12?'　🏆 全部掌握！':''}`;
+}
+function check(i){
+ const v=norm(document.getElementById('in'+i).value);
+ const ok=Q[i][2].some(a=>norm(a)===v);
+ done[i]=ok; if(ok)wrong.delete(i); else wrong.add(i);
+ document.getElementById('msg'+i).innerHTML=ok?'<p class="ok">✅ 答啱，呢招掌握！</p>':'<p class="bad">❌ 答錯，入錯題清單——睇解說後重做同類題，連續答啱兩次先算掌握。</p>';
+ if(ok)document.getElementById('sol'+i).style.display='block';
+ update();
+}
+</script></body></html>
