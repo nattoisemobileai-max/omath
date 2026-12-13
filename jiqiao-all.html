@@ -64,6 +64,30 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 .vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .vidgrid .card{margin:0}
 @media print{header,#searchbox,.tabs{display:none}body{background:#fff}.family{break-inside:avoid}video{display:none}}
+
+.bigsec{color:var(--navy);font-size:27px;margin:30px 0 8px;border-bottom:4px solid var(--orange);padding-bottom:6px}
+.jumpnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.jumpnav a{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;text-decoration:none}
+.jumpnav a:hover{background:var(--yellow)}
+.fam-ov{margin:14px 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.fam-ov summary{background:var(--teal);color:#fff;font-size:21px;font-weight:900;padding:11px 18px;cursor:pointer}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;padding:16px}
+.fcard{background:linear-gradient(180deg,#fffbeb,#fef9c3);border:2px solid var(--orange);border-left:10px solid var(--orange);border-radius:14px;padding:14px 16px}
+.fcard-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fcard-formula{font-size:22px;font-weight:800;color:var(--navy);line-height:1.55;margin:10px 0;background:rgba(254,240,138,.65);border-radius:8px;padding:8px 10px}
+.fcard .source{margin:4px 0 0}
+.vidjump{margin:10px 0}.vidjump a{font-weight:900;color:var(--orangeD);text-decoration:none}
+@media print{#videos,.jumpnav,.vidjump{display:none}.fam-ov{break-inside:avoid}.fcard{break-inside:avoid}}
+
+.contest-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.chip{display:inline-block;border-radius:999px;padding:1px 12px;font-weight:900;font-size:14px;color:#fff}
+.chip-dwb{background:var(--orangeD)}
+.chip-hxh{background:var(--teal)}
+.chip-gah{background:#6d28d9}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 2px;font-size:16px}
+.legend .chip{margin-right:4px}
+#contestFilter{margin:10px 0 2px}
+@media print{#contestFilter{display:none}}
 </style>
 </head>
 <body>
@@ -73,204 +97,322 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 </header>
 <main>
 <div class="card">
-<p style="margin-top:0">全部 <b>42 招</b>、<b>10 個主技巧家族</b>。每招有技巧名、★ 優先級（★★★ 必識、★★ 常見、★ 認識下）、核心公式、一個簡單例子，同（資料來源：邊個奧數・邊一年・邊一題）。有 🎬 標記嘅招仲有廣東話技巧片，撳播放就睇到。</p>
+<p style="margin-top:0">全部 <b>42 招</b>、<b>10 個主技巧家族</b>。每招有技巧名、★ 優先級（★★★ 必識、★★ 常見、★ 認識下）、核心公式、一個簡單例子，同（資料來源：邊個奧數・邊一年・邊一題）。版面次序：<b>一、要背公式總覽 → 二、技巧詳解 → 三、技巧影片（頁底）</b>。有 🎬 標記嘅招喺頁底有廣東話技巧片。</p>
 <p class="mut">來源：大灣盃 2022／2023 真卷；華夏盃真卷（2017–2020、2022、2024、2025 初一初賽）；奧冠模擬試題 sample；港澳盃 2014 試題集補充官方文件。核實唔到年份嘅唔會作年份。</p>
 <div id="searchbox"><input id="search" type="search" placeholder="🔍 搜尋技巧（例如：容斥、絕對值、因式分解…）" aria-label="搜尋技巧"></div>
+
+<div class="legend" aria-label="比賽標籤圖例">
+<span><span class="chip chip-dwb">大灣盃</span>大灣盃會考（34 招）</span>
+<span><span class="chip chip-hxh">華夏盃</span>華夏盃會考（25 招）</span>
+<span><span class="chip chip-gah">港澳盃</span>港澳盃會考（2 招）</span>
+</div>
+<p class="mut" style="margin:4px 0">標籤點嚟：根據每招嘅真題資料來源同常見程度（大灣盃 2022／2023 真卷＋奧冠模擬試題、華夏盃真卷分類、港澳盃 2014 試題集補充）。港澳盃真題主要喺付費試題集，有證據先標，所以標得少啲。標籤係溫習參考，唔係保證嗰年一定出。</p>
+<div class="tabs" id="contestFilter" role="group" aria-label="按比賽篩選技巧">
+<button type="button" data-contest="all" class="on">全部 42 招</button>
+<button type="button" data-contest="大灣盃">大灣盃 34 招</button>
+<button type="button" data-contest="華夏盃">華夏盃 25 招</button>
+<button type="button" data-contest="港澳盃">港澳盃 2 招</button>
+</div>
 <p class="mut" id="searchNote"></p>
 </div>
 
-<h2 style="color:var(--navy)">🎬 技巧片總覽（9 條）</h2>
-<div class="vidgrid">
-<div class="card"><div class="vidlabel">▶ 技巧：容斥原理</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-rongchi.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：概率技巧</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-gailu.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：絕對值零點分段</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-jueduizhi.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：因式分解五招</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-yinshifenjie.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：分組分解＋十字相乘</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-fenzu.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：立方和與立方差公式</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-lifang.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：循環小數</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-xunhuan.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：正因子和</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-yinzihe.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：平行線＋等腰三角形</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-pingxing.mp4"></video></div>
-</div>
-<p class="mut">技巧片檔案放喺 dawanbei-2023/videos/ 入面；如果有條片播唔到，係嗰個 mp4 未上傳到 GitHub，上傳返就得。</p>
 
+<section id="formulas">
+<h2 class="bigsec">📌 一、要背公式總覽（42 招）</h2>
+<p class="mut">先背公式，後睇例子，最後先睇片。★★★ 必識、★★ 常見、★ 認識下。撳家族名跳過去；列印出嚟貼牆都得。</p>
+<nav class="jumpnav"><a href="#ov-0">一、分數分解</a><a href="#ov-1">二、非負＋絕對值</a><a href="#ov-2">三、方程消元</a><a href="#ov-3">四、容斥＋概率＋計數</a><a href="#ov-4">五、數列求和</a><a href="#ov-5">六、幾何</a><a href="#ov-6">七、代數變形／因式分解</a><a href="#ov-7">八、規律</a><a href="#ov-8">九、數論</a><a href="#ov-9">十、循環小數＋應用題</a><a href="#videos">🎬 技巧影片</a></nav>
+<details class="fam-ov" id="ov-0" open><summary>一、分數分解（2 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃" data-search="裂項相消 一、分數分解 大灣盃"><div class="fcard-head"><span class="techtag">裂項相消</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula"><span class="frac"><span class="num">1</span><span class="den">k(k+1)</span></span>=<span class="frac"><span class="num">1</span><span class="den">k</span></span>-<span class="frac"><span class="num">1</span><span class="den">k+1</span></span>，中間全部相消，淨低頭尾</div><p class="source">（大灣盃 2023 Q1；大灣盃 2022 Q9）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="間隔裂項 一、分數分解 大灣盃"><div class="fcard-head"><span class="techtag">間隔裂項</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula"><span class="frac"><span class="num">d</span><span class="den">k(k+d)</span></span>=<span class="frac"><span class="num">1</span><span class="den">k</span></span>-<span class="frac"><span class="num">1</span><span class="den">k+d</span></span>；分子唔等於間隔，先抽係數調整</div><p class="source">（大灣盃 2023 Q5）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-1" open><summary>二、非負＋絕對值（5 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="非負性質：平方和為零 二、非負＋絕對值 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">非負性質：平方和為零</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">a<sup>2</sup>+b<sup>2</sup>=0 ⇒ a=0, b=0（平方、絕對值永遠 ≥ 0）</div><p class="source">（大灣盃 2023 Q2；大灣盃 2022 Q5；華夏盃 2017 初賽 Q17）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="非負＋配對相消 二、非負＋絕對值 大灣盃"><div class="fcard-head"><span class="techtag">非負＋配對相消</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">先用非負性質搵未知數，再將長串加減兩兩配對</div><p class="source">（大灣盃 2023 Q12）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="巢狀絕對值：由內至外拆 二、非負＋絕對值 大灣盃"><div class="fcard-head"><span class="techtag">巢狀絕對值：由內至外拆</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">一層包一層：由最入層拆起，負數變正</div><p class="source">（大灣盃 2023 Q8）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="絕對值零點分段 二、非負＋絕對值 大灣盃"><div class="fcard-head"><span class="techtag">絕對值零點分段</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">零點切開數線分段討論；或用直接計法：中間段方程解完要驗證範圍</div><p class="source">（大灣盃 2023 Q17；大灣盃 2022 Q19）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="取整函數 二、非負＋絕對值 大灣盃"><div class="fcard-head"><span class="techtag">取整函數</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">⌊ x⌋ = 唔大過 x 嘅最大整數；負數要向左數</div><p class="source">（大灣盃 2022 Q8）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-2" open><summary>三、方程消元（5 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="去分母解方程 三、方程消元 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">去分母解方程</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">成條式乘分母嘅最小公倍數，右邊常數都要乘，唔好漏</div><p class="source">（大灣盃 2023 Q3；大灣盃 2022 Q1；華夏盃 2017 初賽 Q3、2019 初賽 Q16）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="加減消元法 三、方程消元 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">加減消元法</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">只問一個未知數，就專心消走另一個，唔使硬解成個方程組</div><p class="source">（大灣盃 2023 Q4；大灣盃 2022 Q2、Q11；華夏盃 2022 初賽 Q13、2024 初賽 Q8）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="整體代入／整體消元 三、方程消元 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">整體代入／整體消元</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">重複出現嘅一嚿式當一個整體，唔好拆開</div><p class="source">（大灣盃 2023 Q14；大灣盃 2022 Q13；華夏盃 2020 初賽 Q8）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="不等式數整數解 三、方程消元 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">不等式數整數解</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">先解不等式，再數範圍入面嘅整數；邊界分清 < 定 ≤</div><p class="source">（大灣盃 2023 Q15；大灣盃 2022 Q12；華夏盃 2020 初賽 Q3、Q10）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="根的判別式 三、方程消元 大灣盃"><div class="fcard-head"><span class="techtag">根的判別式</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">Δ=b<sup>2</sup>-4ac≥ 0 先有實根；求極值記得驗證可以達到</div><p class="source">（大灣盃 2023 Q19）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-3" open><summary>四、容斥＋概率＋計數（3 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="容斥原理：倍數計數 四、容斥＋概率＋計數 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">容斥原理：倍數計數</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">|A∪ B|=|A|+|B|-|A∩ B|；N 以內 d 嘅倍數有 ⌊ N/d⌋ 個</div><p class="source">（大灣盃 2023 Q6；大灣盃 2022 Q6；華夏盃 2019 初賽 Q5、2024 初賽 Q7）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="容斥＋組合概率 四、容斥＋概率＋計數 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">容斥＋組合概率</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">C(n,2)=<span class="frac"><span class="num">n(n-1)</span><span class="den">2</span></span>；概率 = 合資格組合 ÷ 全部組合</div><p class="source">（大灣盃 2023 Q13；大灣盃 2022 Q20；華夏盃 2019 初賽 Q15）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="乘法原理：排列計數 四、容斥＋概率＋計數 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">乘法原理：排列計數</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">逐個位揀，揀完少一個選擇，全部乘埋</div><p class="source">（奧冠模擬試題・小學組 Q3；華夏盃 2019 初賽 Q4、2025 初賽 Q9）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-4" open><summary>五、數列求和（4 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="等比數列：補項法／錯位相減 五、數列求和 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">等比數列：補項法／錯位相減</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">S=<span class="frac"><span class="num">a(1-r<sup>n</sup>)</span><span class="den">1-r</span></span>；逐項減半就補多一項再減返</div><p class="source">（大灣盃 2023 Q7；大灣盃 2022 Q7；華夏盃 2017 初賽 Q8）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="平方和公式 五、數列求和 大灣盃"><div class="fcard-head"><span class="techtag">平方和公式</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">1<sup>2</sup>+2<sup>2</sup>+…+n<sup>2</sup>=<span class="frac"><span class="num">n(n+1)(2n+1)</span><span class="den">6</span></span></div><p class="source">（大灣盃 2022 Q3）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="立方和公式 五、數列求和 大灣盃"><div class="fcard-head"><span class="techtag">立方和公式</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">1<sup>3</sup>+2<sup>3</sup>+…+n<sup>3</sup>=(<span class="frac"><span class="num">n(n+1)</span><span class="den">2</span></span>)<sup>2</sup></div><p class="source">（大灣盃 2023 Q16）</p></div>
+<div class="fcard" data-contests="華夏盃" data-search="等差數列求和 五、數列求和 華夏盃"><div class="fcard-head"><span class="techtag">等差數列求和</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">S=(首項+尾項)×項數÷ 2</div><p class="source">（華夏盃 2017 初賽 Q6）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-5" open><summary>六、幾何（8 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="餘角／補角＋設元法 六、幾何 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">餘角／補角＋設元法</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">互餘加埋 90°，互補加埋 180°，唔好撈亂</div><p class="source">（大灣盃 2023 Q9 ⚠️官方解析誤用互補；華夏盃 2020 初賽 Q6）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="割補法（面積法） 六、幾何 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">割補法（面積法）</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">唔規則圖形面積 = 矩形面積 - 周圍三角形面積</div><p class="source">（大灣盃 2023 Q20；大灣盃 2022 Q18；華夏盃 2024 初賽 Q5、2025 初賽 Q12）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="海倫公式＋畢氏定理 六、幾何 大灣盃"><div class="fcard-head"><span class="techtag">海倫公式＋畢氏定理</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">S=√(s(s-a)(s-b)(s-c))，s=<span class="frac"><span class="num">a+b+c</span><span class="den">2</span></span>；直角三角形 a<sup>2</sup>+b<sup>2</sup>=c<sup>2</sup></div><p class="source">（大灣盃 2023 Q18）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="平行線＋等腰三角形 六、幾何 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">平行線＋等腰三角形</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">同位角相等、內錯角相等、同旁內角互補；等腰三角形底角相等</div><p class="source">（奧冠模擬試題・中一至中二 Q3；華夏盃 2017 初賽 Q12）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="比例設元＋外角定理 六、幾何 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">比例設元＋外角定理</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">角度成比例就設 k、2k、3k；外角 = 兩個唔相鄰內角之和</div><p class="source">（大灣盃 2022 Q10；華夏盃 2019 初賽 Q14）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="多邊形對角線公式 六、幾何 大灣盃"><div class="fcard-head"><span class="techtag">多邊形對角線公式</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">n 邊形對角線 =<span class="frac"><span class="num">n(n-3)</span><span class="den">2</span></span></div><p class="source">（大灣盃 2022 Q17）</p></div>
+<div class="fcard" data-contests="港澳盃" data-search="中點坐標公式 六、幾何 港澳盃"><div class="fcard-head"><span class="techtag">中點坐標公式</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：港澳盃"><span class="chip chip-gah">港澳盃</span></div><div class="fcard-formula">中點 M=(<span class="frac"><span class="num">x<sub>1</sub>+x<sub>2</sub></span><span class="den">2</span></span>,<span class="frac"><span class="num">y<sub>1</sub>+y<sub>2</sub></span><span class="den">2</span></span>)；知中點同一端，另一端 =2M- 已知端</div><p class="source">（港澳盃試題集 2014 年版補充・初賽中一 Q13）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="立體體積：分件相加 六、幾何 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">立體體積：分件相加</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">正方體體積 = 棱長<sup>3</sup>；組合立體逐件計再加</div><p class="source">（奧冠模擬試題・小學組 Q2；華夏盃 2024 初賽 Q14、2025 初賽 Q19）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-6" open><summary>七、代數變形／因式分解（3 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃" data-search="配方法＋平方差公式 七、代數變形／因式分解 大灣盃"><div class="fcard-head"><span class="techtag">配方法＋平方差公式</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">加 (<span class="frac"><span class="num">b</span><span class="den">2</span></span>)<sup>2</sup> 配完全平方，再用 a<sup>2</sup>-b<sup>2</sup>=(a+b)(a-b)</div><p class="source">（大灣盃 2023 Q11）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="分組分解＋十字相乘法 七、代數變形／因式分解 大灣盃"><div class="fcard-head"><span class="techtag">分組分解＋十字相乘法</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">頭尾拆開，交叉相乘之和 = 中間項；乘返開自查</div><p class="source">（大灣盃 2022 Q14）</p></div>
+<div class="fcard" data-contests="大灣盃" data-search="因式分解五招 七、代數變形／因式分解 大灣盃"><div class="fcard-head"><span class="techtag">因式分解五招</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">提取公因式 ma+mb=m(a+b)；完全平方 a<sup>2</sup>±2ab+b<sup>2</sup>=(a± b)<sup>2</sup>；立方和差 a<sup>3</sup>± b<sup>3</sup>=(a± b)(a<sup>2</sup>∓ ab+b<sup>2</sup>)</div><p class="source">（Say 筆記五招；大灣盃 2023 Q11、2022 Q14 實戰）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-7" open><summary>八、規律（2 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃" data-search="尾數週期規律 八、規律 大灣盃"><div class="fcard-head"><span class="techtag">尾數週期規律</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div><div class="fcard-formula">尾數每幾次循環一次；指數除週期，餘 0 攞週期最後一個</div><p class="source">（大灣盃 2023 Q10；大灣盃 2022 Q4）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="數字規律：111…1 平方 八、規律 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">數字規律：111…1 平方</span><span class="stars">★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">11<sup>2</sup>=121、111<sup>2</sup>=12321、1111<sup>2</sup>=1234321（升到中間再跌）</div><p class="source">（奧冠模擬試題・小學組 Q1；華夏盃 2018 初賽 Q8 週期規律）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-8" open><summary>九、數論（5 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="質因數分解 九、數論 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">質因數分解</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">逐個質數試除，寫成冪嘅乘積；之後因子、倍數問題都靠佢</div><p class="source">（大灣盃 2022 Q16；華夏盃 2017 初賽 Q15）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="正因子和公式 九、數論 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">正因子和公式</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">n=p<sup>a</sup> q<sup>b</sup>⇒ 因子和 =(1+p+…+p<sup>a</sup>)(1+q+…+q<sup>b</sup>)</div><p class="source">（奧冠模擬試題・中一至中二 Q2；華夏盃 2018 初賽 Q20、2025 初賽 Q6）</p></div>
+<div class="fcard" data-contests="華夏盃" data-search="整除與餘數 九、數論 華夏盃"><div class="fcard-head"><span class="techtag">整除與餘數</span><span class="stars">★★★</span></div><div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">被除數 = 除數 × 商 + 餘數；餘數相同 ⇒ 兩數之差係除數嘅倍數</div><p class="source">（華夏盃 2017 初賽 Q1；2019 初賽 Q10、Q20；2024 初賽 Q18、Q19）</p></div>
+<div class="fcard" data-contests="華夏盃" data-search="最大公因數／最小公倍數 九、數論 華夏盃"><div class="fcard-head"><span class="techtag">最大公因數／最小公倍數</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">a× b=gcd(a,b)×lcm(a,b)；求同時整除用最小公倍數</div><p class="source">（華夏盃 2017 初賽 Q13；2020 初賽 Q1；2025 初賽 Q15）</p></div>
+<div class="fcard" data-contests="港澳盃" data-search="階乘與最大公因數 九、數論 港澳盃"><div class="fcard-head"><span class="techtag">階乘與最大公因數</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：港澳盃"><span class="chip chip-gah">港澳盃</span></div><div class="fcard-formula">n!=1×2×…× n；細階乘整除大階乘</div><p class="source">（港澳盃試題集 2014 年版補充・初賽中一 Q9）</p></div>
+</div></details>
+<details class="fam-ov" id="ov-9" open><summary>十、循環小數＋應用題（5 招）</summary><div class="ovgrid">
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="循環小數轉分數 十、循環小數＋應用題 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">循環小數轉分數</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">設 x，乘 10 嘅冪令循環節對齊，相減消走循環節</div><p class="source">（奧冠模擬試題・中一至中二 Q1；華夏盃 2025 初賽 Q8）</p></div>
+<div class="fcard" data-contests="華夏盃" data-search="新定義運算 十、循環小數＋應用題 華夏盃"><div class="fcard-head"><span class="techtag">新定義運算</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">題目俾一個新符號定義，照定義代入計，唔好用舊運算習慣</div><p class="source">（華夏盃 2020 初賽 Q5、Q17；2022 初賽 Q10、Q19；2025 初賽 Q5）</p></div>
+<div class="fcard" data-contests="大灣盃 華夏盃" data-search="時鐘追趕 十、循環小數＋應用題 大灣盃 華夏盃"><div class="fcard-head"><span class="techtag">時鐘追趕</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">分針每分鐘行 6°，時針 0.5°，分針每分鐘追 5.5°</div><p class="source">（大灣盃 2022 Q15；華夏盃 2019 初賽 Q3）</p></div>
+<div class="fcard" data-contests="華夏盃" data-search="行程問題：相遇／追及 十、循環小數＋應用題 華夏盃"><div class="fcard-head"><span class="techtag">行程問題：相遇／追及</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">相遇：距離 ÷ 速度和 = 時間；追及：距離差 ÷ 速度差 = 時間</div><p class="source">（華夏盃 2022 初賽 Q14、2024 初賽 Q15、2018 初賽 Q2）</p></div>
+<div class="fcard" data-contests="華夏盃" data-search="濃度／百分比混合 十、循環小數＋應用題 華夏盃"><div class="fcard-head"><span class="techtag">濃度／百分比混合</span><span class="stars">★★</span></div><div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div><div class="fcard-formula">溶質總量唔變：新濃度 = 各份溶質之和 ÷ 總重量</div><p class="source">（華夏盃 2019 初賽 Q1、Q9；2017 初賽 Q2、Q11；2022 初賽 Q8）</p></div>
+</div></details>
+</section>
+<h2 class="bigsec">📖 二、技巧詳解（例子＋出處）</h2>
 <details class="family" open>
 <summary>一、分數分解（2 招）</summary>
-<article class="tech" data-search="裂項相消 一、分數分解">
+<article class="tech" data-contests="大灣盃" data-search="裂項相消 一、分數分解 大灣盃">
 <div class="techhead"><span class="techtag">裂項相消</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula"><span class="frac"><span class="num">1</span><span class="den">k(k+1)</span></span>=<span class="frac"><span class="num">1</span><span class="den">k</span></span>-<span class="frac"><span class="num">1</span><span class="den">k+1</span></span>，中間全部相消，淨低頭尾</div>
 <p class="example">例：<span class="frac"><span class="num">1</span><span class="den">1×2</span></span>+<span class="frac"><span class="num">1</span><span class="den">2×3</span></span>+…+<span class="frac"><span class="num">1</span><span class="den">9×10</span></span>=1-<span class="frac"><span class="num">1</span><span class="den">10</span></span>=<span class="frac"><span class="num">9</span><span class="den">10</span></span></p>
-<p class="source">（大灣盃 2023 Q1；大灣盃 2022 Q9）</p></article><article class="tech" data-search="間隔裂項 一、分數分解">
+<p class="source">（大灣盃 2023 Q1；大灣盃 2022 Q9）</p></article><article class="tech" data-contests="大灣盃" data-search="間隔裂項 一、分數分解 大灣盃">
 <div class="techhead"><span class="techtag">間隔裂項</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula"><span class="frac"><span class="num">d</span><span class="den">k(k+d)</span></span>=<span class="frac"><span class="num">1</span><span class="den">k</span></span>-<span class="frac"><span class="num">1</span><span class="den">k+d</span></span>；分子唔等於間隔，先抽係數調整</div>
 <p class="example">例：<span class="frac"><span class="num">3</span><span class="den">1×4</span></span>+<span class="frac"><span class="num">3</span><span class="den">4×7</span></span>+<span class="frac"><span class="num">3</span><span class="den">7×10</span></span>=1-<span class="frac"><span class="num">1</span><span class="den">10</span></span>=<span class="frac"><span class="num">9</span><span class="den">10</span></span></p>
 <p class="source">（大灣盃 2023 Q5）</p></article></details><details class="family" open>
 <summary>二、非負＋絕對值（5 招）</summary>
-<article class="tech" data-search="非負性質：平方和為零 二、非負＋絕對值">
+<article class="tech" data-contests="大灣盃 華夏盃" data-search="非負性質：平方和為零 二、非負＋絕對值 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">非負性質：平方和為零</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">a<sup>2</sup>+b<sup>2</sup>=0 ⇒ a=0, b=0（平方、絕對值永遠 ≥ 0）</div>
 <p class="example">例：(x-3)<sup>2</sup>+(y+2)<sup>2</sup>=0 ⇒ x=3, y=-2, x+y=1</p>
-<p class="source">（大灣盃 2023 Q2；大灣盃 2022 Q5；華夏盃 2017 初賽 Q17）</p></article><article class="tech" data-search="非負＋配對相消 二、非負＋絕對值">
+<p class="source">（大灣盃 2023 Q2；大灣盃 2022 Q5；華夏盃 2017 初賽 Q17）</p></article><article class="tech" data-contests="大灣盃" data-search="非負＋配對相消 二、非負＋絕對值 大灣盃">
 <div class="techhead"><span class="techtag">非負＋配對相消</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">先用非負性質搵未知數，再將長串加減兩兩配對</div>
 <p class="example">例：1-2+3-4+…-100=50×(-1)=-50</p>
-<p class="source">（大灣盃 2023 Q12）</p></article><article class="tech" data-search="巢狀絕對值：由內至外拆 二、非負＋絕對值">
+<p class="source">（大灣盃 2023 Q12）</p></article><article class="tech" data-contests="大灣盃" data-search="巢狀絕對值：由內至外拆 二、非負＋絕對值 大灣盃">
 <div class="techhead"><span class="techtag">巢狀絕對值：由內至外拆</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">一層包一層：由最入層拆起，負數變正</div>
 <p class="example">例：||-5|-8|=|5-8|=3</p>
-<p class="source">（大灣盃 2023 Q8）</p></article><article class="tech" data-search="絕對值零點分段 二、非負＋絕對值">
+<p class="source">（大灣盃 2023 Q8）</p></article><article class="tech" data-contests="大灣盃" data-search="絕對值零點分段 二、非負＋絕對值 大灣盃">
 <div class="techhead"><span class="techtag">絕對值零點分段</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">零點切開數線分段討論；或用直接計法：中間段方程解完要驗證範圍</div>
 <p class="example">例：|x-2|+|x+3|=7，分三段得 x=3 或 x=-4（代入驗證啱）</p>
-<p class="source">（大灣盃 2023 Q17；大灣盃 2022 Q19）</p><div class="vid"><div class="vidlabel">▶ 技巧片：絕對值零點分段</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-jueduizhi.mp4"></video></div></article><article class="tech" data-search="取整函數 二、非負＋絕對值">
+<p class="source">（大灣盃 2023 Q17；大灣盃 2022 Q19）</p><p class="vidjump"><a href="#videos">🎬 技巧片：絕對值零點分段（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="大灣盃" data-search="取整函數 二、非負＋絕對值 大灣盃">
 <div class="techhead"><span class="techtag">取整函數</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">⌊ x⌋ = 唔大過 x 嘅最大整數；負數要向左數</div>
 <p class="example">例：⌊ -2.3⌋=-3（唔係 -2！），⌊ 5.9⌋=5</p>
 <p class="source">（大灣盃 2022 Q8）</p></article></details><details class="family" open>
 <summary>三、方程消元（5 招）</summary>
-<article class="tech" data-search="去分母解方程 三、方程消元">
+<article class="tech" data-contests="大灣盃 華夏盃" data-search="去分母解方程 三、方程消元 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">去分母解方程</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">成條式乘分母嘅最小公倍數，右邊常數都要乘，唔好漏</div>
 <p class="example">例：<span class="frac"><span class="num">x</span><span class="den">3</span></span>+<span class="frac"><span class="num">x</span><span class="den">4</span></span>=7，乘 12：4x+3x=84，x=12</p>
-<p class="source">（大灣盃 2023 Q3；大灣盃 2022 Q1；華夏盃 2017 初賽 Q3、2019 初賽 Q16）</p></article><article class="tech" data-search="加減消元法 三、方程消元">
+<p class="source">（大灣盃 2023 Q3；大灣盃 2022 Q1；華夏盃 2017 初賽 Q3、2019 初賽 Q16）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="加減消元法 三、方程消元 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">加減消元法</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">只問一個未知數，就專心消走另一個，唔使硬解成個方程組</div>
 <p class="example">例：x+y=10、x-y=4，相加得 2x=14，x=7</p>
-<p class="source">（大灣盃 2023 Q4；大灣盃 2022 Q2、Q11；華夏盃 2022 初賽 Q13、2024 初賽 Q8）</p></article><article class="tech" data-search="整體代入／整體消元 三、方程消元">
+<p class="source">（大灣盃 2023 Q4；大灣盃 2022 Q2、Q11；華夏盃 2022 初賽 Q13、2024 初賽 Q8）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="整體代入／整體消元 三、方程消元 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">整體代入／整體消元</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">重複出現嘅一嚿式當一個整體，唔好拆開</div>
 <p class="example">例：a+b=5，求 (a+b)<sup>2</sup>-2(a+b)=25-10=15</p>
-<p class="source">（大灣盃 2023 Q14；大灣盃 2022 Q13；華夏盃 2020 初賽 Q8）</p></article><article class="tech" data-search="不等式數整數解 三、方程消元">
+<p class="source">（大灣盃 2023 Q14；大灣盃 2022 Q13；華夏盃 2020 初賽 Q8）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="不等式數整數解 三、方程消元 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">不等式數整數解</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">先解不等式，再數範圍入面嘅整數；邊界分清 < 定 ≤</div>
 <p class="example">例：2x-1<9 ⇒ x<5，正整數解 1、2、3、4，共 4 個</p>
-<p class="source">（大灣盃 2023 Q15；大灣盃 2022 Q12；華夏盃 2020 初賽 Q3、Q10）</p></article><article class="tech" data-search="根的判別式 三、方程消元">
+<p class="source">（大灣盃 2023 Q15；大灣盃 2022 Q12；華夏盃 2020 初賽 Q3、Q10）</p></article><article class="tech" data-contests="大灣盃" data-search="根的判別式 三、方程消元 大灣盃">
 <div class="techhead"><span class="techtag">根的判別式</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">Δ=b<sup>2</sup>-4ac≥ 0 先有實根；求極值記得驗證可以達到</div>
 <p class="example">例：x<sup>2</sup>-4x+c=0 有實根 ⇒ 16-4c≥ 0，c 最大整數 =4</p>
 <p class="source">（大灣盃 2023 Q19）</p></article></details><details class="family" open>
 <summary>四、容斥＋概率＋計數（3 招）</summary>
-<article class="tech" data-search="容斥原理：倍數計數 四、容斥＋概率＋計數">
+<article class="tech" data-contests="大灣盃 華夏盃" data-search="容斥原理：倍數計數 四、容斥＋概率＋計數 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">容斥原理：倍數計數</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">|A∪ B|=|A|+|B|-|A∩ B|；N 以內 d 嘅倍數有 ⌊ N/d⌋ 個</div>
 <p class="example">例：1–30 入面 2 或 3 嘅倍數 =15+10-5=20 個</p>
-<p class="source">（大灣盃 2023 Q6；大灣盃 2022 Q6；華夏盃 2019 初賽 Q5、2024 初賽 Q7）</p><div class="vid"><div class="vidlabel">▶ 技巧片：容斥原理</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-rongchi.mp4"></video></div></article><article class="tech" data-search="容斥＋組合概率 四、容斥＋概率＋計數">
+<p class="source">（大灣盃 2023 Q6；大灣盃 2022 Q6；華夏盃 2019 初賽 Q5、2024 初賽 Q7）</p><p class="vidjump"><a href="#videos">🎬 技巧片：容斥原理（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="容斥＋組合概率 四、容斥＋概率＋計數 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">容斥＋組合概率</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">C(n,2)=<span class="frac"><span class="num">n(n-1)</span><span class="den">2</span></span>；概率 = 合資格組合 ÷ 全部組合</div>
 <p class="example">例：袋有 3 紅 2 藍，抽 2 個都係紅：<span class="frac"><span class="num">C(3,2)</span><span class="den">C(5,2)</span></span>=<span class="frac"><span class="num">3</span><span class="den">10</span></span></p>
-<p class="source">（大灣盃 2023 Q13；大灣盃 2022 Q20；華夏盃 2019 初賽 Q15）</p><div class="vid"><div class="vidlabel">▶ 技巧片：概率技巧</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-gailu.mp4"></video></div><div class="vid"><div class="vidlabel">▶ 技巧片：容斥原理</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-rongchi.mp4"></video></div></article><article class="tech" data-search="乘法原理：排列計數 四、容斥＋概率＋計數">
+<p class="source">（大灣盃 2023 Q13；大灣盃 2022 Q20；華夏盃 2019 初賽 Q15）</p><p class="vidjump"><a href="#videos">🎬 技巧片：概率技巧（去頁底影片區睇）↓</a></p><p class="vidjump"><a href="#videos">🎬 技巧片：容斥原理（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="乘法原理：排列計數 四、容斥＋概率＋計數 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">乘法原理：排列計數</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">逐個位揀，揀完少一個選擇，全部乘埋</div>
 <p class="example">例：用 1、2、3、4 組唔重複四位數：4×3×2×1=24 個</p>
 <p class="source">（奧冠模擬試題・小學組 Q3；華夏盃 2019 初賽 Q4、2025 初賽 Q9）</p></article></details><details class="family" open>
 <summary>五、數列求和（4 招）</summary>
-<article class="tech" data-search="等比數列：補項法／錯位相減 五、數列求和">
+<article class="tech" data-contests="大灣盃 華夏盃" data-search="等比數列：補項法／錯位相減 五、數列求和 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">等比數列：補項法／錯位相減</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">S=<span class="frac"><span class="num">a(1-r<sup>n</sup>)</span><span class="den">1-r</span></span>；逐項減半就補多一項再減返</div>
 <p class="example">例：<span class="frac"><span class="num">1</span><span class="den">2</span></span>+<span class="frac"><span class="num">1</span><span class="den">4</span></span>+<span class="frac"><span class="num">1</span><span class="den">8</span></span>+<span class="frac"><span class="num">1</span><span class="den">16</span></span>=1-<span class="frac"><span class="num">1</span><span class="den">16</span></span>=<span class="frac"><span class="num">15</span><span class="den">16</span></span></p>
-<p class="source">（大灣盃 2023 Q7；大灣盃 2022 Q7；華夏盃 2017 初賽 Q8）</p></article><article class="tech" data-search="平方和公式 五、數列求和">
+<p class="source">（大灣盃 2023 Q7；大灣盃 2022 Q7；華夏盃 2017 初賽 Q8）</p></article><article class="tech" data-contests="大灣盃" data-search="平方和公式 五、數列求和 大灣盃">
 <div class="techhead"><span class="techtag">平方和公式</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">1<sup>2</sup>+2<sup>2</sup>+…+n<sup>2</sup>=<span class="frac"><span class="num">n(n+1)(2n+1)</span><span class="den">6</span></span></div>
 <p class="example">例：1<sup>2</sup>+…+10<sup>2</sup>=<span class="frac"><span class="num">10×11×21</span><span class="den">6</span></span>=385</p>
-<p class="source">（大灣盃 2022 Q3）</p></article><article class="tech" data-search="立方和公式 五、數列求和">
+<p class="source">（大灣盃 2022 Q3）</p></article><article class="tech" data-contests="大灣盃" data-search="立方和公式 五、數列求和 大灣盃">
 <div class="techhead"><span class="techtag">立方和公式</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">1<sup>3</sup>+2<sup>3</sup>+…+n<sup>3</sup>=(<span class="frac"><span class="num">n(n+1)</span><span class="den">2</span></span>)<sup>2</sup></div>
 <p class="example">例：1<sup>3</sup>+2<sup>3</sup>+3<sup>3</sup>+4<sup>3</sup>=(<span class="frac"><span class="num">4×5</span><span class="den">2</span></span>)<sup>2</sup>=100</p>
-<p class="source">（大灣盃 2023 Q16）</p></article><article class="tech" data-search="等差數列求和 五、數列求和">
+<p class="source">（大灣盃 2023 Q16）</p></article><article class="tech" data-contests="華夏盃" data-search="等差數列求和 五、數列求和 華夏盃">
 <div class="techhead"><span class="techtag">等差數列求和</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">S=(首項+尾項)×項數÷ 2</div>
 <p class="example">例：1+2+…+100=<span class="frac"><span class="num">(1+100)×100</span><span class="den">2</span></span>=5050</p>
 <p class="source">（華夏盃 2017 初賽 Q6）</p></article></details><details class="family" open>
 <summary>六、幾何（8 招）</summary>
-<article class="tech" data-search="餘角／補角＋設元法 六、幾何">
+<article class="tech" data-contests="大灣盃 華夏盃" data-search="餘角／補角＋設元法 六、幾何 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">餘角／補角＋設元法</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">互餘加埋 90°，互補加埋 180°，唔好撈亂</div>
 <p class="example">例：∠ A=2∠ B 且互餘 ⇒ 3∠ B=90°，∠ A=60°</p>
-<p class="source">（大灣盃 2023 Q9 ⚠️官方解析誤用互補；華夏盃 2020 初賽 Q6）</p></article><article class="tech" data-search="割補法（面積法） 六、幾何">
+<p class="source">（大灣盃 2023 Q9 ⚠️官方解析誤用互補；華夏盃 2020 初賽 Q6）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="割補法（面積法） 六、幾何 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">割補法（面積法）</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">唔規則圖形面積 = 矩形面積 - 周圍三角形面積</div>
 <p class="example">例：4×3 矩形切一半，三角形面積 =<span class="frac"><span class="num">4×3</span><span class="den">2</span></span>=6</p>
-<p class="source">（大灣盃 2023 Q20；大灣盃 2022 Q18；華夏盃 2024 初賽 Q5、2025 初賽 Q12）</p></article><article class="tech" data-search="海倫公式＋畢氏定理 六、幾何">
+<p class="source">（大灣盃 2023 Q20；大灣盃 2022 Q18；華夏盃 2024 初賽 Q5、2025 初賽 Q12）</p></article><article class="tech" data-contests="大灣盃" data-search="海倫公式＋畢氏定理 六、幾何 大灣盃">
 <div class="techhead"><span class="techtag">海倫公式＋畢氏定理</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">S=√(s(s-a)(s-b)(s-c))，s=<span class="frac"><span class="num">a+b+c</span><span class="den">2</span></span>；直角三角形 a<sup>2</sup>+b<sup>2</sup>=c<sup>2</sup></div>
 <p class="example">例：邊 5、5、6：s=8，S=√(8×3×3×2)=12</p>
-<p class="source">（大灣盃 2023 Q18）</p><div class="vid"><div class="vidlabel">▶ 2023 Q18 解說片（海倫公式實戰）</div><video controls preload="none" src="dawanbei-2023/videos/q18.mp4"></video></div></article><article class="tech" data-search="平行線＋等腰三角形 六、幾何">
+<p class="source">（大灣盃 2023 Q18）</p><p class="vidjump"><a href="#videos">🎬 2023 Q18 解說片（海倫公式實戰）（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="平行線＋等腰三角形 六、幾何 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">平行線＋等腰三角形</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">同位角相等、內錯角相等、同旁內角互補；等腰三角形底角相等</div>
 <p class="example">例：同位角 30°⇒ 頂角 150°⇒ 底角 15°⇒ 所求角 165°</p>
-<p class="source">（奧冠模擬試題・中一至中二 Q3；華夏盃 2017 初賽 Q12）</p><div class="vid"><div class="vidlabel">▶ 技巧片：平行線＋等腰三角形</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-pingxing.mp4"></video></div></article><article class="tech" data-search="比例設元＋外角定理 六、幾何">
+<p class="source">（奧冠模擬試題・中一至中二 Q3；華夏盃 2017 初賽 Q12）</p><p class="vidjump"><a href="#videos">🎬 技巧片：平行線＋等腰三角形（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="比例設元＋外角定理 六、幾何 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">比例設元＋外角定理</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">角度成比例就設 k、2k、3k；外角 = 兩個唔相鄰內角之和</div>
 <p class="example">例：三角形三角比例 1:2:3⇒30°,60°,90°</p>
-<p class="source">（大灣盃 2022 Q10；華夏盃 2019 初賽 Q14）</p></article><article class="tech" data-search="多邊形對角線公式 六、幾何">
+<p class="source">（大灣盃 2022 Q10；華夏盃 2019 初賽 Q14）</p></article><article class="tech" data-contests="大灣盃" data-search="多邊形對角線公式 六、幾何 大灣盃">
 <div class="techhead"><span class="techtag">多邊形對角線公式</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">n 邊形對角線 =<span class="frac"><span class="num">n(n-3)</span><span class="den">2</span></span></div>
 <p class="example">例：八邊形對角線 =<span class="frac"><span class="num">8×5</span><span class="den">2</span></span>=20 條</p>
-<p class="source">（大灣盃 2022 Q17）</p></article><article class="tech" data-search="中點坐標公式 六、幾何">
+<p class="source">（大灣盃 2022 Q17）</p></article><article class="tech" data-contests="港澳盃" data-search="中點坐標公式 六、幾何 港澳盃">
 <div class="techhead"><span class="techtag">中點坐標公式</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：港澳盃"><span class="chip chip-gah">港澳盃</span></div>
 <div class="formula">中點 M=(<span class="frac"><span class="num">x<sub>1</sub>+x<sub>2</sub></span><span class="den">2</span></span>,<span class="frac"><span class="num">y<sub>1</sub>+y<sub>2</sub></span><span class="den">2</span></span>)；知中點同一端，另一端 =2M- 已知端</div>
 <p class="example">例：A(2,4)、中點 M(5,7)⇒ B=(8,10)</p>
-<p class="source">（港澳盃試題集 2014 年版補充・初賽中一 Q13）</p></article><article class="tech" data-search="立體體積：分件相加 六、幾何">
+<p class="source">（港澳盃試題集 2014 年版補充・初賽中一 Q13）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="立體體積：分件相加 六、幾何 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">立體體積：分件相加</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">正方體體積 = 棱長<sup>3</sup>；組合立體逐件計再加</div>
 <p class="example">例：大正方體棱 6cm＋小正方體棱 4cm：6<sup>3</sup>+4<sup>3</sup>=216+64=280 cm³</p>
 <p class="source">（奧冠模擬試題・小學組 Q2；華夏盃 2024 初賽 Q14、2025 初賽 Q19）</p></article></details><details class="family" open>
 <summary>七、代數變形／因式分解（3 招）</summary>
-<article class="tech" data-search="配方法＋平方差公式 七、代數變形／因式分解">
+<article class="tech" data-contests="大灣盃" data-search="配方法＋平方差公式 七、代數變形／因式分解 大灣盃">
 <div class="techhead"><span class="techtag">配方法＋平方差公式</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">加 (<span class="frac"><span class="num">b</span><span class="den">2</span></span>)<sup>2</sup> 配完全平方，再用 a<sup>2</sup>-b<sup>2</sup>=(a+b)(a-b)</div>
 <p class="example">例：x<sup>2</sup>+6x+8=(x+3)<sup>2</sup>-1=(x+2)(x+4)</p>
-<p class="source">（大灣盃 2023 Q11）</p><div class="vid"><div class="vidlabel">▶ 2023 Q11 解說片（配方法實戰）</div><video controls preload="none" src="dawanbei-2023/videos/q11.mp4"></video></div></article><article class="tech" data-search="分組分解＋十字相乘法 七、代數變形／因式分解">
+<p class="source">（大灣盃 2023 Q11）</p><p class="vidjump"><a href="#videos">🎬 2023 Q11 解說片（配方法實戰）（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="大灣盃" data-search="分組分解＋十字相乘法 七、代數變形／因式分解 大灣盃">
 <div class="techhead"><span class="techtag">分組分解＋十字相乘法</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">頭尾拆開，交叉相乘之和 = 中間項；乘返開自查</div>
 <p class="example">例：2x<sup>2</sup>+7x+3=(2x+1)(x+3)（交叉：2×3+1×1=7 ✓）</p>
-<p class="source">（大灣盃 2022 Q14）</p><div class="vid"><div class="vidlabel">▶ 技巧片：分組分解＋十字相乘</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-fenzu.mp4"></video></div></article><article class="tech" data-search="因式分解五招 七、代數變形／因式分解">
+<p class="source">（大灣盃 2022 Q14）</p><p class="vidjump"><a href="#videos">🎬 技巧片：分組分解＋十字相乘（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="大灣盃" data-search="因式分解五招 七、代數變形／因式分解 大灣盃">
 <div class="techhead"><span class="techtag">因式分解五招</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">提取公因式 ma+mb=m(a+b)；完全平方 a<sup>2</sup>±2ab+b<sup>2</sup>=(a± b)<sup>2</sup>；立方和差 a<sup>3</sup>± b<sup>3</sup>=(a± b)(a<sup>2</sup>∓ ab+b<sup>2</sup>)</div>
 <p class="example">例：x<sup>3</sup>+8=(x+2)(x<sup>2</sup>-2x+4)；次序：公因式行先</p>
-<p class="source">（Say 筆記五招；大灣盃 2023 Q11、2022 Q14 實戰）</p><div class="vid"><div class="vidlabel">▶ 技巧片：因式分解五招</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-yinshifenjie.mp4"></video></div><div class="vid"><div class="vidlabel">▶ 技巧片：立方和與立方差公式</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-lifang.mp4"></video></div></article></details><details class="family" open>
+<p class="source">（Say 筆記五招；大灣盃 2023 Q11、2022 Q14 實戰）</p><p class="vidjump"><a href="#videos">🎬 技巧片：因式分解五招（去頁底影片區睇）↓</a></p><p class="vidjump"><a href="#videos">🎬 技巧片：立方和與立方差公式（去頁底影片區睇）↓</a></p></article></details><details class="family" open>
 <summary>八、規律（2 招）</summary>
-<article class="tech" data-search="尾數週期規律 八、規律">
+<article class="tech" data-contests="大灣盃" data-search="尾數週期規律 八、規律 大灣盃">
 <div class="techhead"><span class="techtag">尾數週期規律</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃"><span class="chip chip-dwb">大灣盃</span></div>
 <div class="formula">尾數每幾次循環一次；指數除週期，餘 0 攞週期最後一個</div>
 <p class="example">例：7 嘅尾數 7,9,3,1 循環，2026÷4 餘 2，7<sup>2026</sup> 尾數 =9</p>
-<p class="source">（大灣盃 2023 Q10；大灣盃 2022 Q4）</p></article><article class="tech" data-search="數字規律：111…1 平方 八、規律">
+<p class="source">（大灣盃 2023 Q10；大灣盃 2022 Q4）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="數字規律：111…1 平方 八、規律 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">數字規律：111…1 平方</span><span class="stars">★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">11<sup>2</sup>=121、111<sup>2</sup>=12321、1111<sup>2</sup>=1234321（升到中間再跌）</div>
 <p class="example">例：1111×1111=1234321</p>
 <p class="source">（奧冠模擬試題・小學組 Q1；華夏盃 2018 初賽 Q8 週期規律）</p></article></details><details class="family" open>
 <summary>九、數論（5 招）</summary>
-<article class="tech" data-search="質因數分解 九、數論">
+<article class="tech" data-contests="大灣盃 華夏盃" data-search="質因數分解 九、數論 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">質因數分解</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">逐個質數試除，寫成冪嘅乘積；之後因子、倍數問題都靠佢</div>
 <p class="example">例：360=2<sup>3</sup>×3<sup>2</sup>×5</p>
-<p class="source">（大灣盃 2022 Q16；華夏盃 2017 初賽 Q15）</p></article><article class="tech" data-search="正因子和公式 九、數論">
+<p class="source">（大灣盃 2022 Q16；華夏盃 2017 初賽 Q15）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="正因子和公式 九、數論 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">正因子和公式</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">n=p<sup>a</sup> q<sup>b</sup>⇒ 因子和 =(1+p+…+p<sup>a</sup>)(1+q+…+q<sup>b</sup>)</div>
 <p class="example">例：12=2<sup>2</sup>×3，因子和 =(1+2+4)(1+3)=28</p>
-<p class="source">（奧冠模擬試題・中一至中二 Q2；華夏盃 2018 初賽 Q20、2025 初賽 Q6）</p><div class="vid"><div class="vidlabel">▶ 技巧片：正因子和</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-yinzihe.mp4"></video></div></article><article class="tech" data-search="整除與餘數 九、數論">
+<p class="source">（奧冠模擬試題・中一至中二 Q2；華夏盃 2018 初賽 Q20、2025 初賽 Q6）</p><p class="vidjump"><a href="#videos">🎬 技巧片：正因子和（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="華夏盃" data-search="整除與餘數 九、數論 華夏盃">
 <div class="techhead"><span class="techtag">整除與餘數</span><span class="stars">★★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">被除數 = 除數 × 商 + 餘數；餘數相同 ⇒ 兩數之差係除數嘅倍數</div>
 <p class="example">例：一個數除以 5 餘 3、除以 7 餘 3，最細係 5×7+3=38</p>
-<p class="source">（華夏盃 2017 初賽 Q1；2019 初賽 Q10、Q20；2024 初賽 Q18、Q19）</p></article><article class="tech" data-search="最大公因數／最小公倍數 九、數論">
+<p class="source">（華夏盃 2017 初賽 Q1；2019 初賽 Q10、Q20；2024 初賽 Q18、Q19）</p></article><article class="tech" data-contests="華夏盃" data-search="最大公因數／最小公倍數 九、數論 華夏盃">
 <div class="techhead"><span class="techtag">最大公因數／最小公倍數</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">a× b=gcd(a,b)×lcm(a,b)；求同時整除用最小公倍數</div>
 <p class="example">例：gcd(12,18)=6，lcm(12,18)=36，6×36=12×18 ✓</p>
-<p class="source">（華夏盃 2017 初賽 Q13；2020 初賽 Q1；2025 初賽 Q15）</p></article><article class="tech" data-search="階乘與最大公因數 九、數論">
+<p class="source">（華夏盃 2017 初賽 Q13；2020 初賽 Q1；2025 初賽 Q15）</p></article><article class="tech" data-contests="港澳盃" data-search="階乘與最大公因數 九、數論 港澳盃">
 <div class="techhead"><span class="techtag">階乘與最大公因數</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：港澳盃"><span class="chip chip-gah">港澳盃</span></div>
 <div class="formula">n!=1×2×…× n；細階乘整除大階乘</div>
 <p class="example">例：gcd(6!,7!)=6!=720（因為 7!=7×6!）</p>
 <p class="source">（港澳盃試題集 2014 年版補充・初賽中一 Q9）</p></article></details><details class="family" open>
 <summary>十、循環小數＋應用題（5 招）</summary>
-<article class="tech" data-search="循環小數轉分數 十、循環小數＋應用題">
+<article class="tech" data-contests="大灣盃 華夏盃" data-search="循環小數轉分數 十、循環小數＋應用題 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">循環小數轉分數</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">設 x，乘 10 嘅冪令循環節對齊，相減消走循環節</div>
 <p class="example">例：0.1̇2̇=<span class="frac"><span class="num">12</span><span class="den">99</span></span>=<span class="frac"><span class="num">4</span><span class="den">33</span></span>；0.3̇=<span class="frac"><span class="num">1</span><span class="den">3</span></span></p>
-<p class="source">（奧冠模擬試題・中一至中二 Q1；華夏盃 2025 初賽 Q8）</p><div class="vid"><div class="vidlabel">▶ 技巧片：循環小數</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-xunhuan.mp4"></video></div></article><article class="tech" data-search="新定義運算 十、循環小數＋應用題">
+<p class="source">（奧冠模擬試題・中一至中二 Q1；華夏盃 2025 初賽 Q8）</p><p class="vidjump"><a href="#videos">🎬 技巧片：循環小數（去頁底影片區睇）↓</a></p></article><article class="tech" data-contests="華夏盃" data-search="新定義運算 十、循環小數＋應用題 華夏盃">
 <div class="techhead"><span class="techtag">新定義運算</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">題目俾一個新符號定義，照定義代入計，唔好用舊運算習慣</div>
 <p class="example">例：定義 a⊕ b=a<sup>2</sup>-b，求 3⊕4=9-4=5</p>
-<p class="source">（華夏盃 2020 初賽 Q5、Q17；2022 初賽 Q10、Q19；2025 初賽 Q5）</p></article><article class="tech" data-search="時鐘追趕 十、循環小數＋應用題">
+<p class="source">（華夏盃 2020 初賽 Q5、Q17；2022 初賽 Q10、Q19；2025 初賽 Q5）</p></article><article class="tech" data-contests="大灣盃 華夏盃" data-search="時鐘追趕 十、循環小數＋應用題 大灣盃 華夏盃">
 <div class="techhead"><span class="techtag">時鐘追趕</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：大灣盃、華夏盃"><span class="chip chip-dwb">大灣盃</span><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">分針每分鐘行 6°，時針 0.5°，分針每分鐘追 5.5°</div>
 <p class="example">例：4 時正分針追時針：120÷5.5=21<span class="frac"><span class="num">9</span><span class="den">11</span></span> 分，即 4 時 21<span class="frac"><span class="num">9</span><span class="den">11</span></span> 分重合</p>
-<p class="source">（大灣盃 2022 Q15；華夏盃 2019 初賽 Q3）</p></article><article class="tech" data-search="行程問題：相遇／追及 十、循環小數＋應用題">
+<p class="source">（大灣盃 2022 Q15；華夏盃 2019 初賽 Q3）</p></article><article class="tech" data-contests="華夏盃" data-search="行程問題：相遇／追及 十、循環小數＋應用題 華夏盃">
 <div class="techhead"><span class="techtag">行程問題：相遇／追及</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">相遇：距離 ÷ 速度和 = 時間；追及：距離差 ÷ 速度差 = 時間</div>
 <p class="example">例：相距 100km，速度 30 同 20 km/h 相向而行，100÷50=2 小時相遇</p>
-<p class="source">（華夏盃 2022 初賽 Q14、2024 初賽 Q15、2018 初賽 Q2）</p></article><article class="tech" data-search="濃度／百分比混合 十、循環小數＋應用題">
+<p class="source">（華夏盃 2022 初賽 Q14、2024 初賽 Q15、2018 初賽 Q2）</p></article><article class="tech" data-contests="華夏盃" data-search="濃度／百分比混合 十、循環小數＋應用題 華夏盃">
 <div class="techhead"><span class="techtag">濃度／百分比混合</span><span class="stars">★★</span></div>
+<div class="contest-chips" aria-label="會考比賽：華夏盃"><span class="chip chip-hxh">華夏盃</span></div>
 <div class="formula">溶質總量唔變：新濃度 = 各份溶質之和 ÷ 總重量</div>
 <p class="example">例：200g 10% 加 300g 20%：<span class="frac"><span class="num">20+60</span><span class="den">500</span></span>=16\%</p>
 <p class="source">（華夏盃 2019 初賽 Q1、Q9；2017 初賽 Q2、Q11；2022 初賽 Q8）</p></article></details>
@@ -285,25 +427,54 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 </ol>
 <p>操卷去 <a href="dawanbei-2026-mock.html"><b>2026 模擬題目</b></a>；逐題解說去 <a href="dawanbei-2023/index.html">2023</a>／<a href="dawanbei-2022/index.html">2022</a> 年頁面。</p>
 </div>
+<section id="videos">
+<h2 class="bigsec">🎬 三、技巧影片（9 條）</h2>
+<div class="vidgrid">
+<div class="card"><div class="vidlabel">▶ 技巧：容斥原理</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-rongchi.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：概率技巧</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-gailu.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：絕對值零點分段</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-jueduizhi.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：因式分解五招</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-yinshifenjie.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：分組分解＋十字相乘</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-fenzu.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：立方和與立方差公式</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-lifang.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：循環小數</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-xunhuan.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：正因子和</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-yinzihe.mp4"></video></div><div class="card"><div class="vidlabel">▶ 技巧：平行線＋等腰三角形</div><video controls preload="none" src="dawanbei-2023/videos/jiqiao-pingxing.mp4"></video></div>
+</div>
+<p class="mut">技巧片檔案放喺 dawanbei-2023/videos/ 入面；如果有條片播唔到，係嗰個 mp4 未上傳到 GitHub，上傳返就得。</p>
+</section>
 </main>
 <footer style="color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:960px;margin:0 auto">終極技巧大匯合 · omath 奧數比賽溫習站</footer>
 <script>
 const search = document.getElementById('search');
 const note = document.getElementById('searchNote');
-search.addEventListener('input', () => {
+let contest = 'all';
+function applyFilter(){
   const kw = search.value.trim();
   let shown = 0;
+  const match = card => (!kw || card.dataset.search.includes(kw) || card.textContent.includes(kw))
+    && (contest === 'all' || (card.dataset.contests || '').split(' ').includes(contest));
   document.querySelectorAll('.tech').forEach(card => {
-    const hit = !kw || card.dataset.search.includes(kw) || card.textContent.includes(kw);
+    const hit = match(card);
     card.style.display = hit ? '' : 'none';
     if(hit) shown++;
   });
   document.querySelectorAll('.family').forEach(fam => {
     const any = [...fam.querySelectorAll('.tech')].some(c => c.style.display !== 'none');
     fam.style.display = any ? '' : 'none';
-    if(kw && any) fam.open = true;
+    if((kw || contest !== 'all') && any) fam.open = true;
   });
-  note.textContent = kw ? `搵到 ${shown} 招同「${kw}」有關。` : '';
+  document.querySelectorAll('.fcard').forEach(card => {
+    card.style.display = match(card) ? '' : 'none';
+  });
+  document.querySelectorAll('.fam-ov').forEach(fam => {
+    const any = [...fam.querySelectorAll('.fcard')].some(c => c.style.display !== 'none');
+    fam.style.display = any ? '' : 'none';
+    if((kw || contest !== 'all') && any) fam.open = true;
+  });
+  const parts = [];
+  if(contest !== 'all') parts.push(contest);
+  if(kw) parts.push(`「${kw}」`);
+  note.textContent = parts.length ? `顯示 ${shown} 招（${parts.join('＋')}）。` : '';
+}
+search.addEventListener('input', applyFilter);
+document.querySelectorAll('#contestFilter button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    contest = btn.dataset.contest;
+    document.querySelectorAll('#contestFilter button').forEach(b => b.classList.toggle('on', b === btn));
+    applyFilter();
+  });
 });
 </script>
 </body>
