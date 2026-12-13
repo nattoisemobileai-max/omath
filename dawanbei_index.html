@@ -501,6 +501,67 @@ function awardTargetsHtml(){
     +'<p><b>實戰策略：</b>甲部盡量攞 8–9 題（甲部通常易啲，唔好失分），乙部穩攞 6–7 題，就已經喺二等至一等邊緣。乙部每題 6 分，一題等於甲部一題半，所以乙部唔好輕易放棄任何一題。</p>'
     +'<p class="note">⚠️ 只係估計，唔係官方標準：官方按名次比例頒獎（一等首8%、二等首16%、三等首24%），冇公布分數線，嗰年卷難易會影響實際分數線。</p></div>';
 }
+
+/* ---- 逐年真題預估：2023／2022 各自用真實題目練習紀錄推算 ----
+   樂觀（掌握推算）：已掌握題數 × 分數（甲部4分、乙部6分）。
+   保守（準確率推算）：每題 cor/att × 分數，未做過當0分。
+   練習可以重做，兩者都係估計、唔係官方標準，樂觀分尤其會偏高。 */
+function yearPaperEstimate(year, stats, quiz){
+  stats=stats||{}; quiz=quiz||{};
+  const techs=QTECH_X[year]||[];
+  let aMastered=0,bMastered=0,conservative=0,attempted=0;
+  const weak=[];
+  techs.forEach((t,i)=>{
+    const n=i+1, marks=n<=10?4:6;
+    const st=stats[t]||{att:0,cor:0};
+    const qz=quiz[n]||quiz[String(n)]||{};
+    const att=st.att||0, cor=st.cor||0;
+    if(att>0||qz.tried) attempted++;
+    const mastered=!!qz.mastered || cor>=2;
+    if(mastered){ if(n<=10) aMastered++; else bMastered++; }
+    else weak.push({n:n,tech:t,att:att,cor:cor,wrong:!!qz.wrong});
+    if(att>0) conservative+=Math.min(cor,att)/att*marks;
+  });
+  const optimistic=aMastered*4+bMastered*6;
+  conservative=Math.round(conservative*10)/10;
+  return {year:year,hasData:attempted>0,attempted:attempted,
+    aMastered:aMastered,bMastered:bMastered,
+    optimistic:optimistic,conservative:conservative,
+    optimisticBand:awardEstimate(optimistic,100,'dawanbei'),
+    conservativeBand:awardEstimate(conservative,100,'dawanbei'),
+    weak:weak};
+}
+function yearPaperHtml(){
+  const quizKeys={2023:'dawanbei-quiz-v1',2022:'dawanbei2022-quiz-v1'};
+  let html='<div class="fbox"><div style="font-size:20px;font-weight:900">📄 逐年真題預估（2023／2022 各次真實題目）</div>'
+    +'<p class="note">用每一年真題小測／錯題本嘅已掌握題數同準確率推算。練習可以重做，所以<b>樂觀分會偏高</b>；保守分按每題準確率計，接近真實考試表現多啲。兩者都係估計，唔係官方標準。</p>';
+  [2023,2022].forEach(y=>{
+    let stats={},quiz={};
+    try{ stats=JSON.parse(localStorage.getItem('omath-stats-'+y)||'{}'); }catch(e){}
+    try{ quiz=JSON.parse(localStorage.getItem(quizKeys[y])||'{}'); }catch(e){}
+    const r=yearPaperEstimate(y,stats,quiz);
+    html+='<div style="border-top:2px solid var(--line);padding:10px 0 4px"><div style="font-size:19px;font-weight:900;color:var(--navy)">'+y+' 年真題</div>';
+    if(!r.hasData){
+      html+='<p>未有紀錄 — <a href="dawanbei-'+y+'/index.html">去 '+y+' 年頁面做小測</a>，做完呢度就會有預估。</p></div>';
+      return;
+    }
+    html+='<p style="margin:6px 0">已掌握：甲部 <b>'+r.aMastered+' / 10</b> 題 · 乙部 <b>'+r.bMastered+' / 10</b> 題（已練習 '+r.attempted+' / 20 題）</p>'
+      +'<p style="margin:6px 0">🌤️ <b>樂觀（掌握推算）：'+r.optimistic+' 分</b>（甲 '+r.aMastered+'×4＋乙 '+r.bMastered+'×6）→ 預估 <b>'+r.optimisticBand.level+'</b>'
+      +'　<span class="note">以已掌握題數推算，練習可重做，分數會偏高。</span></p>'
+      +'<p style="margin:6px 0">🧮 <b>保守（準確率推算）：'+r.conservative+' 分</b> → 預估 <b>'+r.conservativeBand.level+'</b>'
+      +'　<span class="note">每題按 cor/att × 分數，未做過當 0 分。</span></p>';
+    if(r.weak.length){
+      html+='<p style="margin:6px 0"><b>未掌握／弱項題目（'+r.weak.length+' 題）：</b>'
+        +r.weak.map(w=>'Q'+w.n+' '+w.tech+(w.wrong?'（錯題本）':(w.att?'（答中 '+w.cor+'/'+w.att+'）':'（未開始）'))).join('、')
+        +'</p>';
+    }else{
+      html+='<p style="margin:6px 0"><b>20 題全部已掌握 🎉</b></p>';
+    }
+    html+='</div>';
+  });
+  return html+'</div>';
+}
+
 function renderAward(){
   const box=document.getElementById('awardBox'); if(!box) return;
   const cands=[];
@@ -528,10 +589,10 @@ function renderAward(){
     }catch(e){ return null; }
   })();
   if(!cands.length && !hx){
-    box.innerHTML='<div class="card">未有成績，做一次模擬卷先有預估。'
+    box.innerHTML='<div class="card">未有模擬卷／自測成績，做一次模擬卷先有嗰部分預估；下面逐年真題預估照計。'
       +'<p><a href="dawanbei-2026-mock.html">▶ 去做 2026 模擬題目（75分鐘）</a></p>'
       +'<p class="note">預估按官方獲獎比例推算分數帶，只係估計，唔係官方標準。</p></div>'
-      +awardTargetsHtml();
+      +yearPaperHtml()+awardTargetsHtml();
     return;
   }
   let html='';
@@ -553,7 +614,7 @@ function renderAward(){
       +(est.nextLevel?'；距離'+est.nextLevel+'估計線仲差約 <b>'+est.gap+' 分</b>':'')+'</p>'
       +'<p class="note">⚠️ 只係估計，唔係官方標準：官方一等首10%、二等次20%、三等次30%兼指定分數；估計分數帶：一等≥96、二等78–95、三等54–77（滿分120）。</p></div>';
   }
-  box.innerHTML=html+awardTargetsHtml();
+  box.innerHTML=html+yearPaperHtml()+awardTargetsHtml();
 }
 renderAward();
 </script>
