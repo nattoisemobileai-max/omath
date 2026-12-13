@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大灣盃 · omath 奧數比賽溫習站</title>
+<style>
+:root{--navy:#0f2a52;--teal:#0d9488;--orange:#f97316;--yellow:#fef08a;--ink:#1e293b;--mut:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:22px 20px}
+header h1{margin:0;font-size:30px}
+header p{margin:6px 0 0;color:#bfdbfe;font-size:16px}
+header a{color:#bfdbfe}
+main{padding:18px 16px 30px;max-width:1100px;margin:0 auto}
+h2{color:var(--navy);font-size:24px;margin:26px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:block}
+.card:hover{border-color:var(--teal)}
+.card .yr{font-size:26px;font-weight:800;color:var(--navy)}
+.card .st{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-top:6px}
+.st.live{background:#dcfce7;color:#166534}
+.st.wait{background:#fef9c3;color:#854d0e}
+.card p{color:var(--mut);font-size:15px;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--navy);color:#fff;padding:10px;font-size:16px;text-align:left}
+td{padding:10px;border-top:1px solid var(--line);font-size:17px;vertical-align:top}
+tr:nth-child(even) td{background:#f1f5f9}
+.pct{background:var(--yellow);border:2px solid var(--orange);border-radius:8px;padding:2px 10px;font-weight:800}
+.detail{color:var(--mut);font-size:13px;margin-top:2px}
+.note{color:var(--mut);font-size:15px}
+.tblwrap{overflow-x:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs span{border:1px solid #3b5b8c;border-bottom:none;border-radius:10px 10px 0 0;padding:8px 20px;color:#dbeafe;font-weight:700}
+.waitbox{background:#fffbeb;border:2px dashed var(--orange);border-radius:14px;padding:22px;margin-top:16px}
+.fbox{background:#fffbeb;border:2px solid var(--orange);border-radius:14px;padding:16px;margin:12px 0}
+footer{color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:1100px;margin:0 auto}
+@media(max-width:560px){body{font-size:16px}header h1{font-size:23px}h2{font-size:21px}td{font-size:15px;padding:8px}th{font-size:14px;padding:8px}.card .yr{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+<h1>大灣盃 · 初一初賽溫習</h1>
+<p><a href="index.html">← omath 主頁</a></p>
+</header>
+<main>
+<h2>年份</h2>
+<div class="cards">
+<a class="card" href="dawanbei-2023/index.html"><div class="yr">2023</div><span class="st live">已上線</span><p>20 題逐題解說影片、技巧重點、改數小測、錯題本、個人成績，連原卷 PDF。</p></a>
+<a class="card" href="dawanbei-2022/index.html"><div class="yr">2022</div><span class="st live">已上線</span><p>20 題逐題解說影片、技巧重點、改數小測、錯題本、個人成績，連原卷 PDF。</p></a>
+<a class="card" href="dawanbei-2021/index.html"><div class="yr">2021</div><span class="st wait">試卷待上傳</span><p>將 2021 年試卷 PDF 俾 BenBen，即可生成影片同小測。</p></a>
+<a class="card" href="dawanbei-2020/index.html"><div class="yr">2020</div><span class="st wait">試卷待上傳</span><p>將 2020 年試卷 PDF 俾 BenBen，即可生成影片同小測。</p></a>
+<a class="card" href="dawanbei-2019/index.html"><div class="yr">2019</div><span class="st wait">試卷待上傳</span><p>將 2019 年試卷 PDF 俾 BenBen，即可生成影片同小測。</p></a>
+</div>
+
+<h2>個人成績（各年份總覽）</h2>
+<div id="aggBox"></div>
+<h3>自測紀錄</h3>
+<div id="aggTests"></div>
+<p class="note">完成一次全卷練習（20 題全部作答）就會自動記錄一次自測（例如「2023-self test」）。預估等級只係按分數估算嘅鼓勵參考（90+ 優異·前列、75–89 良好、60–74 中等、40–59 需加強、40 以下起步），唔係官方名次。</p>
+
+<h2>技巧統計總表（2022 ＋ 2023，共 40 題）</h2>
+<p class="note">11 個技巧家族兩年都有出，合共覆蓋 40 題入面 36 題（90%）。練熟方程消元家族（17.5%）同非負＋絕對值（15.0%）回報最高；取整函數（2022 Q8 ⌊−0.8⌋=−1）同根的判別式係單年陷阱題，要特別留意。</p>
+<div class="tblwrap">
+<table>
+<tr><th>技巧家族</th><th>2023 題數</th><th>2022 題數</th><th>合共題數</th><th>佔全部</th><th>出現年份</th></tr>
+<tr><td><b>方程消元家族（去分母／加減消元／整體消元／整體代入）</b><div class="detail">2023 Q3、Q4、Q14；2022 Q1、Q2、Q11、Q13</div></td><td>3</td><td>4</td><td><b>7</b></td><td><span class="pct">17.5%</span></td><td>2022、2023</td></tr>
+<tr><td><b>非負＋絕對值（非負性質／絕對值化簡／絕對值分段討論）</b><div class="detail">2023 Q2、Q8、Q12、Q17；2022 Q5、Q19</div></td><td>4</td><td>2</td><td><b>6</b></td><td><span class="pct">15.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>容斥原理＋組合概率（含倍數計數）</b><div class="detail">2023 Q6、Q13；2022 Q6、Q20</div></td><td>2</td><td>2</td><td><b>4</b></td><td><span class="pct">10.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>角度與幾何公式（餘角／外角／海倫／對角線）</b><div class="detail">2023 Q9、Q18；2022 Q10、Q17</div></td><td>2</td><td>2</td><td><b>4</b></td><td><span class="pct">10.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>分數分解（裂項相消）</b><div class="detail">2023 Q1、Q5；2022 Q9</div></td><td>2</td><td>1</td><td><b>3</b></td><td><span class="pct">7.5%</span></td><td>2022、2023</td></tr>
+<tr><td><b>等比數列求和</b><div class="detail">2023 Q7；2022 Q7</div></td><td>1</td><td>1</td><td><b>2</b></td><td><span class="pct">5.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>尾數週期規律</b><div class="detail">2023 Q10；2022 Q4</div></td><td>1</td><td>1</td><td><b>2</b></td><td><span class="pct">5.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>解一元一次不等式</b><div class="detail">2023 Q15；2022 Q12</div></td><td>1</td><td>1</td><td><b>2</b></td><td><span class="pct">5.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>割補法（面積法）</b><div class="detail">2023 Q20；2022 Q18</div></td><td>1</td><td>1</td><td><b>2</b></td><td><span class="pct">5.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>求和公式（平方和／立方和）</b><div class="detail">2023 Q16；2022 Q3</div></td><td>1</td><td>1</td><td><b>2</b></td><td><span class="pct">5.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>因式分解（配方法／分組分解）</b><div class="detail">2023 Q11；2022 Q14</div></td><td>1</td><td>1</td><td><b>2</b></td><td><span class="pct">5.0%</span></td><td>2022、2023</td></tr>
+<tr><td><b>取整函數</b><div class="detail">2022 Q8</div></td><td>0</td><td>1</td><td><b>1</b></td><td><span class="pct">2.5%</span></td><td>2022</td></tr>
+<tr><td><b>時鐘追趕</b><div class="detail">2022 Q15</div></td><td>0</td><td>1</td><td><b>1</b></td><td><span class="pct">2.5%</span></td><td>2022</td></tr>
+<tr><td><b>質因數分解</b><div class="detail">2022 Q16</div></td><td>0</td><td>1</td><td><b>1</b></td><td><span class="pct">2.5%</span></td><td>2022</td></tr>
+<tr><td><b>根的判別式</b><div class="detail">2023 Q19</div></td><td>1</td><td>0</td><td><b>1</b></td><td><span class="pct">2.5%</span></td><td>2023</td></tr>
+
+<tr><td><b>總計</b></td><td><b>20</b></td><td><b>20</b></td><td><b>40</b></td><td><span class="pct">100.0%</span></td><td></td></tr>
+</table>
+</div>
+<p class="note">百分比以兩年共 40 題計算。2019–2021 年試卷上傳之後，會再加入統計，更新出現年份同百分比。</p>
+</main>
+<footer>大灣盃 · omath 奧數比賽溫習站</footer>
+<script>
+function bandOf(m){ if(m>=90) return '優異 · 前列'; if(m>=75) return '良好'; if(m>=60) return '中等'; if(m>=40) return '需加強'; return '起步'; }
+/* 主技巧分組（跨年）：同年份頁面一致，2022 另加「數論」 */
+const FAMILIES_X = [
+  {name:'分數分解', techs:['分數分解（裂項相消）','分數分解（間隔裂項）']},
+  {name:'非負＋絕對值', techs:['非負性質（平方和為零）','絕對值化簡（由內至外）','非負性質＋配對相消','絕對值分段討論（零點法）']},
+  {name:'方程消元', techs:['去分母解方程','加減消元法（聯立方程）','整體消元（去分母相減）','去分母＋加減消元','解一元一次不等式','根的判別式＋不等式']},
+  {name:'容斥＋概率', techs:['容斥原理（包含排除）','倍數計數（整除取整）','容斥原理＋組合概率']},
+  {name:'數列求和', techs:['等比數列求和（補項法）','等比數列求和（錯位相減）','立方和公式（提取公因式）','平方和公式（求和公式）']},
+  {name:'幾何', techs:['餘角定義＋設元法','比例設元＋外角定理','海倫公式','對角線公式（列方程）','割補法（面積法）']},
+  {name:'代數變形', techs:['配方法＋平方差公式','整體代入（完全平方公式）','分組分解法（提取公因式）']},
+  {name:'規律', techs:['尾數週期規律','時鐘追趕問題（相對速度）']},
+  {name:'數論', techs:['取整函數化簡（向下取整）','質因數分解（試除法）']}
+];
+function renderAggregate(){
+  const years=[2023,2022];
+  const quizKeys={2023:'dawanbei-quiz-v1',2022:'dawanbei2022-quiz-v1'};
+  const statsByYear={};
+  let anyData=false;
+  years.forEach(y=>{ statsByYear[y]=JSON.parse(localStorage.getItem('omath-stats-'+y)||'{}'); if(Object.keys(statsByYear[y]).length) anyData=true; });
+  function combined(t){
+    let att=0, cor=0; const yrs=[];
+    years.forEach(y=>{ const s=statsByYear[y][t]; if(s){ att+=s.att; cor+=s.cor; if(s.att) yrs.push(y); } });
+    return {att, cor, yrs};
+  }
+  let mastered=0; const strong=[], weak=[];
+  const th='style="background:var(--navy);color:#fff;padding:8px;text-align:left"';
+  const rows = FAMILIES_X.map(f=>{
+    let att=0, cor=0, allMastered=true;
+    const subs = f.techs.map(t=>{
+      const s=combined(t);
+      att+=s.att; cor+=s.cor;
+      const sAcc = s.att? Math.round(s.cor/s.att*100) : null;
+      const sOk = s.cor>=2;
+      if(!sOk) allMastered=false;
+      const tag = s.yrs.length? '（'+s.yrs.join('、')+'）' : '';
+      return '<tr><td style="padding:6px 8px 6px 26px;color:var(--mut)">↳ '+t+tag+'</td><td style="padding:6px 8px">'+s.att+'</td><td style="padding:6px 8px">'+s.cor+'</td><td style="padding:6px 8px">'+(sAcc===null?'—':sAcc+'%')+'</td><td style="padding:6px 8px"><span style="color:'+(sOk?'#16a34a':'#64748b')+';font-weight:700">'+(sOk?'已掌握':(s.att?'練習中':'未開始'))+'</span></td></tr>';
+    }).join('');
+    const acc = att? Math.round(cor/att*100) : null;
+    let status, col;
+    if(allMastered && att>0){ status='已掌握'; col='#16a34a'; mastered++; strong.push(f.name); }
+    else if(att>=2 && acc<50){ status='要加強'; col='#dc2626'; weak.push(f.name); }
+    else { status = att? '練習中' : '未開始'; col='#64748b'; }
+    const head = '<tr style="background:#fff7ed"><td style="padding:8px;font-weight:900;color:var(--navy)"><span style="background:var(--orange);color:#fff;border-radius:999px;padding:1px 12px">主技巧：'+f.name+'</span></td><td style="padding:8px;font-weight:800">'+att+'</td><td style="padding:8px;font-weight:800">'+cor+'</td><td style="padding:8px;font-weight:800">'+(acc===null?'—':acc+'%')+'</td><td style="padding:8px"><span style="color:'+col+';font-weight:900">'+status+'</span></td></tr>';
+    return head + subs;
+  }).join('');
+  let yearCards='';
+  years.forEach(y=>{
+    const quiz=JSON.parse(localStorage.getItem(quizKeys[y])||'{}');
+    if(!Object.keys(quiz).length && !Object.keys(statsByYear[y]).length) return;
+    anyData=true;
+    const qMastered=Object.values(quiz).filter(s=>s.mastered).length;
+    const qWrong=Object.values(quiz).filter(s=>s.wrong).length;
+    yearCards+='<div class="card" style="margin-bottom:10px"><div class="yr" style="font-size:20px">'+y+' 年</div>'
+      +'<p>小測進度：已掌握 <b>'+qMastered+'</b> 題 · 錯題本 <b>'+qWrong+'</b> 題</p>'
+      +'<p><a href="dawanbei-'+y+'/index.html">去 '+y+' 年頁面繼續練 →</a></p></div>';
+  });
+  let msg;
+  if(!anyData) msg='未有成績紀錄。去 2023 或 2022 年頁面做小測，呢度就會按主技巧顯示你嘅強項、弱項同自測紀錄。加油！';
+  else if(mastered>=6) msg='勁呀！兩年合共掌握咗 '+mastered+' 個主技巧，繼續衝！💪';
+  else if(mastered>=3) msg='好好呀，合共掌握咗 '+mastered+' 個主技巧，強項愈嚟愈多！';
+  else if(mastered>=1) msg='有進步喇，合共掌握咗 '+mastered+' 個主技巧，繼續練落去！';
+  else msg='啱啱開始唔緊要，逐個主技巧攻破，佢哋就會變成你嘅強項，加油！';
+  document.getElementById('aggBox').innerHTML =
+    '<div class="fbox"><h3 style="margin-top:0">🌟 '+msg+'</h3>'
+    + (strong.length? '<p><b>強項（已掌握主技巧）：</b>'+strong.join('、')+'</p>' : '')
+    + (weak.length? '<p><b>弱項（要加強主技巧）：</b>'+weak.join('、')+' — 去年份頁面小測㩒「再出一題同類題」集中練呢啲。</p>' : '')
+    + '</div><div class="tblwrap" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff">'
+    + '<tr><th '+th+'>主技巧 / 旗下技巧（跨年合計）</th><th '+th+'>作答</th><th '+th+'>答中</th><th '+th+'>正確率</th><th '+th+'>狀態</th></tr>'
+    + rows + '</table></div><p class="note">掌握規則：每種技巧兩年合計答中兩題即算該技巧已掌握；一個主技巧旗下全部技巧都掌握，嗰個主技巧先算已掌握。</p>'
+    + yearCards;
+  const tests=JSON.parse(localStorage.getItem('omath-selftests')||'[]');
+  document.getElementById('aggTests').innerHTML = tests.length ? tests.slice().reverse().map(r=>
+    '<div class="card" style="margin-bottom:8px"><b>'+r.label+'</b> · '+new Date(r.time).toLocaleString('zh-HK')+' · <b>'+r.marks+' 分</b>（滿分 100）· 預估等級：<b>'+r.band+'</b></div>').join('')
+    : '<div class="card">未有自測紀錄。喺年份頁面完成一次全卷練習（20 題）就會自動記錄。</div>';
+}
+renderAggregate();
+</script>
+</body>
+</html>
