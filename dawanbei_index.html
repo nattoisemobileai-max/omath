@@ -96,6 +96,14 @@ footer{color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:1100px;marg
 </main>
 <footer>大灣盃 · omath 奧數比賽溫習站</footer>
 <script>
+function omathFmtDateTime(v){
+  if(!v) return '—';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const d=new Date(v); if(isNaN(d)) return '—';
+  const p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+  return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second;
+}
+
 function bandOf(m){ if(m>=90) return '優異 · 前列'; if(m>=75) return '良好'; if(m>=60) return '中等'; if(m>=40) return '需加強'; return '起步'; }
 /* 主技巧分組（跨年）：同年份頁面一致，2022 另加「數論」 */
 const FAMILIES_X = [
@@ -365,7 +373,7 @@ function renderAggregate(){
         const s=statsByYear[y][t]||{att:0,cor:0};
         const acc=s.att? Math.round(s.cor/s.att*100):null;
         const st=omathStatus(s.att,s.cor);
-        const last=s.last? new Date(s.last).toLocaleDateString('zh-HK'):'—';
+        const last=omathFmtDateTime(s.last);
         return '<tr><td style="padding:8px;font-weight:900;color:var(--navy)">Q'+(i+1)+'</td><td style="padding:8px">'+t+'</td><td style="padding:8px">'+s.att+'</td><td style="padding:8px">'+s.cor+'</td><td style="padding:8px">'+(acc===null?'—':acc+'%')+'</td><td style="padding:8px"><span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></td><td style="padding:8px;color:var(--mut)">'+last+'</td></tr>';
       }).join('');
       return head+body;
