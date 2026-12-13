@@ -204,7 +204,7 @@ img,video,iframe{max-width:100%}
 <!-- 技巧重點 -->
 <section id="tab-tech" class="tab">
 <h2>⭐ 重點技巧專題（㩒標題展開／收起）</h2>
-<p style="color:var(--mut);font-size:16px;margin-top:-6px">呢六招係特別拆開嚟講嘅重點技巧：每招有廣東話技巧片（有片嗰啲）同文字講解，㩒橙色標題就可以展開或者收起。</p>
+<p style="color:var(--mut);font-size:16px;margin-top:-6px">呢十招係特別拆開嚟講嘅重點技巧：每招有廣東話技巧片（有片嗰啲）同文字講解，㩒橙色標題就可以展開或者收起。</p>
 
 <div class="jset open">
 <button class="jhead" aria-expanded="true" onclick="toggleJset(this)"><span class="jlabel">技巧：容斥原理</span><span class="jsub">Inclusion–Exclusion · 見到「或」字就用</span><span class="jarrow">▾</span></button>
@@ -295,6 +295,7 @@ img,video,iframe{max-width:100%}
 <div class="jset">
 <button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：分組分解＋十字相乘</span><span class="jsub">2022 Q14 · 搵共同括號</span><span class="jarrow">▾</span></button>
 <div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="videos/jiqiao-fenzu.mp4"></video>
 <p><b>題目（2022 Q14）：</b>因式分解 6x²y − 4x² + 21xy + 9y − 14x − 6。呢題唔係配方法，係<b>分組分解＋提取公因式</b>。</p>
 <p><b>第一步：跟共同字母分組。</b>頭三項有 y，尾三項冇 y：</p>
 <ul>
@@ -331,6 +332,69 @@ img,video,iframe{max-width:100%}
 </ol>
 <p><b>再驗證多個：</b>三邊 5、5、6。海倫：s=8，面積 = √(8×3×3×2) = √144 = 12。底×高：高 = √(5²−3²) = 4，面積 = 6×4÷2 = 12 ✓ 兩個方法答案一樣。</p>
 <div class="trap">幾時用海倫公式？見到俾齊三邊、冇俾高，就係佢。易錯位：s 唔記得除 2、根式冇化到最簡（抽晒平方因數）。</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：因式分解五招</span><span class="jsub">Factorization · 提取公因式／平方差／完全平方／十字相乘／立方和差</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="videos/jiqiao-yinshifenjie.mp4"></video>
+<p><b>咩係因式分解？</b>將一條加加減減嘅式，變返做幾個括號乘埋，好似將 12 拆做 3×4 咁，係倒轉乘法。一共有五招：</p>
+<p><b>① 提取公因式（Common Factor）</b>——每一項都有嘅共同部分，抽出嚟放括號外面。例子：6x²+9x 兩項都有 3x，抽出嚟變成 3x(2x+3)。<b>呢招永遠第一時間試。</b></p>
+<div class="fbig">ma + mb + mc = m(a + b + c)</div>
+<p><b>② 平方差公式（Difference of Two Squares）</b>——兩項相減、兩項都係平方就用佢。例子：x²−25 = (x+5)(x−5)；9x²−16y² = (3x+4y)(3x−4y)。</p>
+<div class="fbig">a² − b² = (a + b)(a − b)</div>
+<p><b>③ 完全平方公式（Perfect Square）</b>——三項，頭尾係平方，中間要 check 係咪啱啱二倍。例子：x²+6x+9，9 係 3²，中間 2·x·3=6x ✓，所以 = (x+3)²；x²−10x+25 = (x−5)²。</p>
+<div class="fbig">a² + 2ab + b² = (a + b)²；a² − 2ab + b² = (a − b)²</div>
+<p><b>④ 十字相乘法（Cross Method）</b>——搵兩個數，加埋等於中間嗰個數，乘埋等於尾嗰個數。例子：x²+5x+6，2 同 3 加埋 5、乘埋 6，所以 = (x+2)(x+3)。難版（2022 Q14）：2x²+7x+3，頭拆 2x×x、尾拆 1×3，交叉和 6x+x=7x ✓，所以 = (2x+1)(x+3)。唔放心就乘返開 check。</p>
+<div class="fbig">x² + (p+q)x + pq = (x + p)(x + q)</div>
+<p><b>⑤ 立方和與立方差公式（Sum &amp; Difference of Cubes）</b>——符號記法：同號、異號、正號。例子：x³+8 = (x+2)(x²−2x+4)；x³−27 = (x−3)(x²+3x+9)。</p>
+<div class="fbig">a³ + b³ = (a + b)(a² − ab + b²)；a³ − b³ = (a − b)(a² + ab + b²)</div>
+<p><b>點揀招？跟次序諗：</b>① 有公因式？抽咗先 ② 兩項平方相減 → 平方差 ③ 三項完全平方樣 → 完全平方 ④ 二次三項式 → 十字相乘 ⑤ 三次方相加減 → 立方和差。</p>
+<div class="trap">實戰貼士：同字母放埋一齊，配完全平方，再用平方差。2023 Q11 x²−y²+8x−10y−9：x 組加 (8÷2)²=16 配 (x+4)²，y 組加 (10÷2)²=25 配 (y+5)²，常數 16−25=−9 ✓，再用平方差得 (x+y+9)(x−y−1)。</div>
+</div></div>
+</div>
+
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：循環小數</span><span class="jsub">Recurring Decimals · 先轉分數再計</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="videos/jiqiao-xunhuan.mp4"></video>
+<p><b>題目：</b>求 3.53̇ − 2.01̇8̇，答案以循環小數表示。即係 3.535353… − 2.0181818…。<b>關鍵：先轉做分數，唔好直接計。</b></p>
+<p><b>第一個轉分數：</b>設 x = 3.535353…，循環節有兩個數字，乘 100：100x = 353.535353…。相減，循環部分消晒：99x = 350。</p>
+<div class="fbig">3.53̇ = <span class="frac"><span class="num">350</span><span class="den">99</span></span></div>
+<p><b>第二個轉分數（小心非循環位）：</b>設 y = 2.0181818…，循環節係 18，但前面有個 0 唔循環，要乘兩次先對齊：10y = 20.181818…，1000y = 2018.181818…，相減得 990y = 1998。</p>
+<div class="fbig">2.01̇8̇ = <span class="frac"><span class="num">111</span><span class="den">55</span></span></div>
+<p><b>分數相減：</b>通分母 495：1750/495 − 999/495 = 751/495。再除返做小數：751 ÷ 495 = 1.5171717…。</p>
+<div class="fbig">答案：1.51̇7̇</div>
+<div class="trap">記住：循環節有幾多個數字，就乘 10 嘅幾多次方，目的係令循環部分對齊嚟相消；有非循環位要乘兩次。答案記得喺循環節上面加點。可以直接對位減嚟驗算：3.535353 − 2.018181 = 1.517171… ✓</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：正因子和</span><span class="jsub">Sum of Positive Factors · 質因數分解＋括號乘埋</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="videos/jiqiao-yinzihe.mp4"></video>
+<p><b>題目：</b>求 2019 嘅正因子和。唔使逐個搵，有公式。</p>
+<p><b>細例子睇道理：</b>12 嘅因子係 1、2、3、4、6、12，和係 28。而 12 = 2²×3，(1+2+4)(1+3) = 7×4 = 28。點解啱？將括號乘開，每個因子都係由左邊揀一個、右邊揀一個乘埋：1×1=1、1×3=3、2×1=2、2×3=6、4×1=4、4×3=12，啱啱好一個不多、一個不少。</p>
+<div class="fbig">n = p<sup>a</sup> × q<sup>b</sup> → 因子和 = (1+p+…+p<sup>a</sup>)(1+q+…+q<sup>b</sup>)</div>
+<p><b>實戰：</b>2019 數字和 2+0+1+9=12，可以俾 3 整除，2019 = 3 × 673。再 check 673 係咪質數：試除細過 √673≈26 嘅質數 3、5、7、11、13、17、19、23，全部除唔盡，所以 673 係質數。</p>
+<div class="fbig">因子和 = (1+3)(1+673) = 4 × 674 = 2696</div>
+<div class="trap">易錯位：括號入面要由 1 開始加，漏咗個 1 就會漏咗因子 1 同個數本身；大嗰個因數記得 check 係咪質數。驗算：因子 1、3、673、2019，加埋 = 2696 ✓</div>
+</div></div>
+</div>
+
+<div class="jset">
+<button class="jhead" aria-expanded="false" onclick="toggleJset(this)"><span class="jlabel">技巧：平行線＋等腰三角形</span><span class="jsub">Parallel Lines · 陷阱：標嗰隻角唔係頂角</span><span class="jarrow">▾</span></button>
+<div class="jbody"><div class="jinner">
+<video controls preload="none" playsinline src="videos/jiqiao-pingxing.mp4"></video>
+<p><b>平行線三種角度關係：</b>同位角相等、內錯角相等、同旁內角互補（加埋 180°）。</p>
+<p><b>題目：</b>AB // CD，FG = FH，∠HEC = 30°，求 x = ∠AGH。</p>
+<p><b>第一步（陷阱位）：</b>AB // CD，E 嗰度左上嘅角係 30°，F 嗰度左上嘅同位角都係 30°。但三角形頂角 ∠GFH 係 F 嗰度右上嘅角，同左上嗰隻喺直線上面，加埋 180°，所以 ∠GFH = 180° − 30° = <b>150°</b>，唔係 30°！</p>
+<p><b>第二步：</b>FG = FH，等腰三角形，F 係頂角，底角相等：∠FGH = ∠FHG = (180° − 150°) ÷ 2 = <b>15°</b>。</p>
+<p><b>第三步：</b>A、G、F 喺同一直線，∠AGH + ∠FGH = 180°。</p>
+<div class="fbig">x = 180° − 15° = 165°</div>
+<div class="trap">最緊要記住個陷阱：圖入面標嗰隻角，未必係三角形入面嗰隻，要睇清楚係咪要先用 180° 減一減。</div>
 </div></div>
 </div>
 
