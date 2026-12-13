@@ -154,7 +154,7 @@ function omathBarHTML(){
     +'<button onclick="document.getElementById(\'omathImportFile\').click()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#fff;color:#166534;font-weight:900;font-size:16px;cursor:pointer">⬆ 匯入成績</button>'
     +'<input type="file" id="omathImportFile" accept=".json,application/json" style="display:none" onchange="importScores(this)">'
     +'</div><p style="color:#64748b;font-size:14px;margin:4px 0 12px">成績平時存喺呢部裝置嘅瀏覽器入面。㩒「匯出成績」會下載一個 JSON 備份檔（可以自己存入 Google Drive）；換裝置或者清咗瀏覽器資料之後，用「匯入成績」揀返個檔就可以還原。'
-    +(last? '上次匯出：'+new Date(last).toLocaleString('zh-HK')+'。' : '未匯出過，建議而家備份一次。')+'</p>' + omathSyncHTML();
+    +(last? '上次匯出：'+omathFmtDateTime(last)+'。' : '未匯出過，建議而家備份一次。')+'</p>' + omathSyncHTML();
 }
 function collectScores(){
   const data={};
@@ -227,7 +227,7 @@ function importScores(input){
     const inc={}; let count=0;
     OMATH_SCORE_KEYS.forEach(k=>{ if(payload.data[k]!==undefined){ inc[k]=payload.data[k]; count++; } });
     if(!count){ alert('匯入失敗：備份檔入面冇任何成績資料。'); return; }
-    const merge=confirm('備份檔有 '+count+' 組成績資料（匯出時間：'+(payload.exportedAt? new Date(payload.exportedAt).toLocaleString('zh-HK'):'不明')+'）。\n\n㩒「確定」＝合併（保留兩邊較好嘅紀錄，唔會唔見嘢）\n㩒「取消」＝下一步揀取代或者放棄');
+    const merge=confirm('備份檔有 '+count+' 組成績資料（匯出時間：'+(payload.exportedAt? omathFmtDateTime(payload.exportedAt):'不明')+'）。\n\n㩒「確定」＝合併（保留兩邊較好嘅紀錄，唔會唔見嘢）\n㩒「取消」＝下一步揀取代或者放棄');
     let finalData;
     if(merge){
       const cur={}; OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{cur[k]=JSON.parse(raw);}catch(e){} } });
@@ -260,7 +260,7 @@ function omathSyncStatusText(){
   const cfg=omathSyncConfig(), meta=omathSyncMeta();
   if(!cfg) return '未設定同步：跟 SETUP-同步設定.txt 部署好 Apps Script 之後，將 URL 同密碼貼入下面，手機同 PC 各設定一次，之後就會自動同步。';
   if(meta.lastError) return '⚠️ 上次同步失敗（'+meta.lastError+'）。成績照舊存喺本機，唔會唔見；檢查網絡／URL／密碼之後㩒「立即同步」。';
-  if(meta.lastSync) return '✅ 已同步，上次同步：'+new Date(meta.lastSync).toLocaleString('zh-HK')+'。開頁同答完題都會自動同步。';
+  if(meta.lastSync) return '✅ 已同步，上次同步：'+omathFmtDateTime(meta.lastSync)+'。開頁同答完題都會自動同步。';
   return '已設定同步，㩒「立即同步」試一次。';
 }
 function omathSyncHTML(){
@@ -392,7 +392,7 @@ function renderAggregate(){
         const acc=s.att? Math.round(s.cor/s.att*100):null;
         const st=omathStatus(s.att,s.cor);
         const last=omathFmtDateTime(s.last);
-        return '<tr><td style="padding:8px;font-weight:900;color:var(--navy)">Q'+(i+1)+'</td><td style="padding:8px">'+t+'</td><td style="padding:8px">'+s.att+'</td><td style="padding:8px">'+s.cor+'</td><td style="padding:8px">'+(acc===null?'—':acc+'%')+'</td><td style="padding:8px"><span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></td><td style="padding:8px;color:var(--mut)">'+last+'</td></tr>';
+        return '<tr><td style="padding:8px;font-weight:900;color:var(--navy)">Q'+(i+1)+'</td><td style="padding:8px">'+t+'</td><td style="padding:8px">'+s.att+'</td><td style="padding:8px">'+s.cor+'</td><td style="padding:8px">'+(acc===null?'—':acc+'%')+'</td><td style="padding:8px"><span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></td><td style="padding:8px;color:var(--mut)"><span class=\"nofrac\">'+last+'</span></td></tr>';
       }).join('');
       return body;
     }).join('') : '';
@@ -445,7 +445,7 @@ function renderAggregate(){
     + yearCards;
   const tests=JSON.parse(localStorage.getItem('omath-selftests')||'[]');
   document.getElementById('aggTests').innerHTML = tests.length ? tests.slice().reverse().map(r=>
-    '<div class="card" style="margin-bottom:8px"><b>'+r.label+'</b> · '+new Date(r.time).toLocaleString('zh-HK')+' · <b>'+r.marks+' 分</b>（滿分 100）· 預估等級：<b>'+r.band+'</b></div>').join('')
+    '<div class="card" style="margin-bottom:8px"><b>'+r.label+'</b> · '+omathFmtDateTime(r.time)+' · <b>'+r.marks+' 分</b>（滿分 100）· 預估等級：<b>'+r.band+'</b></div>').join('')
     : '<div class="card">未有自測紀錄。喺年份頁面完成一次全卷練習（20 題）就會自動記錄。</div>';
 }
 renderAggregate();
