@@ -495,13 +495,13 @@ function awardTargetsHtml(){
     +'<td style="'+cell+'"><b>'+g.combo[1]+'</b> 題</td>'
     +'<td style="'+cell+';font-weight:900">'+(g.combo[0]*4+g.combo[1]*6)+' 分</td></tr>'
   ).join('');
+  const head='padding:10px 4px;text-align:center;font-size:15px;line-height:1.35;color:#555';
   return '<div class="fbox"><div style="font-size:20px;font-weight:900">🎯 甲部／乙部最少要答對幾多題？</div>'
-    +'<p>大灣盃滿分 100：甲部 10 題 × 4 分，乙部 10 題 × 6 分。記住下面三行就夠：</p>'
+    +'<p>大灣盃滿分 100：甲部 10 題 × 4 分 = 40 分，乙部 10 題 × 6 分 = 60 分。記住下面三行就夠：</p>'
     +'<table style="border-collapse:collapse;width:100%;font-size:18px"><thead><tr>'
-    +'<th style="'+cell+';text-align:left">獎項</th><th style="'+cell+'">估計分數</th><th style="'+cell+'">甲部最少</th><th style="'+cell+'">乙部最少</th><th style="'+cell+'">總分</th>'
+    +'<th style="'+head+';text-align:left">獎項</th><th style="'+head+'">估計分數</th><th style="'+head+'">甲部最少<br><span style="font-size:13px">/10 題 · 40 分</span></th><th style="'+head+'">乙部最少<br><span style="font-size:13px">/10 題 · 60 分</span></th><th style="'+head+'">總分<br><span style="font-size:13px">/100</span></th>'
     +'</tr></thead><tbody>'+rows+'</tbody></table>'
-    +'<p class="note">其他組合都可以，總分夠估計線就得。</p>'
-    +'<p><b>實戰策略：</b>甲部盡量攞 8–9 題（甲部通常易啲，唔好失分），乙部穩攞 6–7 題，就已經喺二等至一等邊緣。乙部每題 6 分，一題等於甲部一題半，所以乙部唔好輕易放棄任何一題。</p>'
+    +'<p><b>實戰策略：</b>甲部盡量攞 8–9 題，乙部穩攞 6–7 題；乙部一題等於甲部一題半，唔好輕易放棄。其他組合都可以，總分夠估計線就得。</p>'
     +'<p class="note">⚠️ 只係估計，唔係官方標準：官方按名次比例頒獎（一等首8%、二等首16%、三等首24%），冇公布分數線，嗰年卷難易會影響實際分數線。</p></div>';
 }
 
@@ -565,6 +565,73 @@ function yearPaperHtml(){
   return html+'</div>';
 }
 
+
+/* ---- 技能 readiness 估計：必答中／有機會錯／完全未 ready ---- */
+const SKILL_META={
+ '分數分解（裂項相消）':[3,'大灣盃'],'分數分解（間隔裂項）':[3,'大灣盃'],
+ '非負性質（平方和為零）':[3,'大灣盃·華夏盃'],'非負性質＋配對相消':[2,'大灣盃'],
+ '絕對值化簡（由內至外）':[2,'大灣盃'],'絕對值分段討論（零點法）':[3,'大灣盃'],
+ '去分母解方程':[3,'大灣盃·華夏盃'],'加減消元法（聯立方程）':[3,'大灣盃·華夏盃'],
+ '整體消元（去分母相減）':[3,'大灣盃·華夏盃'],'去分母＋加減消元':[3,'大灣盃·華夏盃'],
+ '整體代入（完全平方公式）':[3,'大灣盃·華夏盃'],'解一元一次不等式':[3,'大灣盃·華夏盃'],
+ '根的判別式＋不等式':[2,'大灣盃'],'容斥原理（包含排除）':[3,'大灣盃·華夏盃'],
+ '倍數計數（整除取整）':[3,'大灣盃·華夏盃'],'容斥原理＋組合概率':[3,'大灣盃·華夏盃'],
+ '等比數列求和（補項法）':[3,'大灣盃·華夏盃'],'等比數列求和（錯位相減）':[3,'大灣盃·華夏盃'],
+ '平方和公式（求和公式）':[2,'大灣盃'],'立方和公式（提取公因式）':[2,'大灣盃'],
+ '餘角定義＋設元法':[2,'大灣盃·華夏盃'],'比例設元＋外角定理':[2,'大灣盃·華夏盃'],
+ '海倫公式':[2,'大灣盃'],'對角線公式（列方程）':[2,'大灣盃'],'割補法（面積法）':[3,'大灣盃·華夏盃'],
+ '配方法＋平方差公式':[3,'大灣盃'],'分組分解法（提取公因式）':[3,'大灣盃'],
+ '尾數週期規律':[3,'大灣盃'],'時鐘追趕問題（相對速度）':[2,'大灣盃·華夏盃'],
+ '取整函數化簡（向下取整）':[2,'大灣盃'],'質因數分解（試除法）':[2,'大灣盃·華夏盃']
+};
+function skillReadiness(statsByYear,quizByYear){
+  const groups={must:[],might:[],notready:[]};
+  [2023,2022].forEach(y=>{
+    const stats=(statsByYear&&statsByYear[y])||{};
+    const quiz=(quizByYear&&quizByYear[y])||{};
+    (QTECH_X[y]||[]).forEach((t,i)=>{
+      const n=i+1, st=stats[t]||{}, qz=quiz[n]||quiz[String(n)]||{};
+      const att=st.att||0, cor=st.cor||0;
+      const acc=att?cor/att*100:null;
+      const mastered=!!qz.mastered||cor>=2;
+      const meta=SKILL_META[t]||[2,'大灣盃'];
+      const item={year:y,q:n,tech:t,att:att,cor:cor,acc:acc,mastered:mastered,
+        stars:meta[0],tags:meta[1],marks:n<=10?4:6,wrong:!!qz.wrong};
+      if(att===0||cor===0||acc<50) groups.notready.push(item);
+      else if((mastered&&acc>=80)||(cor>=3&&acc>=80)) groups.must.push(item);
+      else groups.might.push(item);
+    });
+  });
+  const byStarAccDesc=(a,b)=>b.stars-a.stars||((b.acc==null?-1:b.acc)-(a.acc==null?-1:a.acc))||b.year-a.year||a.q-b.q;
+  const byStarAccAsc=(a,b)=>b.stars-a.stars||((a.acc==null?0:a.acc)-(b.acc==null?0:b.acc))||b.marks-a.marks||b.att-a.att||b.year-a.year||a.q-b.q;
+  groups.must.sort(byStarAccDesc); groups.might.sort(byStarAccDesc); groups.notready.sort(byStarAccAsc);
+  return groups;
+}
+function skillReadinessHtml(){
+  const quizKeys={2023:'dawanbei-quiz-v1',2022:'dawanbei2022-quiz-v1'};
+  const statsByYear={},quizByYear={};
+  [2023,2022].forEach(y=>{
+    try{statsByYear[y]=JSON.parse(localStorage.getItem('omath-stats-'+y)||'{}');}catch(e){statsByYear[y]={};}
+    try{quizByYear[y]=JSON.parse(localStorage.getItem(quizKeys[y])||'{}');}catch(e){quizByYear[y]={};}
+  });
+  const g=skillReadiness(statsByYear,quizByYear);
+  const chip=t=>t.split('·').map(x=>'<span style="display:inline-block;background:'+(x==='華夏盃'?'#16a34a':'#f97316')+';color:#fff;border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;margin-left:4px">'+x+'</span>').join('');
+  const row=r=>'<li style="margin:5px 0"><b>'+r.year+' Q'+r.q+'</b> '+r.tech+' '+'★'.repeat(r.stars)+chip(r.tags)
+    +' <span class="note">作答 '+r.att+' · 答中 '+r.cor+' · '+(r.acc===null?'未開始':Math.round(r.acc)+'%')+' · '+r.marks+' 分'+(r.wrong?' · 錯題本':'')+'</span></li>';
+  const section=(title,items,color,desc)=>'<div style="border-left:6px solid '+color+';padding:4px 0 4px 12px;margin:12px 0">'
+    +'<div style="font-size:19px;font-weight:900;color:'+color+'">'+title+'（'+items.length+' 招）</div>'
+    +'<p class="note" style="margin:3px 0">'+desc+'</p>'
+    +(items.length?'<ul style="margin:4px 0;padding-left:20px">'+items.map(row).join('')+'</ul>':'<p style="margin:4px 0">暫時冇。</p>')+'</div>';
+  const fix=g.notready.slice(0,3);
+  return '<div class="fbox"><div style="font-size:20px;font-weight:900">🎯 技能 readiness 估計：邊招必答中、邊招未 ready？</div>'
+    +'<p style="font-size:18px"><b>✅ 必答中 '+g.must.length+' 招 · ⚠️ 有機會錯 '+g.might.length+' 招 · ❌ 完全未 ready '+g.notready.length+' 招</b>（2023＋2022 共 40 題位）</p>'
+    +(fix.length?'<p><b>為咗衝獎項，先補呢幾招：</b>'+fix.map(r=>r.year+' Q'+r.q+' '+r.tech+'（'+'★'.repeat(r.stars)+'，'+r.marks+' 分）').join('、')+'。先睇解說片，再做同類改數題，答中兩次先算掌握。</p>':'<p><b>冇完全未 ready 嘅招，守住必答中，再將有機會錯推上 80%。</b></p>')
+    +section('✅ 必答中',g.must,'#16a34a','已掌握而且準確率 ≥80%：考試見到要穩攞分，唔好粗心失分。')
+    +section('⚠️ 有機會錯',g.might,'#d97706','練過但準確率未夠穩，或者答中次數未夠：多做同類改數題，推上 80%。')
+    +section('❌ 完全未 ready',g.notready,'#dc2626','未開始、未答中過，或者準確率 <50%：★★★ 同乙部 6 分題要優先補。')
+    +'<p class="note">按你同步／本機嘅 2023＋2022 小測紀錄即時分類，只係溫習估計，唔係保證考試表現。</p></div>';
+}
+
 function renderAward(){
   const box=document.getElementById('awardBox'); if(!box) return;
   const cands=[];
@@ -595,7 +662,7 @@ function renderAward(){
     box.innerHTML='<div class="card">未有模擬卷／自測成績，做一次模擬卷先有嗰部分預估；下面逐年真題預估照計。'
       +'<p><a href="dawanbei-2026-mock.html">▶ 去做 2026 模擬題目（75分鐘）</a></p>'
       +'<p class="note">預估按官方獲獎比例推算分數帶，只係估計，唔係官方標準。</p></div>'
-      +yearPaperHtml()+awardTargetsHtml();
+      +yearPaperHtml()+skillReadinessHtml()+awardTargetsHtml();
     return;
   }
   let html='';
@@ -617,7 +684,7 @@ function renderAward(){
       +(est.nextLevel?'；距離'+est.nextLevel+'估計線仲差約 <b>'+est.gap+' 分</b>':'')+'</p>'
       +'<p class="note">⚠️ 只係估計，唔係官方標準：官方一等首10%、二等次20%、三等次30%兼指定分數；估計分數帶：一等≥96、二等78–95、三等54–77（滿分120）。</p></div>';
   }
-  box.innerHTML=html+yearPaperHtml()+awardTargetsHtml();
+  box.innerHTML=html+yearPaperHtml()+skillReadinessHtml()+awardTargetsHtml();
 }
 renderAward();
 </script>
