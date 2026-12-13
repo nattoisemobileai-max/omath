@@ -92,6 +92,15 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 .source a.srclink{color:var(--orangeD);font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px}
 .source a.srclink:hover,.source a.srclink:focus{background:var(--yellow)}
 @media print{.source a.srclink{color:inherit;text-decoration:none}}
+.realq{margin:8px 0 4px;border:1.5px dashed var(--teal);border-radius:10px;padding:8px 12px;background:#f0fdfa}
+.realq summary{cursor:pointer;font-weight:900;color:var(--navy);font-size:16px}
+.realq .rq{margin:8px 0;font-size:18px}
+.realq .rans{margin:6px 0}
+.realq .ansbtn{border:2px solid var(--orange);background:#fff;color:var(--orangeD);font-weight:900;border-radius:10px;padding:6px 16px;font-size:16px;cursor:pointer}
+.realq .ansval{display:none;background:var(--yellow);font-weight:900;padding:2px 10px;border-radius:6px;margin-left:8px}
+.realq .ansval.show{display:inline-block}
+.realq-note{color:var(--mut);font-size:15px;margin:6px 0}
+@media print{.realq .ansbtn{display:none}}
 </style>
 </head>
 <body>
@@ -110,7 +119,7 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 <span><span class="chip chip-hxh">華夏盃</span>華夏盃會考（25 招）</span>
 <span><span class="chip chip-gah">港澳盃</span>港澳盃會考（2 招）</span>
 </div>
-<p class="mut" style="margin:4px 0">標籤點嚟：根據每招嘅真題資料來源同常見程度（大灣盃 2022／2023 真卷＋奧冠模擬試題、華夏盃真卷分類、港澳盃 2014 試題集補充）。港澳盃真題主要喺付費試題集，有證據先標，所以標得少啲。標籤係溫習參考，唔係保證嗰年一定出。來源入面橙色底線嘅題目可以撳，<b>直達嗰條題目</b>（大灣盃去返嗰年頁面嗰題；華夏盃／港澳盃未有逐題頁，去返嗰個盃嘅頁面）。</p>
+<p class="mut" style="margin:4px 0">標籤點嚟：根據每招嘅真題資料來源同常見程度（大灣盃 2022／2023 真卷＋奧冠模擬試題、華夏盃真卷分類、港澳盃 2014 試題集補充）。港澳盃真題主要喺付費試題集，有證據先標，所以標得少啲。標籤係溫習參考，唔係保證嗰年一定出。大灣盃來源下面有「📄 真實題目」摺疊格，撳開即刻睇到真題，答案要撳「顯示答案」先出。來源入面橙色底線嘅題目可以撳，<b>直達嗰條題目</b>（大灣盃去返嗰年頁面嗰題；華夏盃／港澳盃未有逐題頁，去返嗰個盃嘅頁面）。</p>
 <div class="tabs" id="contestFilter" role="group" aria-label="按比賽篩選技巧">
 <button type="button" data-contest="all" class="on">全部 42 招</button>
 <button type="button" data-contest="大灣盃">大灣盃 34 招</button>
@@ -476,6 +485,60 @@ function linkifySource(text){
   return out;
 }
 document.querySelectorAll('.source').forEach(el => { el.innerHTML = linkifySource(el.textContent); });
+
+/* 真實題目：大灣盃 2023/2022 題幹（來自年份頁題目數據），來源下面摺疊顯示，答案撳先出 */
+const REALQ = {"2023": {"1": {"q": "已知 2014×2015=4058210，求下面條式嘅值： 1/20+1/30+1/42+…+1/4054182+1/4058210", "a": "2011/8060", "sec": "甲部", "m": 4}, "2": {"q": "實數 a、b 滿足 (2a-5)^2+(b+4)^2=0，求方程 ax-3b=7 嘅解。", "a": "−2", "sec": "甲部", "m": 4}, "3": {"q": "求線性方程 x/3=2x/7+9 嘅解。", "a": "189", "sec": "甲部", "m": 4}, "4": {"q": "求線性方程組解入面 x 嘅值： 5x+6y=26；2x-3y=5.", "a": "4", "sec": "甲部", "m": 4}, "5": {"q": "求下面條式嘅值： 4/[3×7]+4/[7×11]+4/[11×15]+…+4/[83×87]", "a": "28/87", "sec": "甲部", "m": 4}, "6": {"q": "求首 2022 個自然數入面，能被 13 或 17 整除嘅數目。", "a": "264", "sec": "甲部", "m": 4}, "7": {"q": "求 7/24+7/48+7/96+7/192+6/384 嘅值。", "a": "9/16", "sec": "甲部", "m": 4}, "8": {"q": "求 [|-2|+|3-13|]/[(3-9)×|5-|5-7||] 嘅值。", "a": "−2/3", "sec": "甲部", "m": 4}, "9": {"q": "已知 ∠ A 同 ∠ B 互餘，且 7∠ A=3∠ B，求 ∠ A 嘅值。", "a": "27°（按題目「互餘」定義）", "sec": "甲部", "m": 4}, "10": {"q": "求 666^555×777^777×888^999×999^333 嘅個位數。", "a": "6", "sec": "甲部", "m": 4}, "11": {"q": "因式分解 x^2-y^2+8x-10y-9。", "a": "(x+y+9)(x−y−1)", "sec": "乙部", "m": 6}, "12": {"q": "實數 x、y 滿足 |x-2022|+(y+2023)^2=0，求 (x+y)+(x+y)^2+…+(x+y)^2021 嘅值。", "a": "−1", "sec": "乙部", "m": 6}, "13": {"q": "由印有號碼 5 至 49 嘅 45 張卡片入面，不重置抽兩張，兩張號碼都係 3 或 5 嘅倍數嘅概率係幾多？", "a": "7/33", "sec": "乙部", "m": 6}, "14": {"q": "求線性方程組解入面 x 嘅值： [4x+2y]/8+[4x-4y]/9=9；[4x+2y]/6+[4x-4y]/5=20.", "a": "2", "sec": "乙部", "m": 6}, "15": {"q": "符合一次不等式 2x-9/7<15 嘅正整數 x 有幾多個？", "a": "8", "sec": "乙部", "m": 6}, "16": {"q": "求 7^3+14^3+21^3+…+42^3+49^3+56^3 嘅值。", "a": "444528", "sec": "乙部", "m": 6}, "17": {"q": "若 |x+9|-|x-14|=7，求 x 嘅值。", "a": "6", "sec": "乙部", "m": 6}, "18": {"q": "求邊長分別為 9、11 同 18 嘅三角形面積。（答案以最簡根式表示）", "a": "4√95", "sec": "乙部", "m": 6}, "19": {"q": "已知實數 a>2，且方程 ax^2+11x+4c=0 有實根，整數 c 最大係幾多？", "a": "3", "sec": "乙部", "m": 6}, "20": {"q": "求坐標平面上以 A(2,9)、B(8,5) 同 C(-6,-3) 為頂點嘅三角形面積。", "a": "52", "sec": "乙部", "m": 6}}, "2022": {"1": {"q": "求線性方程 12x/5-4=4x/5+4/5 嘅解。", "a": "3", "sec": "甲部", "m": 4}, "2": {"q": "求線性方程組解入面 x 嘅值： { x+5y=7，2x+7y=8 }", "a": "−3", "sec": "甲部", "m": 4}, "3": {"q": "求 6^2+7^2+8^2+…+23^2+24^2+25^2 嘅值。", "a": "5470", "sec": "甲部", "m": 4}, "4": {"q": "求 4^66+5^66+6^66 嘅個位值。", "a": "7", "sec": "甲部", "m": 4}, "5": {"q": "實數 a、b 滿足 (a-4)^2+(b+3)^2=0，求方程 bx+3a=-3 嘅解。", "a": "5", "sec": "甲部", "m": 4}, "6": {"q": "求首 4444 個自然數中能被 23 整除嘅數目。", "a": "193", "sec": "甲部", "m": 4}, "7": {"q": "求 2/3-2/9+2/27-2/81+2/243-2/729 嘅值。", "a": "364/729", "sec": "甲部", "m": 4}, "8": {"q": "⌊ n⌋ 代表不論 n 係正數或負數都向下取其整數值，如 ⌊4.6⌋=4、⌊-1.8⌋=-2。 求 ⌊[⌊51/8⌋-⌊2-14/5⌋]/[⌊22/3⌋]⌋ 嘅值。", "a": "1", "sec": "甲部", "m": 4}, "9": {"q": "求 [1]/[4×2]+[1]/[8×3]+[1]/[12×4]+[1]/[16×5]+…+[1]/[40×11]+[1]/[44×12] 嘅值。", "a": "11/48", "sec": "甲部", "m": 4}, "10": {"q": "已知三角形嘅三隻內角成比例 16:7:13，求最大外角嘅值。", "a": "145°", "sec": "甲部", "m": 4}, "11": {"q": "解方程組，求 y 嘅值： { [5x-3y]/[9]=10，[2x+5y]/[10]=16 }", "a": "20", "sec": "乙部", "m": 6}, "12": {"q": "符合一次不等式 88-9x>25 嘅正整數 x 有多少個？", "a": "6", "sec": "乙部", "m": 6}, "13": {"q": "已知 x>0 及 x^2-[1]/[x^2]=6，求 x^4+[1]/[x^4] 嘅值。", "a": "38", "sec": "乙部", "m": 6}, "14": {"q": "因式分解 6x^2y-4x^2+21xy+9y-14x-6。", "a": "(x+3)(2x+1)(3y−2)", "sec": "乙部", "m": 6}, "15": {"q": "喺上午 4 時至 5 時之間，時針同分針何時重疊？", "a": "4時21又9/11分", "sec": "乙部", "m": 6}, "16": {"q": "已知 9483552 有 5 個質因數，求當中三位數質因數嘅值。", "a": "149", "sec": "乙部", "m": 6}, "17": {"q": "一正 n 邊形有 35 條對角線，求 n 嘅值。", "a": "10", "sec": "乙部", "m": 6}, "18": {"q": "求喺直角坐標系統上以 A(4,5)、B(9,7) 同 C(-4,-5) 三點為頂點嘅三角形嘅面積。", "a": "17", "sec": "乙部", "m": 6}, "19": {"q": "若 |x+4|-|x-8|=6，求 x 嘅值。", "a": "5", "sec": "乙部", "m": 6}, "20": {"q": "由 1 至 40 號卡片中隨意抽出三張，求得到三張卡片皆為 2 或 5 嘅倍數嘅概率。", "a": "253/1235", "sec": "乙部", "m": 6}}};
+function rqFrac(n,d){return '<span class="frac"><span class="num">'+rqFmt(n)+'</span><span class="den">'+rqFmt(d)+'</span></span>';}
+function rqSup(a){const m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return [...a].map(c=>m[c]||c).join('');}
+function rqFmt(t){
+  t=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  t=t.replace(/\[([^\]]+)\]\/\[([^\]]+)\]/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/\[([^\]]+)\]\/(\d+)/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/([A-Za-z0-9]+)\/\[([^\]]+)\]/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/\(([^()]+)\)\/\(([^()]+)\)/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/(\d+)\/\(([^()]+)\)/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/\(([^()]+)\)\/(\d+)/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/(\d+[A-Za-z])\/(\d+)/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/(\d+)\/(-?\d+)/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/([a-zA-Z])\/(\d+)/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/(\d+)\/([a-zA-Z])(?![a-zA-Z])/g,(m,a,b)=>rqFrac(a,b));
+  t=t.replace(/\^([0-9]+)/g,(m,a)=>rqSup(a));
+  return t;
+}
+function citationsOf(text){
+  let contest=null,year=null;const out=[];const seen=new Set();
+  const re=/(大灣盃|華夏盃|港澳盃|奧冠模擬試題)\s*([^Q；，。]*?)Q(\d+)|(20\d\d)\s*(初賽)?\s*Q(\d+)|Q(\d+)/g;
+  let m;while((m=re.exec(text))!==null){
+    let q;
+    if(m[1]){contest=m[1];const ym=(m[2]||'').match(/20\d\d/);year=ym?ym[0]:null;q=m[3];}
+    else if(m[4]){year=m[4];q=m[6];}
+    else{q=m[7];}
+    const key=contest+'|'+year+'|'+q;
+    if(contest&&!seen.has(key)){seen.add(key);out.push({contest,year,q});}
+  }
+  return out;
+}
+document.querySelectorAll('.source').forEach(el=>{
+  const cites=citationsOf(el.textContent);
+  let html='',otherNote=false;
+  cites.forEach(c=>{
+    const d=(c.contest==='大灣盃'&&REALQ[c.year])?REALQ[c.year][c.q]:null;
+    if(d){
+      html+='<details class="realq"><summary>📄 真實題目：大灣盃 '+c.year+' Q'+c.q+'（'+d.sec+'，'+d.m+' 分）</summary>'
+        +'<p class="rq">'+rqFmt(d.q)+'</p>'
+        +'<p class="rans"><button type="button" class="ansbtn">顯示答案</button><span class="ansval">'+rqFmt(d.a)+'</span></p></details>';
+    }else if(c.contest==='華夏盃'||c.contest==='港澳盃'){otherNote=true;}
+  });
+  if(otherNote)html+='<p class="realq-note">（華夏盃／港澳盃題目喺返嗰個盃嘅頁面，撳上面橙色來源去睇）</p>';
+  if(html)el.insertAdjacentHTML('afterend',html);
+});
+document.querySelectorAll('.realq .ansbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const v=btn.nextElementSibling;const show=v.classList.toggle('show');
+    btn.textContent=show?'收埋答案':'顯示答案';
+  });
+});
+
 const search = document.getElementById('search');
 const note = document.getElementById('searchNote');
 let contest = 'all';
