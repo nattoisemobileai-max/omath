@@ -88,6 +88,10 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 .legend .chip{margin-right:4px}
 #contestFilter{margin:10px 0 2px}
 @media print{#contestFilter{display:none}}
+
+.source a.srclink{color:var(--orangeD);font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px}
+.source a.srclink:hover,.source a.srclink:focus{background:var(--yellow)}
+@media print{.source a.srclink{color:inherit;text-decoration:none}}
 </style>
 </head>
 <body>
@@ -106,7 +110,7 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 <span><span class="chip chip-hxh">華夏盃</span>華夏盃會考（25 招）</span>
 <span><span class="chip chip-gah">港澳盃</span>港澳盃會考（2 招）</span>
 </div>
-<p class="mut" style="margin:4px 0">標籤點嚟：根據每招嘅真題資料來源同常見程度（大灣盃 2022／2023 真卷＋奧冠模擬試題、華夏盃真卷分類、港澳盃 2014 試題集補充）。港澳盃真題主要喺付費試題集，有證據先標，所以標得少啲。標籤係溫習參考，唔係保證嗰年一定出。</p>
+<p class="mut" style="margin:4px 0">標籤點嚟：根據每招嘅真題資料來源同常見程度（大灣盃 2022／2023 真卷＋奧冠模擬試題、華夏盃真卷分類、港澳盃 2014 試題集補充）。港澳盃真題主要喺付費試題集，有證據先標，所以標得少啲。標籤係溫習參考，唔係保證嗰年一定出。來源入面橙色底線嘅題目可以撳，<b>直達嗰條題目</b>（大灣盃去返嗰年頁面嗰題；華夏盃／港澳盃未有逐題頁，去返嗰個盃嘅頁面）。</p>
 <div class="tabs" id="contestFilter" role="group" aria-label="按比賽篩選技巧">
 <button type="button" data-contest="all" class="on">全部 42 招</button>
 <button type="button" data-contest="大灣盃">大灣盃 34 招</button>
@@ -437,6 +441,41 @@ video{width:100%;max-width:720px;border-radius:12px;background:#000;display:bloc
 </main>
 <footer style="color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:960px;margin:0 auto">終極技巧大匯合 · omath 奧數比賽溫習站</footer>
 <script>
+
+// 來源連結化：大灣盃 YYYY Qn → dawanbei-YYYY/index.html#qN；華夏盃 → huaxiahbei_index.html；港澳盃 → gangaohei_index.html
+function linkifySource(text){
+  let contest = null, year = null;
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const hrefFor = () => {
+    if(contest === '大灣盃' && (year === '2022' || year === '2023')) return 'dawanbei-' + year + '/index.html#q';
+    if(contest === '華夏盃') return 'huaxiahbei_index.html#q';
+    if(contest === '港澳盃') return 'gangaohei_index.html#q';
+    return null;
+  };
+  const re = /(大灣盃|華夏盃|港澳盃|奧冠模擬試題)\s*([^Q；，。]*?)Q(\d+)|(20\d\d)\s*(初賽)?\s*Q(\d+)|Q(\d+)/g;
+  let out = '', last = 0, m;
+  while((m = re.exec(text)) !== null){
+    out += esc(text.slice(last, m.index));
+    let q;
+    if(m[1]){
+      contest = m[1];
+      const ym = (m[2] || '').match(/20\d\d/);
+      year = ym ? ym[0] : null;
+      q = m[3];
+    } else if(m[4]){
+      year = m[4]; q = m[6];
+    } else {
+      q = m[7];
+    }
+    const base = hrefFor();
+    const label = esc(m[0]);
+    out += base ? '<a class="srclink" href="' + base + q + '" title="直達題目：' + label + '">' + label + '</a>' : label;
+    last = m.index + m[0].length;
+  }
+  out += esc(text.slice(last));
+  return out;
+}
+document.querySelectorAll('.source').forEach(el => { el.innerHTML = linkifySource(el.textContent); });
 const search = document.getElementById('search');
 const note = document.getElementById('searchNote');
 let contest = 'all';
