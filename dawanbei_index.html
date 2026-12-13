@@ -35,7 +35,10 @@ tr:nth-child(even) td{background:#f1f5f9}
 .waitbox{background:#fffbeb;border:2px dashed var(--orange);border-radius:14px;padding:22px;margin-top:16px}
 .fbox{background:#fffbeb;border:2px solid var(--orange);border-radius:14px;padding:16px;margin:12px 0}
 footer{color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:1100px;margin:0 auto}
-@media(max-width:560px){body{font-size:16px}header h1{font-size:23px}h2{font-size:21px}td{font-size:15px;padding:8px}th{font-size:14px;padding:8px}.card .yr{font-size:22px}}
+.yeartabs{display:flex;gap:8px;margin:14px 0 10px}
+.yeartabs button{flex:1;min-height:52px;padding:10px 12px;border-radius:12px;border:2px solid var(--orange);background:#fff;color:var(--navy);font-size:19px;font-weight:900;cursor:pointer}
+.yeartabs button[aria-selected="true"]{background:var(--orange);color:#fff}
+@media(max-width:560px){body{font-size:16px}header h1{font-size:23px}h2{font-size:21px}td{font-size:15px;padding:8px}th{font-size:14px;padding:8px}.card .yr{font-size:22px}.yeartabs button{font-size:18px;min-height:50px}}
 </style>
 </head>
 <body>
@@ -61,9 +64,9 @@ footer{color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:1100px;marg
 
 <h2>個人成績（各年份總覽）</h2>
 <div id="aggBar"></div>
-<div id="aggBox"></div>
 <h3>🏆 預估獲獎級別</h3>
 <div id="awardBox"></div>
+<div id="aggBox"></div>
 <h3>自測紀錄</h3>
 <div id="aggTests"></div>
 <p class="note">完成一次全卷練習（20 題全部作答）就會自動記錄一次自測（例如「2023-self test」）。預估等級只係按分數估算嘅鼓勵參考（90+ 優異·前列、75–89 良好、60–74 中等、40–59 需加強、40 以下起步），唔係官方名次。</p>
@@ -124,6 +127,13 @@ function omathView(){ try{ return localStorage.getItem('omath-stats-view')==='q'
 function setOmathView(v){ try{ localStorage.setItem('omath-stats-view', v); }catch(e){}
   if(typeof renderStats==='function') renderStats();
   if(typeof renderAggregate==='function') renderAggregate(); }
+function omathYear(){ try{ return localStorage.getItem('omath-stats-year')==='2022' ? 2022 : 2023; }catch(e){ return 2023; } }
+function setOmathYear(y){ try{ localStorage.setItem('omath-stats-year', String(y)); }catch(e){}
+  if(typeof renderAggregate==='function') renderAggregate(); }
+function omathYearTabsHTML(sel){
+  const btn=y=>'<button type="button" role="tab" aria-selected="'+(sel===y)+'" onclick="setOmathYear('+y+')">'+y+' 年</button>';
+  return '<div class="yeartabs" role="tablist" aria-label="選擇年份">'+btn(2023)+btn(2022)+'</div>';
+}
 function omathStatus(att, cor){
   if(cor>=2) return ['已掌握','#16a34a'];
   if(att>=2 && cor/att<0.5) return ['要加強','#dc2626'];
@@ -364,11 +374,19 @@ function renderAggregate(){
     years.forEach(y=>{ const s=statsByYear[y][t]; if(s){ att+=s.att; cor+=s.cor; if(s.att) yrs.push(y); } });
     return {att, cor, yrs};
   }
+  const selYear=omathYear();
+  /* 總結（強項／弱項／已掌握數）維持跨年合計，顯示喺年份分頁上面 */
   let mastered=0; const strong=[], weak=[];
+  FAMILIES_X.forEach(f=>{
+    let att=0, cor=0, allMastered=true;
+    f.techs.forEach(t=>{ const s=combined(t); att+=s.att; cor+=s.cor; if(s.cor<2) allMastered=false; });
+    const acc=att? Math.round(cor/att*100) : null;
+    if(allMastered && att>0){ mastered++; strong.push(f.name); }
+    else if(att>=2 && acc<50){ weak.push(f.name); }
+  });
   const th='style="background:var(--navy);color:#fff;padding:8px;text-align:left"';
   const viewQ = omathView()==='q';
-  const qRows = viewQ ? years.map(y=>{
-      const head='<tr style="background:#fff7ed"><td colspan="7" style="padding:8px;font-weight:900;color:var(--navy)"><span style="background:var(--orange);color:#fff;border-radius:999px;padding:1px 12px">'+y+' 年</span></td></tr>';
+  const qRows = viewQ ? [selYear].map(y=>{
       const body=QTECH_X[y].map((t,i)=>{
         const s=statsByYear[y][t]||{att:0,cor:0};
         const acc=s.att? Math.round(s.cor/s.att*100):null;
@@ -376,29 +394,31 @@ function renderAggregate(){
         const last=omathFmtDateTime(s.last);
         return '<tr><td style="padding:8px;font-weight:900;color:var(--navy)">Q'+(i+1)+'</td><td style="padding:8px">'+t+'</td><td style="padding:8px">'+s.att+'</td><td style="padding:8px">'+s.cor+'</td><td style="padding:8px">'+(acc===null?'—':acc+'%')+'</td><td style="padding:8px"><span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></td><td style="padding:8px;color:var(--mut)">'+last+'</td></tr>';
       }).join('');
-      return head+body;
+      return body;
     }).join('') : '';
   const rows = viewQ ? qRows : FAMILIES_X.map(f=>{
+    const techs=f.techs.filter(t=>QTECH_X[selYear].indexOf(t)>=0);
+    if(!techs.length) return '';
     let att=0, cor=0, allMastered=true;
-    const subs = f.techs.map(t=>{
-      const s=combined(t);
+    const subs = techs.map(t=>{
+      const s=statsByYear[selYear][t]||{att:0,cor:0};
       att+=s.att; cor+=s.cor;
       const sAcc = s.att? Math.round(s.cor/s.att*100) : null;
       const sOk = s.cor>=2;
       if(!sOk) allMastered=false;
-      const tag = s.yrs.length? '（'+s.yrs.join('、')+'）' : '';
-      return '<tr><td style="padding:6px 8px 6px 26px;color:var(--mut)">↳ '+t+tag+'</td><td style="padding:6px 8px">'+s.att+'</td><td style="padding:6px 8px">'+s.cor+'</td><td style="padding:6px 8px">'+(sAcc===null?'—':sAcc+'%')+'</td><td style="padding:6px 8px"><span style="color:'+(sOk?'#16a34a':'#64748b')+';font-weight:700">'+(sOk?'已掌握':(s.att?'練習中':'未開始'))+'</span></td></tr>';
+      return '<tr><td style="padding:6px 8px 6px 26px;color:var(--mut)">↳ '+t+'</td><td style="padding:6px 8px">'+s.att+'</td><td style="padding:6px 8px">'+s.cor+'</td><td style="padding:6px 8px">'+(sAcc===null?'—':sAcc+'%')+'</td><td style="padding:6px 8px"><span style="color:'+(sOk?'#16a34a':'#64748b')+';font-weight:700">'+(sOk?'已掌握':(s.att?'練習中':'未開始'))+'</span></td></tr>';
     }).join('');
     const acc = att? Math.round(cor/att*100) : null;
     let status, col;
-    if(allMastered && att>0){ status='已掌握'; col='#16a34a'; mastered++; strong.push(f.name); }
-    else if(att>=2 && acc<50){ status='要加強'; col='#dc2626'; weak.push(f.name); }
+    if(allMastered && att>0){ status='已掌握'; col='#16a34a'; }
+    else if(att>=2 && acc<50){ status='要加強'; col='#dc2626'; }
     else { status = att? '練習中' : '未開始'; col='#64748b'; }
     const head = '<tr style="background:#fff7ed"><td style="padding:8px;font-weight:900;color:var(--navy)"><span style="background:var(--orange);color:#fff;border-radius:999px;padding:1px 12px">主技巧：'+f.name+'</span></td><td style="padding:8px;font-weight:800">'+att+'</td><td style="padding:8px;font-weight:800">'+cor+'</td><td style="padding:8px;font-weight:800">'+(acc===null?'—':acc+'%')+'</td><td style="padding:8px"><span style="color:'+col+';font-weight:900">'+status+'</span></td></tr>';
     return head + subs;
   }).join('');
+  years.forEach(y=>{ if(Object.keys(JSON.parse(localStorage.getItem(quizKeys[y])||'{}')).length) anyData=true; });
   let yearCards='';
-  years.forEach(y=>{
+  [selYear].forEach(y=>{
     const quiz=JSON.parse(localStorage.getItem(quizKeys[y])||'{}');
     if(!Object.keys(quiz).length && !Object.keys(statsByYear[y]).length) return;
     anyData=true;
@@ -418,9 +438,10 @@ function renderAggregate(){
     '<div class="fbox"><h3 style="margin-top:0">🌟 '+msg+'</h3>'
     + (strong.length? '<p><b>強項（已掌握主技巧）：</b>'+strong.join('、')+'</p>' : '')
     + (weak.length? '<p><b>弱項（要加強主技巧）：</b>'+weak.join('、')+' — 去年份頁面小測㩒「再出一題同類題」集中練呢啲。</p>' : '')
-    + '</div><div class="tblwrap" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff">'
-    + (viewQ? '<tr><th '+th+'>題號</th><th '+th+'>技巧</th><th '+th+'>作答</th><th '+th+'>答中</th><th '+th+'>正確率</th><th '+th+'>狀態</th><th '+th+'>最後練習</th></tr>' : '<tr><th '+th+'>主技巧 / 旗下技巧（跨年合計）</th><th '+th+'>作答</th><th '+th+'>答中</th><th '+th+'>正確率</th><th '+th+'>狀態</th></tr>')
-    + rows + '</table></div><p class="note">掌握規則：每種技巧兩年合計答中兩題即算該技巧已掌握；一個主技巧旗下全部技巧都掌握，嗰個主技巧先算已掌握。</p>'
+    + '</div>' + omathYearTabsHTML(selYear)
+    + '<div class="tblwrap" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff">'
+    + (viewQ? '<tr><th '+th+'>題號</th><th '+th+'>技巧</th><th '+th+'>作答</th><th '+th+'>答中</th><th '+th+'>正確率</th><th '+th+'>狀態</th><th '+th+'>最後練習</th></tr>' : '<tr><th '+th+'>主技巧 / 旗下技巧（'+selYear+' 年）</th><th '+th+'>作答</th><th '+th+'>答中</th><th '+th+'>正確率</th><th '+th+'>狀態</th></tr>')
+    + rows + '</table></div><p class="note">而家顯示 '+selYear+' 年，㩒上面「2023 年／2022 年」分頁切換。掌握規則：每種技巧答中兩題即算該技巧已掌握；一個主技巧旗下全部技巧都掌握，嗰個主技巧先算已掌握。上面總結同預估獲獎級別係跨年合計，唔受分頁影響。</p>'
     + yearCards;
   const tests=JSON.parse(localStorage.getItem('omath-selftests')||'[]');
   document.getElementById('aggTests').innerHTML = tests.length ? tests.slice().reverse().map(r=>
