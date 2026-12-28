@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2024 香港華夏盃初一初賽 · 逐題解說</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang HK","Noto Sans TC",sans-serif;background:#f1f5f9;color:#1e293b;font-size:18px;line-height:1.55}
+header{background:#122a56;color:#fff;padding:18px 16px}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#93c5fd;font-size:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#fff;border-bottom:2px solid #e2e8f0;position:sticky;top:0;z-index:5}
+nav button{font-size:18px;font-weight:700;padding:10px 18px;border:2px solid #122a56;border-radius:999px;background:#fff;color:#122a56;cursor:pointer}
+nav button.on{background:#f97316;border-color:#f97316;color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;-webkit-overflow-scrolling:touch}
+.chips button{flex:0 0 auto;font-size:16px;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
+.chips button.on{background:#f97316;color:#fff;border-color:#f97316}
+.card{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:18px;margin:14px 0}
+.tech{display:inline-block;background:#f97316;color:#fff;font-weight:800;padding:4px 14px;border-radius:999px;font-size:16px}
+.main-skill{display:inline-block;background:#fef08a;color:#122a56;font-weight:700;padding:4px 12px;border-radius:999px;font-size:15px;margin-left:6px}
+.qbox{background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:16px;font-size:21px;margin:12px 0;overflow-x:auto}
+video{width:100%;border-radius:12px;background:#000}
+input[type=text]{font-size:20px;padding:10px 12px;border:2px solid #94a3b8;border-radius:10px;width:min(320px,100%)}
+.btn{font-size:18px;font-weight:700;padding:10px 20px;border-radius:10px;border:none;background:#0d9488;color:#fff;cursor:pointer;margin:6px 6px 6px 0}
+.btn.alt{background:#122a56}.btn.warn{background:#f97316}
+.feedback{font-weight:700;margin:10px 0;min-height:28px}.ok{color:#16a34a}.bad{color:#dc2626}
+.formula{background:#fef9c3;border:3px solid #f97316;border-radius:12px;padding:14px 18px;font-size:20px;margin:10px 0}
+mark{background:#fef08a;padding:0 3px;border-radius:3px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}
+.frac .num{border-bottom:2px solid currentColor;padding:0 4px;line-height:1.25}
+.frac .den{padding:0 4px;line-height:1.25}
+.math{font-family:Georgia,"Times New Roman",serif}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #cbd5e1;padding:9px;text-align:left}
+th{background:#e2e8f0}
+.small{font-size:15px;color:#64748b}.steps{background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:14px;margin:10px 0;display:none}
+a{color:#0d9488;font-weight:700}
+@media(max-width:560px){body{font-size:17px}header h1{font-size:22px}.qbox{font-size:19px}nav button{padding:9px 13px;font-size:16px}}
+</style>
+</head>
+<body>
+<header><h1>2024 香港華夏盃 · 初一初賽</h1><p>甲部第 1–10 題（每題 5 分）· 乙部第 11–20 題（每題 7 分）· 全卷 120 分 · 廣東話逐題解說</p></header>
+<nav>
+<button data-tab="watch" class="on">解說真題</button>
+<button data-tab="skills">技巧重點</button>
+<button data-tab="quiz">小測</button>
+<button data-tab="wrong">錯題本</button>
+<button data-tab="stats">個人成績</button>
+</nav>
+<main>
+<section id="tab-watch" class="on">
+<div class="chips" id="watchChips"></div>
+<div class="card" id="watchCard"></div>
+<p class="small">原卷 PDF：<a href="paper.pdf">paper.pdf</a> · 全卷完整版影片：<a href="videos/2024-combined.mp4">2024-combined.mp4</a></p>
+</section>
+<section id="tab-skills"><div id="skillCards"></div></section>
+<section id="tab-quiz">
+<div class="chips" id="quizChips"></div>
+<div class="card" id="quizCard"></div>
+<p class="small">小測係同技巧、改咗數字嘅練習題，唔係真題原題。答錯自動入錯題本；同一題型連續答啱兩次先算掌握。做齊 20 題會記錄一次自測成績（/120）。</p>
+</section>
+<section id="tab-wrong"><div id="wrongList"></div></section>
+<section id="tab-stats"><div id="statsBox"></div></section>
+</main>
+<script>
+const YEAR=2024;
+const DATA=[{"n": 1, "sec": "甲部", "tech": "指數法則（相反數底）", "main": "代數變形", "qhtml": "設 <span class=\"math\">a</span>、<span class=\"math\">b</span> 為相異實數，化簡<br><span class=\"math\">(a-b)<sup>2</sup>×(b-a)<sup>0</sup>×(a-b)<sup>2</sup>÷(b-a)<sup>4</sup></span>。", "answer": "1", "formulas": ["非零數零次方：<span class=\"math\">x<sup>0</sup>=1 (x≠0)</span>", "相反數底偶次方：<span class=\"math\">(-t)<sup>4</sup>=t<sup>4</sup></span>", "同底相乘指數相加：<span class=\"math\">t<sup>2</sup>× t<sup>2</sup>=t<sup>4</sup></span>"], "tip": "<span class=\"math\">(b-a)<sup>0</sup></span> 係 <span class=\"math\">1</span>，唔係 <span class=\"math\">0</span>；奇次方先要留負號", "video": "videos/2024-q01.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "quiz": {"n": 1, "main": "代數變形", "tech": "指數法則（相反數底）", "q": "設 a、b 為相異實數，化簡 (a-b)^3 × (b-a)^0 × (a-b) ÷ (b-a)^4。", "ans": "1", "num": 1, "placeholder": "例如：2", "steps": "(b-a)^0=1。分子指數相加：(a-b)^3×(a-b)=(a-b)^4。分母 (b-a)^4=(a-b)^4（偶次方負號消失）。分子分母一樣，答案係 1。", "hint": "先處理零次方，再睇分母係偶次方定奇次方。", "genjs": "\nlet e1=R(1,4),e2=R(1,4); if((e1+e2)%2===1)e2+=1; let d=e1+e2;\nreturn {q:'設 a、b 為相異實數，化簡 (a-b)^'+e1+' × (b-a)^0 × (a-b)^'+e2+' ÷ (b-a)^'+d+'。',\nans:'1',num:1,\nsteps:'(b-a)^0=1。分子指數相加得 (a-b)^'+d+'。分母 (b-a)^'+d+' 係偶次方，等於 (a-b)^'+d+'。約走晒，答案係 1。',\nhint:'先處理零次方，再睇分母係偶次方定奇次方。'};\n"}}, {"n": 2, "sec": "甲部", "tech": "平行線＋三角形外角", "main": "幾何", "qhtml": "參考附圖，<span class=\"math\">AB//CD</span>，<span class=\"math\">∠ DEF=20<sup>°</sup></span>，<br><span class=\"math\">∠ BED=24<sup>°</sup></span>。<span class=\"math\">∠ EFD</span> 是多少度？", "answer": "136°", "formulas": ["直線角：三隻角加埋 <span class=\"math\">=180<sup>°</sup></span>", "平行線<mark>內錯角相等</mark>", "三角形外角 <span class=\"math\">=</span> 兩個唔相鄰內角之和"], "tip": "唔好將 <span class=\"math\">20<sup>°</sup>+24<sup>°</sup></span> 當答案，要用直線角減", "video": "videos/2024-q02.mp4", "jiqiao": "../dawanbei-2023/videos/jiqiao-pingxing.mp4", "jiqiaoName": "平行線＋等腰三角形", "ref": "../dawanbei-2022/dawanbei-2022.html#q10", "refLabel": "同類題參考：大灣盃 2022 Q10（同一招，數字唔同）", "quiz": {"n": 2, "main": "幾何", "tech": "平行線＋三角形外角", "q": "AB//CD，E 喺 AB 上面，∠DEF=32°，∠BED=28°。∠EFD 是多少度？（圖同原題一樣）", "ans": "120°", "num": 120, "placeholder": "例如：90°", "steps": "AEB 係直線：∠AEF=180°-32°-28°=120°。AB//CD，∠AEF 同 ∠EFD 係內錯角，所以 ∠EFD=120°。", "hint": "先用直線角搵 ∠AEF，再用內錯角搬過去。", "genjs": "\nlet p=R(15,55),q=R(15,55),a=180-p-q;\nreturn {q:'AB//CD，E 喺 AB 上面，∠DEF='+p+'°，∠BED='+q+'°。∠EFD 是多少度？（圖同原題一樣）',\nans:a+'°',num:a,\nsteps:'AEB 係直線：∠AEF=180°-'+p+'°-'+q+'°='+a+'°。AB//CD，內錯角相等，所以 ∠EFD='+a+'°。',\nhint:'先用直線角搵 ∠AEF，再用內錯角搬過去。'};\n"}}, {"n": 3, "sec": "甲部", "tech": "同構約分求未知", "main": "代數變形", "qhtml": "若 <span class=\"math\"><span class=\"frac\"><span class=\"num\">2024×106+7</span><span class=\"den\">1354+506×280</span></span>=<span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">120</span></span></span>，求 <span class=\"math\">a</span> 的值。", "answer": "180", "formulas": ["同構約分：<span class=\"math\"><span class=\"frac\"><span class=\"num\">3× M</span><span class=\"den\">2× M</span></span>=<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span></span>", "借一位拆數：<span class=\"math\">2024×106=2024×105+2024</span>", "搵共同嚿：分母抽公因數先"], "tip": "唔好硬計大數，先搵分子分母共同嗰嚿", "video": "videos/2024-q03.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2022/dawanbei-2022.html#q13", "refLabel": "同類題參考：大灣盃 2022 Q13（同一招，數字唔同）", "quiz": {"n": 3, "main": "代數變形", "tech": "同構約分求未知", "q": "若 (1260×102+9)/(2526+315×264)=a/80，求 a 的值。", "ans": "120", "num": 120, "placeholder": "例如：60", "steps": "1260=4×315，分子改寫做 315×408+9。驗證分子係分母嘅 3/2：2×分子-3×分母=315×(816-792)+18-7578=7560-7560=0。所以條分數等於 3/2，a=80×3/2=120。", "hint": "搵分子分母共同嗰個數做橋，驗證條分數係咪 3/2。", "genjs": "\nlet t,m,n,c,e,D;\ndo{ t=3*R(60,200); m=R(80,130); n=2*m+R(20,60); c=pick([3,6,9,12]);\ne=(8*t*m+2*c-3*t*n)/3; }while(e<=0||e!==Math.floor(e));\nD=pick([60,80,100,120]); let a=3*D/2;\nreturn {q:'若 ('+(4*t)+'×'+m+'+'+c+')/('+e+'+'+t+'×'+n+')=a/'+D+'，求 a 的值。',\nans:''+a,num:a,\nsteps:(4*t)+'=4×'+t+'，分子改寫做 '+t+'×'+(4*m)+'+'+c+'。驗證 2×分子=3×分母（兩邊差係 '+t+'×'+(8*m-3*n)+'+'+(2*c)+'-'+(3*e)+'=0），所以條分數等於 3/2，a='+D+'×3/2='+a+'。',\nhint:'搵分子分母共同嗰個數做橋，驗證條分數係咪 3/2。'};\n"}}, {"n": 4, "sec": "甲部", "tech": "分類計數（數位）", "main": "計數概率", "qhtml": "有「<span class=\"math\">2</span>」、「<span class=\"math\">0</span>」、「<span class=\"math\">2</span>」、「<span class=\"math\">4</span>」共四張數字卡，<br>能夠組成多少個非負整數？", "answer": "26", "formulas": ["分類計數：按<mark>位數</mark>分開數，再加埋", "首位唔可以係 <span class=\"math\">0</span>（一位數除外）", "相同數字卡，砌出同一個數淨係數一次"], "tip": "唔好漏 <span class=\"math\">0</span>；兩張「<span class=\"math\">2</span>」一樣，唔好重複數", "video": "videos/2024-q04.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2023/dawanbei-2023.html#q13", "refLabel": "同類題參考：大灣盃 2023 Q13（同一招，數字唔同）", "quiz": {"n": 4, "main": "計數概率", "tech": "分類計數（數位）", "q": "有「3」、「0」、「3」、「5」共四張數字卡，能夠組成多少個非負整數？", "ans": "26", "num": 26, "placeholder": "例如：20", "steps": "一位數 3 個（0、3、5）；兩位數 5 個；三位數 9 個；四位數 9 個。總數=3+5+9+9=26。", "hint": "按位數分類數，記住 0 都要數，相同數字卡唔好重複數。", "genjs": "\nlet d=R(1,9),e=R(1,9); while(e===d)e=R(1,9);\nreturn {q:'有「'+d+'」、「0」、「'+d+'」、「'+e+'」共四張數字卡，能夠組成多少個非負整數？',\nans:'26',num:26,\nsteps:'一位數 3 個（0、'+d+'、'+e+'）；兩位數 5 個；三位數 9 個；四位數 9 個。總數=3+5+9+9=26。',\nhint:'按位數分類數，記住 0 都要數，相同數字卡唔好重複數。'};\n"}}, {"n": 5, "sec": "甲部", "tech": "扇形面積＋重疊扣除", "main": "幾何", "qhtml": "參考附圖，兩個半徑為 <span class=\"math\">10</span> 的四分之一圓扇形 <span class=\"math\">ARBP</span> 和 <span class=\"math\">CPDR</span> 互相重疊。<br>已知 <span class=\"math\">PQRS</span> 是正方形，求陰影部分的面積。（取 <span class=\"math\">π=3.14</span>）", "answer": "107", "formulas": ["四分之一扇形：<span class=\"math\"><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>π r<sup>2</sup></span>", "正方形面積（對角線 <span class=\"math\">d</span>）：<span class=\"math\"><span class=\"frac\"><span class=\"num\">d<sup>2</sup></span><span class=\"den\">2</span></span></span>", "重疊扣除：兩嚿加埋，減重疊<mark>一次</mark>"], "tip": "重疊部分扣一次，唔好扣兩次；對角線唔係邊長", "video": "videos/2024-q05.mp4", "jiqiao": "../dawanbei-2023/videos/jiqiao-rongchi.mp4", "jiqiaoName": "容斥原理", "ref": "../dawanbei-2023/dawanbei-2023.html#q20", "refLabel": "同類題參考：大灣盃 2023 Q20（同一招，數字唔同）", "quiz": {"n": 5, "main": "幾何", "tech": "扇形面積＋重疊扣除", "q": "兩個半徑為 20 的四分之一圓扇形互相重疊，重疊部分係正方形，正方形對角線等於半徑。求陰影部分的面積。（取 π=3.14，圖同原題一樣）", "ans": "428", "num": 428, "placeholder": "例如：100", "steps": "正方形對角線=20，面積=20^2/2=200。兩個扇形加埋=2×(1/4×3.14×20^2)=628。重疊扣一次：628-200=428。", "hint": "正方形面積用對角線平方除二；重疊嗰嚿扣一次。", "genjs": "\nlet r=pick([4,6,8,12,14,16,20]);\nlet sq=r*r/2, sec=2*(0.25*3.14*r*r), a=Math.round((sec-sq)*100)/100;\nreturn {q:'兩個半徑為 '+r+' 的四分之一圓扇形互相重疊，重疊部分係正方形，正方形對角線等於半徑。求陰影部分的面積。（取 π=3.14，圖同原題一樣）',\nans:''+a,num:a,\nsteps:'正方形對角線='+r+'，面積='+r+'^2/2='+sq+'。兩個扇形加埋=2×(1/4×3.14×'+r+'^2)='+ (Math.round(sec*100)/100) +'。重疊扣一次，答案係 '+a+'。',\nhint:'正方形面積用對角線平方除二；重疊嗰嚿扣一次。'};\n"}}, {"n": 6, "sec": "甲部", "tech": "絕對值判號化簡", "main": "絕對值", "qhtml": "已知 <span class=\"math\">a+b=1</span>，<span class=\"math\">ab>0</span>，<span class=\"math\">c<-1</span>。<br>化簡 <span class=\"math\">|-a-b|+|b+c-a|-|c-a|-|b-c|</span>。", "answer": "a-b+c", "formulas": ["<span class=\"math\">ab>0</span> 即係 <span class=\"math\">a</span>、<span class=\"math\">b</span> <mark>同號</mark>", "絕對值判號：正照抄，負成嚿反符號", "外邊有減號：拆完再反一次符號"], "tip": "外邊有減號嗰嚿，拆完要成嚿再反符號", "video": "videos/2024-q06.mp4", "jiqiao": "../dawanbei-2023/videos/jiqiao-jueduizhi.mp4", "jiqiaoName": "絕對值零點分段", "ref": "../dawanbei-2023/dawanbei-2023.html#q17", "refLabel": "同類題參考：大灣盃 2023 Q17（同一招，數字唔同）", "quiz": {"n": 6, "main": "絕對值", "tech": "絕對值判號化簡", "q": "已知 a+b=2，ab>0，c<-2。化簡 |-a-b|+|b+c-a|-|c-a|-|b-c|。", "ans": "a-b+c", "num": null, "placeholder": "例如：a+b", "steps": "ab>0 同 a+b=2，所以 a、b 都係正數而且細過 2。判號：-a-b<0，b+c-a<0，c-a<0，b-c>0。拆開：(a+b)+(a-b-c)-(a-c)-(b-c)=a-b+c。", "hint": "先判 a、b 正負，再逐嚿判號先拆絕對值。", "genjs": "\nlet s=R(2,5),swap=pick([0,1]);\nif(swap===0){\nreturn {q:'已知 a+b='+s+'，ab>0，c<-'+s+'。化簡 |-a-b|+|b+c-a|-|c-a|-|b-c|。',\nans:'a-b+c',num:null,\nsteps:'a、b 都係正數而且細過 '+s+'。判號：-a-b<0，b+c-a<0，c-a<0，b-c>0。拆開化簡得 a-b+c。',\nhint:'先判 a、b 正負，再逐嚿判號先拆絕對值。'};\n}\nreturn {q:'已知 a+b='+s+'，ab>0，c<-'+s+'。化簡 |-b-a|+|a+c-b|-|c-b|-|a-c|。',\nans:'b-a+c',num:null,\nsteps:'a、b 都係正數而且細過 '+s+'。判號：-b-a<0，a+c-b<0，c-b<0，a-c>0。拆開化簡得 b-a+c。',\nhint:'先判 a、b 正負，再逐嚿判號先拆絕對值。'};\n"}}, {"n": 7, "sec": "甲部", "tech": "容斥原理（倍數計數）", "main": "計數概率", "qhtml": "由 <span class=\"math\">1</span> 至 <span class=\"math\">2024</span>（包括 <span class=\"math\">1</span> 和 <span class=\"math\">2024</span>），<br>可以被 <span class=\"math\">20</span> 或 <span class=\"math\">24</span> 整除的自然數有多少個？", "answer": "169", "formulas": ["容斥原理：<span class=\"math\">|A∪ B|=|A|+|B|-|A∩ B|</span>", "倍數個數 <span class=\"math\">=</span> 總數除除數，取商", "同時整除睇<mark>最小公倍數</mark>"], "tip": "重疊要用最小公倍數 <span class=\"math\">120</span>，唔係 <span class=\"math\">20×24</span>", "video": "videos/2024-q07.mp4", "jiqiao": "../dawanbei-2023/videos/jiqiao-rongchi.mp4", "jiqiaoName": "容斥原理", "ref": "../dawanbei-2023/dawanbei-2023.html#q6", "refLabel": "同類題參考：大灣盃 2023 Q6（同一招，數字唔同）", "quiz": {"n": 7, "main": "計數概率", "tech": "容斥原理（倍數計數）", "q": "由 1 至 1500（包括 1 和 1500），可以被 15 或 18 整除的自然數有多少個？", "ans": "167", "num": 167, "placeholder": "例如：120", "steps": "被 15 整除：1500÷15=100 個。被 18 整除：1500÷18=83 餘 6，共 83 個。同時被兩個整除即係被 lcm(15,18)=90 整除：1500÷90=16 餘 60，共 16 個。總數=100+83-16=167。", "hint": "容斥原理：加埋減重疊，重疊睇最小公倍數。", "genjs": "\nlet pr=pick([[12,18],[15,20],[16,24],[18,24],[20,30],[14,21],[15,18],[12,20]]);\nlet u=pr[0],v=pr[1],N=R(900,2400),l=u*v/gcd(u,v);\nlet A=Math.floor(N/u),B=Math.floor(N/v),C=Math.floor(N/l),a=A+B-C;\nreturn {q:'由 1 至 '+N+'（包括 1 和 '+N+'），可以被 '+u+' 或 '+v+' 整除的自然數有多少個？',\nans:''+a,num:a,\nsteps:'被 '+u+' 整除有 '+A+' 個；被 '+v+' 整除有 '+B+' 個；同時被兩個整除即係被 lcm='+l+' 整除，有 '+C+' 個。總數='+A+'+'+B+'-'+C+'='+a+'。',\nhint:'容斥原理：加埋減重疊，重疊睇最小公倍數。'};\n"}}, {"n": 8, "sec": "甲部", "tech": "整體相減消元", "main": "方程消元", "qhtml": "已知 <span class=\"math\">x</span> 和 <span class=\"math\">y</span> 皆為實數，且 <span class=\"math\">2x-y=12</span> 及 <span class=\"math\">5x+2y=21</span>，<br>求 <span class=\"math\">x+y</span> 的值。", "answer": "3", "formulas": ["淨係問整體，就<mark>唔使逐個解</mark>", "兩式相加或相減，砌出想要嘅整體", "減負數變加：<span class=\"math\">2y-(-y)=3y</span>"], "tip": "<span class=\"math\">2y-(-y)=3y</span>，減負數要變加", "video": "videos/2024-q08.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2023/dawanbei-2023.html#q14", "refLabel": "同類題參考：大灣盃 2023 Q14（同一招，數字唔同）", "quiz": {"n": 8, "main": "方程消元", "tech": "整體相減消元", "q": "已知 x 和 y 皆為實數，且 3x-y=11 及 6x+2y=26，求 x+y 的值。", "ans": "5", "num": 5, "placeholder": "例如：4", "steps": "第二條減第一條：(6x+2y)-(3x-y)=26-11，即係 3x+3y=15，所以 x+y=5。", "hint": "唔使逐個解，試吓兩條式相減。", "genjs": "\nlet a=R(2,5),x0=R(-3,8),y0=R(-3,8);\nlet A=a*x0-y0,B=(a+3)*x0+2*y0,ans=x0+y0;\nreturn {q:'已知 x 和 y 皆為實數，且 '+a+'x-y='+A+' 及 '+(a+3)+'x+2y='+B+'，求 x+y 的值。',\nans:''+ans,num:ans,\nsteps:'第二條減第一條：3x+3y='+(B-A)+'，所以 x+y='+ans+'。',\nhint:'唔使逐個解，試吓兩條式相減。'};\n"}}, {"n": 9, "sec": "甲部", "tech": "比例設元（線段）", "main": "代數變形", "qhtml": "參考附圖，已知 <span class=\"math\">AB:CD=7:11</span>，<span class=\"math\">AC:BD=121:169</span>，<br><span class=\"math\">AD</span> 的長度是 <span class=\"math\">2024</span> 厘米。<span class=\"math\">BC</span> 的長度是多少厘米？", "answer": "296", "formulas": ["兩組比例先<mark>對齊個差</mark>，再合併", "三段比例 <span class=\"math\">AB:BC:CD=84:37:132</span>", "每份長度 <span class=\"math\">=</span> 總長度除總份數"], "tip": "兩組比例份數唔同大細，要先對齊個差", "video": "videos/2024-q09.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2022/dawanbei-2022.html#q10", "refLabel": "同類題參考：大灣盃 2022 Q10（同一招，數字唔同）", "quiz": {"n": 9, "main": "代數變形", "tech": "比例設元（線段）", "q": "A、B、C、D 順序喺同一條線上，AB:CD=3:5，AC:BD=35:51，AD 的長度是 1800 厘米。BC 的長度是多少厘米？", "ans": "264", "num": 264, "placeholder": "例如：200", "steps": "兩組差：5-3=2 份，51-35=16 份，16÷2=8，第一組乘 8：AB:CD=24:40。BC=35-24=11 份，三段比例 24:11:40，總 75 份，每份 1800÷75=24 厘米，BC=11×24=264 厘米。", "hint": "兩組比例先對齊個差，再砌三段比例。", "genjs": "\nlet A=R(50,95),B=R(22,48),C=R(95,145),u=pick([4,5,6,8,10]);\nlet g1=gcd(A,C),g2=gcd(A+B,B+C),AD=(A+B+C)*u,ans=B*u;\nreturn {q:'A、B、C、D 順序喺同一條線上，AB:CD='+(A/g1)+':'+(C/g1)+'，AC:BD='+((A+B)/g2)+':'+((B+C)/g2)+'，AD 的長度是 '+AD+' 厘米。BC 的長度是多少厘米？',\nans:''+ans,num:ans,\nsteps:'用兩組比例嘅差對齊份數，砌出三段比例 AB:BC:CD='+A+':'+B+':'+C+'，總 '+(A+B+C)+' 份，每份 '+AD+'÷'+(A+B+C)+'='+u+' 厘米，BC='+B+'×'+u+'='+ans+' 厘米。',\nhint:'兩組比例先對齊個差，再砌三段比例。'};\n"}}, {"n": 10, "sec": "甲部", "tech": "分式方程（拆分常數）", "main": "方程消元", "qhtml": "解一元方程 <span class=\"math\"><span class=\"frac\"><span class=\"num\">2x+5</span><span class=\"den\">x+1</span></span>=<span class=\"frac\"><span class=\"num\">2x+6</span><span class=\"den\">x+2</span></span></span>。", "answer": "x=-4", "formulas": ["拆分常數：<span class=\"math\"><span class=\"frac\"><span class=\"num\">2x+5</span><span class=\"den\">x+1</span></span>=2+<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">x+1</span></span></span>", "兩邊相同常數直接消走", "分式方程解完<mark>檢查分母</mark>唔係零"], "tip": "解完要檢查分母唔可以係零", "video": "videos/2024-q10.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2023/dawanbei-2023.html#q3", "refLabel": "同類題參考：大灣盃 2023 Q3（同一招，數字唔同）", "quiz": {"n": 10, "main": "方程消元", "tech": "分式方程（拆分常數）", "q": "解一元方程 (3x+8)/(x+1)=(3x+10)/(x+2)。", "ans": "-6", "num": -6, "placeholder": "例如：5", "steps": "拆分常數：左邊=3+5/(x+1)，右邊=3+4/(x+2)。消走個 3：5/(x+1)=4/(x+2)，交叉相乘 5x+10=4x+4，x=-6。分母唔係零，合格。", "hint": "先將分子拆做分母嘅倍數加常數。", "genjs": "\nlet x0=pick([-7,-6,-5,-3,0,1,2,3]),d=x0+1,t=(d>0?1:-1)*pick([1,2]);\nlet p=Math.abs(d)*pick([1,2]); p=(x0+1)*t; if(p<0)p=-p;\nlet q=p*(x0+2)/(x0+1),k=R(2,4),m=k+p,n=2*k+q;\nreturn {q:'解一元方程 ('+k+'x+'+m+')/(x+1)=('+k+'x+'+n+')/(x+2)。',\nans:''+x0,num:x0,\nsteps:'拆分常數：左邊='+k+'+'+p+'/(x+1)，右邊='+k+'+'+q+'/(x+2)。消走常數，交叉相乘解得 x='+x0+'。分母唔係零，合格。',\nhint:'先將分子拆做分母嘅倍數加常數。'};\n"}}, {"n": 11, "sec": "乙部", "tech": "平方差公式配對", "main": "代數變形", "qhtml": "求 <span class=\"math\">20<sup>2</sup>-24<sup>2</sup>+28<sup>2</sup>-32<sup>2</sup>+·s+92<sup>2</sup>-96<sup>2</sup>+100<sup>2</sup></span> 的值。", "answer": "5360", "formulas": ["平方差公式：<span class=\"math\">a<sup>2</sup>-b<sup>2</sup>=(a-b)(a+b)</span>", "等差數列求和：（頭 <span class=\"math\">+</span> 尾）<span class=\"math\">×</span> 個數 <span class=\"math\">÷ 2</span>", "配對之後，<mark>剩低嗰項要另外加返</mark>"], "tip": "最尾 <span class=\"math\">100<sup>2</sup></span> 冇得配對，要另外加返；每對前面係 <span class=\"math\">-4</span> 唔係 <span class=\"math\">+4</span>", "video": "videos/2024-q11.mp4", "jiqiao": "../dawanbei-2023/videos/jiqiao-yinshifenjie.mp4", "jiqiaoName": "因式分解五招", "ref": "../dawanbei-2023/dawanbei-2023.html#q11", "refLabel": "同類題參考：大灣盃 2023 Q11（同一招，數字唔同）", "quiz": {"n": 11, "main": "代數變形", "tech": "平方差公式配對", "q": "求 12^2-16^2+20^2-24^2+…+52^2-56^2+60^2 的值。", "ans": "1968", "num": 1968, "steps": "兩個兩個配對，每對用平方差：12^2-16^2=(12-16)(12+16)=(-4)×28，跟住係 (-4)×44、(-4)×60、(-4)×76、(-4)×92、(-4)×108。括號入面加埋：(28+108)×6÷2=408。總值=-4×408+60^2=-1632+3600=1968。", "hint": "相鄰兩項配對，用 a^2-b^2=(a-b)(a+b)，最尾一項另外加返。", "placeholder": "例如：1000", "genjs": "\nconst d=pick([2,4,6]); const a=2*R(5,15); const p=R(4,8);\nlet terms=[]; let ans=0;\nfor(let i=0;i<2*p;i++){const b=a+i*d; terms.push((i%2?'-':(i?'+':''))+b+'^2'); ans+=(i%2?-1:1)*b*b;}\nconst last=a+2*p*d; ans+=last*last;\nconst shown=terms.slice(0,4).join('')+'+…'+terms[terms.length-2]+terms[terms.length-1]+'+'+last+'^2';\nlet brackets=[]; for(let i=0;i<p;i++)brackets.push(2*(a+2*i*d)+d);\nconst bsum=brackets.reduce((s,x)=>s+x,0);\nreturn {q:'求 '+shown+' 的值。',ans:String(ans),num:ans,\n steps:'兩個兩個配對，每對用平方差，抽出 (-'+d+')，括號入面係 '+brackets.join('、')+'，加埋係 '+bsum+'。總值=(-'+d+')×'+bsum+'+'+last+'^2='+ans+'。',\n hint:'相鄰兩項配對，用 a^2-b^2=(a-b)(a+b)，最尾一項另外加返。'};"}}, {"n": 12, "sec": "乙部", "tech": "等積變形（平行線）", "main": "幾何", "qhtml": "參考附圖，<span class=\"math\">BCG</span> 是一直線，<span class=\"math\">ABCD</span> 和 <span class=\"math\">CEFG</span> 是正方形，<br>邊長分別是 <span class=\"math\">20</span> 和 <span class=\"math\">24</span>，<span class=\"math\">H</span> 是 <span class=\"math\">AG</span> 和 <span class=\"math\">CD</span> 的相交點。<br>求 △<span class=\"math\">AEH</span> 與 △<span class=\"math\">CGH</span> 的面積只差。", "answer": "0", "formulas": ["正方形對角線斜 <span class=\"math\">45<sup>°</sup></span>：<span class=\"math\">AC∥ EG</span>", "同底等高：<span class=\"math\">S<sub>AEG</sub>=S<sub>CEG</sub></span>", "減走共同部分，<mark>淨低面積都相等</mark>"], "tip": "唔使計 <span class=\"math\">H</span> 嘅位置；關鍵係 <span class=\"math\">AC∥ EG</span>，唔係邊長數字", "video": "videos/2024-q12.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2022/dawanbei-2022.html#q18", "refLabel": "同類題參考：大灣盃 2022 Q18（同一招，數字唔同）", "quiz": {"n": 12, "main": "幾何", "tech": "等積變形（平行線）", "q": "BCG 是一直線，ABCD 和 CEFG 是正方形，邊長分別是 16 和 28，H 是 AG 和 CD 的相交點。求三角形 AEH 與三角形 CGH 的面積只差。", "ans": "0", "num": 0, "steps": "AC 同 EG 都係正方形對角線，斜落去 45 度，所以 AC 平行 EG。三角形 AEG 同 CEG 同底 EG、等高，面積相等。減走共同嘅三角形 EHG，淨低三角形 AEH 同 CGH 面積相等，只差係 0。", "hint": "唔使計 H 嘅位置，搵一對平行線用等積變形。", "placeholder": "例如：12", "genjs": "\nlet s1=R(8,30),s2=R(8,34); if(s2===s1)s2+=4;\nreturn {q:'BCG 是一直線，ABCD 和 CEFG 是正方形，邊長分別是 '+s1+' 和 '+s2+'，H 是 AG 和 CD 的相交點。求三角形 AEH 與三角形 CGH 的面積只差。',\n ans:'0',num:0,\n steps:'AC 同 EG 都係正方形對角線，斜落去 45 度，所以 AC 平行 EG。三角形 AEG 同 CEG 同底 EG、等高，面積相等。減走共同嘅三角形 EHG，淨低兩個三角形面積相等，只差係 0。邊長 '+s1+' 同 '+s2+' 其實唔使計。',\n hint:'唔使計 H 嘅位置，搵一對平行線用等積變形。'};"}}, {"n": 13, "sec": "乙部", "tech": "同餘差的最大公因數", "main": "數論", "qhtml": "已知 <span class=\"math\">2024</span>、<span class=\"math\">106</span> 和 <span class=\"math\">778</span> 被正整數 <span class=\"math\">n</span> 除時的餘數都相同，<br>求 <span class=\"math\">n</span> 的最大可能值。", "answer": "14", "formulas": ["餘數相同 <span class=\"math\">⇒</span> <mark>差被除數整除</mark>：<span class=\"math\">n∣(a-b)</span>", "<span class=\"math\">n</span> 最大 <span class=\"math\">=</span> 兩個差嘅最大公因數", "驗算：餘數要細過除數"], "tip": "唔好直接搵三個數嘅最大公因數；要先相減，先至搵公因數", "video": "videos/2024-q13.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2022/dawanbei-2022.html#q16", "refLabel": "同類題參考：大灣盃 2022 Q16（同一招，數字唔同）", "quiz": {"n": 13, "main": "數論", "tech": "同餘差的最大公因數", "q": "已知 1805、131 和 743 被正整數 n 除時的餘數都相同，求 n 的最大可能值。", "ans": "18", "num": 18, "steps": "餘數相同，差就被 n 整除：1805-131=1674，743-131=612。1674 同 612 嘅最大公因數係 18。驗算：三個數除以 18 都餘 5，所以 n 最大係 18。", "hint": "先將啲數相減，再搵差嘅最大公因數。", "placeholder": "例如：20", "genjs": "\nconst n0=pick([9,11,12,13,15,16,17,18,19,21,22,24,26,28,30]);\nconst r=R(2,n0-2); let m1,m2,m3;\ndo{m1=R(50,120);m2=R(3,20);m3=R(25,60);}while(gcd(Math.abs(m1-m2),Math.abs(m3-m2))!==1);\nconst a=r+n0*m1,b=r+n0*m2,c=r+n0*m3;\nreturn {q:'已知 '+a+'、'+b+' 和 '+c+' 被正整數 n 除時的餘數都相同，求 n 的最大可能值。',\n ans:String(n0),num:n0,\n steps:'餘數相同，差就被 n 整除：'+a+'-'+b+'='+(a-b)+'，'+c+'-'+b+'='+(c-b)+'。兩個差嘅最大公因數係 '+n0+'。驗算：三個數除以 '+n0+' 都餘 '+r+'，所以 n 最大係 '+n0+'。',\n hint:'先將啲數相減，再搵差嘅最大公因數。'};"}}, {"n": 14, "sec": "乙部", "tech": "立體規律＋三視圖", "main": "規律", "qhtml": "參考附圖，圖一是 <span class=\"math\">1</span> 個單位正方體，圖二由 <span class=\"math\">4</span> 個單位正方體組成，<br>圖三由 <span class=\"math\">10</span> 個單位正方體組成，如此類推。<br>根據規律，由 <span class=\"math\">220</span> 個單位正方體組成的立體的表面積是多少平方單位？", "answer": "330", "formulas": ["每層三角數：<span class=\"math\"><span class=\"frac\"><span class=\"num\">k(k+1)</span><span class=\"den\">2</span></span></span>，總數 <span class=\"math\"><span class=\"frac\"><span class=\"num\">m(m+1)(m+2)</span><span class=\"den\">6</span></span></span>", "一個方向嘅面：<span class=\"math\">1+2+·s+m=<span class=\"frac\"><span class=\"num\">m(m+1)</span><span class=\"den\">2</span></span></span>", "表面積 <span class=\"math\">=</span> 一個方向 <span class=\"math\">× 6</span>"], "tip": "底面都要計埋；六個方向每個都係 <span class=\"math\">55</span>，唔好漏咗邊一面", "video": "videos/2024-q14.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "quiz": {"n": 14, "main": "規律", "tech": "立體規律＋三視圖", "q": "圖一是 1 個單位正方體，圖二由 4 個單位正方體組成，圖三由 10 個單位正方體組成，如此類推。由 120 個單位正方體組成的立體，表面積是多少平方單位？", "ans": "216", "num": 216, "steps": "每層係三角數，總數=m(m+1)(m+2)/6。試 m=8：8×9×10/6=120，所以係第 8 個圖。每個方向望過去有 1+2+…+8=36 個面，六個方向共 36×6=216 平方單位。", "hint": "逐層數係三角數；表面積睇六個方向。", "placeholder": "例如：200", "genjs": "\nconst m=pick([4,5,6,7,8,9,11,12]);\nconst total=m*(m+1)*(m+2)/6; const face=m*(m+1)/2; const ans=face*6;\nreturn {q:'圖一是 1 個單位正方體，圖二由 4 個單位正方體組成，圖三由 10 個單位正方體組成，如此類推。由 '+total+' 個單位正方體組成的立體，表面積是多少平方單位？',\n ans:String(ans),num:ans,\n steps:'每層係三角數，總數=m(m+1)(m+2)/6。試 m='+m+'：'+m+'×'+(m+1)+'×'+(m+2)+'/6='+total+'，所以係第 '+m+' 個圖。每個方向望過去有 1+2+…+'+m+'='+face+' 個面，六個方向共 '+face+'×6='+ans+' 平方單位。',\n hint:'逐層數係三角數；表面積睇六個方向。'};"}}, {"n": 15, "sec": "乙部", "tech": "追趕問題（相對速度）", "main": "方程消元", "qhtml": "小華、小夏和小貝同時、同地出發，沿同一路線追趕前面同向而行的小初，<br>小華、小夏和小貝分別用 <span class=\"math\">4</span> 分鐘、<span class=\"math\">6</span> 分鐘和 <span class=\"math\">12</span> 分鐘追上小初。<br>已知小華和小夏每分鐘分別走 <span class=\"math\">75</span> 米和 <span class=\"math\">60</span> 米，小貝每分鐘走多少米？", "answer": "45", "formulas": ["追趕公式：<span class=\"math\">(v<sub>1</sub>-v<sub>2</sub>)× t=s</span>（速度差乘時間等於距離差）", "同一個 <span class=\"math\">s</span> 列兩條式，<mark>消走 s 求速度</mark>"], "tip": "小初本身都喺度行，唔可以當佢企定定；要用速度差", "video": "videos/2024-q15.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2022/dawanbei-2022.html#q15", "refLabel": "同類題參考：大灣盃 2022 Q15（同一招，數字唔同）", "quiz": {"n": 15, "main": "方程消元", "tech": "追趕問題（相對速度）", "q": "小華、小夏和小貝同時、同地出發，追趕前面同向而行的小初，分別用 4 分鐘、6 分鐘和 8 分鐘追上。已知小華和小夏每分鐘分別走 85 米和 65 米，小貝每分鐘走多少米？", "ans": "55", "num": 55, "steps": "設小初速度 v、領先 s 米：(85-v)×4=s，(65-v)×6=s，解得 v=25、s=240。小貝：(速度-25)×8=240，速度-25=30，速度係 55 米每分鐘。", "hint": "用速度差乘時間等於領先距離，列兩條式。", "placeholder": "例如：50", "genjs": "\nconst t1=R(3,6),t2=t1+R(2,4),t3=t2+R(2,6);\nconst lcm=(a,b)=>a*b/gcd(a,b); const L=lcm(lcm(t1,t2),t3);\nconst s=L*R(2,5), v=5*R(4,9);\nconst v1=v+s/t1,v2=v+s/t2,v3=v+s/t3;\nreturn {q:'小華、小夏和小貝同時、同地出發，追趕前面同向而行的小初，分別用 '+t1+' 分鐘、'+t2+' 分鐘和 '+t3+' 分鐘追上。已知小華和小夏每分鐘分別走 '+v1+' 米和 '+v2+' 米，小貝每分鐘走多少米？',\n ans:String(v3),num:v3,\n steps:'設小初速度 v、領先 s 米：('+v1+'-v)×'+t1+'=s，('+v2+'-v)×'+t2+'=s，解得 v='+v+'、s='+s+'。小貝：(速度-'+v+')×'+t3+'='+s+'，速度係 '+v3+' 米每分鐘。',\n hint:'用速度差乘時間等於領先距離，列兩條式。'};"}}, {"n": 16, "sec": "乙部", "tech": "整體代入降次", "main": "代數變形", "qhtml": "若 <span class=\"math\">x<sup>2</sup>+x=3</span>，求 <span class=\"math\">x<sup>3</sup>-16x<sup>2</sup>-20x+24</span> 的值。", "answer": "-27", "formulas": ["降次：<span class=\"math\">x<sup>2</sup>=3-x</span>，見到平方就換", "立方：<span class=\"math\">x<sup>3</sup>=x· x<sup>2</sup></span>，<mark>降兩次變一次</mark>", "唔使解 <span class=\"math\">x</span>，成嚿代入就得"], "tip": "<span class=\"math\">-16(3-x)</span> 展開係 <span class=\"math\">-48+16x</span>，第二項符號唔好寫錯", "video": "videos/2024-q16.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2022/dawanbei-2022.html#q13", "refLabel": "同類題參考：大灣盃 2022 Q13（同一招，數字唔同）", "quiz": {"n": 16, "main": "代數變形", "tech": "整體代入降次", "q": "若 x^2+x=5，求 x^3-10x^2-16x+18 的值。", "ans": "-37", "num": -37, "steps": "x^2=5-x。x^3=x·x^2=x(5-x)=5x-x^2=5x-(5-x)=6x-5。代入：(6x-5)-10(5-x)-16x+18，x 全部消走，淨低 -37。", "hint": "唔使解 x，將 x^2 換做常數減 x，逐次降次。", "placeholder": "例如：-20", "genjs": "\nconst c=pick([2,4,5,6,7,8,9]); const A=-R(6,18); const D=R(10,30);\nconst B=A-c-1; const ans=-c+A*c+D;\nconst sgn=(v)=>v<0?'-'+Math.abs(v):'+'+v;\nreturn {q:'若 x^2+x='+c+'，求 x^3'+sgn(A)+'x^2'+sgn(B)+'x+'+D+' 的值。',\n ans:String(ans),num:ans,\n steps:'x^2='+c+'-x。x^3=x·x^2=x('+c+'-x)='+c+'x-x^2='+c+'x-('+c+'-x)='+(c+1)+'x-'+c+'。全部代入原式，x 全部消走，淨低 '+ans+'。',\n hint:'唔使解 x，將 x^2 換做常數減 x，逐次降次。'};"}}, {"n": 17, "sec": "乙部", "tech": "不等式化簡＋定義域", "main": "方程消元", "qhtml": "求滿足不等式 <span class=\"math\">3x+5+<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">x-3</span></span>>4x+<span class=\"frac\"><span class=\"num\">4-x</span><span class=\"den\">x-3</span></span></span> 的<br> <span class=\"math\">x</span> 的正整數可能值之和。", "answer": "12", "formulas": ["有分母先寫定義域：<span class=\"math\">x≠3</span>", "化簡：<span class=\"math\"><span class=\"frac\"><span class=\"num\">x-3</span><span class=\"den\">x-3</span></span>=1</span>（<span class=\"math\">x≠3</span> 先成立）", "揀值嗰陣，<mark>返去檢查定義域</mark>"], "tip": "約走 <span class=\"math\">x-3</span> 之後好易唔記得 <span class=\"math\">x≠3</span>；包埋 <span class=\"math\">3</span> 就會變 <span class=\"math\">15</span>", "video": "videos/2024-q17.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../dawanbei-2023/dawanbei-2023.html#q15", "refLabel": "同類題參考：大灣盃 2023 Q15（同一招，數字唔同）", "quiz": {"n": 17, "main": "方程消元", "tech": "不等式化簡＋定義域", "q": "求滿足不等式 2x+8+1/(x-4)>3x+(5-x)/(x-4) 的 x 的正整數可能值之和。", "ans": "32", "num": 32, "steps": "分母 x-4，所以 x≠4。左減右：(2x+8-3x)+(1-(5-x))/(x-4)=8-x+1=9-x>0，即 x<9。正整數可能值係 1、2、3、5、6、7、8（唔包 4），和係 32。", "hint": "先寫定義域，化簡完要剔走令分母變零嘅值。", "placeholder": "例如：12", "genjs": "\nconst a=R(2,7), L=R(a+3,a+8), k=R(2,5), b=L-1;\nlet vals=[]; for(let x=1;x<L;x++) if(x!==a) vals.push(x);\nconst ans=vals.reduce((s,x)=>s+x,0);\nreturn {q:'求滿足不等式 '+k+'x+'+b+'+1/(x-'+a+')>'+(k+1)+'x+('+(a+1)+'-x)/(x-'+a+') 的 x 的正整數可能值之和。',\n ans:String(ans),num:ans,\n steps:'分母 x-'+a+'，所以 x≠'+a+'。左減右化簡得 '+L+'-x>0，即 x<'+L+'。正整數可能值係 '+vals.join('、')+'（唔包 '+a+'），和係 '+ans+'。',\n hint:'先寫定義域，化簡完要剔走令分母變零嘅值。'};"}}, {"n": 18, "sec": "乙部", "tech": "餘數週期（中國剩餘）", "main": "數論", "qhtml": "求 <span class=\"math\">2024<sup>2024</sup></span> 被 <span class=\"math\">77</span> 除時的餘數。", "answer": "22", "formulas": ["拆除數：<span class=\"math\">77=7×11</span>，分開睇餘數", "底數餘 <span class=\"math\">1</span>，<mark>次方幾大都餘 1</mark>", "夾條件：列倍數逐個試餘數"], "tip": "唔好諗住直接計個次方；拆做 <span class=\"math\">7</span> 同 <span class=\"math\">11</span> 分開睇先至計到", "video": "videos/2024-q18.mp4", "jiqiao": "../dawanbei-2023/videos/jiqiao-hanxin.mp4", "jiqiaoName": "韓信點兵", "ref": "../dawanbei-2023/dawanbei-2023.html#q10", "refLabel": "同類題參考：大灣盃 2023 Q10（同一招，數字唔同）", "quiz": {"n": 18, "main": "數論", "tech": "餘數週期（中國剩餘）", "q": "求 1980^101 被 77 除時的餘數。", "ans": "55", "num": 55, "steps": "77=7×11。1980=11×180，除以 11 餘 0；1980 除以 7 餘 6，6^101 除以 7 餘 6。要搵 11 嘅倍數入面除以 7 餘 6 嘅：0、11、22、33、44、55，55 除以 7 餘 6，答案係 55。", "hint": "拆做 7 同 11 分開睇餘數，再夾返。", "placeholder": "例如：10", "genjs": "\nconst B=11*R(30,220); const e=R(50,300); const r=B%7;\nlet r7=1; for(let i=0;i<e;i++) r7=(r7*r)%7;\nlet ans=0; for(let m=0;m<77;m+=11) if(m%7===r7){ans=m;break;}\nreturn {q:'求 '+B+'^'+e+' 被 77 除時的餘數。',ans:String(ans),num:ans,\n steps:'77=7×11。'+B+' 係 11 嘅倍數，除以 11 餘 0；'+B+' 除以 7 餘 '+r+'，'+r+'^'+e+' 除以 7 餘 '+r7+'。11 嘅倍數入面除以 7 餘 '+r7+' 嘅係 '+ans+'，答案係 '+ans+'。',\n hint:'拆做 7 同 11 分開睇餘數，再夾返。'};"}}, {"n": 19, "sec": "乙部", "tech": "多項式整除（餘式）", "main": "代數變形", "qhtml": "設 <span class=\"math\">n</span> 為整數，若 <span class=\"math\">2n<sup>3</sup>-n<sup>2</sup>-8n+7</span> 能被 <span class=\"math\">2n+3</span> 整除，<br>求 <span class=\"math\">n</span> 的可能值之和。", "answer": "-6", "formulas": ["被除式 <span class=\"math\">=</span> 除式 <span class=\"math\">×</span> 商 <span class=\"math\">+</span> 餘式", "整除 <span class=\"math\">⇒</span> <mark>除式整除餘式</mark>", "因數要包埋負數，逐個解返未知數"], "tip": "負因數都要計埋；漏咗 <span class=\"math\">±</span> 就會少咗兩個可能值", "video": "videos/2024-q19.mp4", "jiqiao": "../dawanbei-2023/videos/jiqiao-yinshifenjie.mp4", "jiqiaoName": "因式分解五招", "ref": "../dawanbei-2023/dawanbei-2023.html#q11", "refLabel": "同類題參考：大灣盃 2023 Q11（同一招，數字唔同）", "quiz": {"n": 19, "main": "代數變形", "tech": "多項式整除（餘式）", "q": "設 n 為整數，若 2n^3+n^2+n+21 能被 2n+3 整除，求 n 的可能值之和。", "ans": "-12", "num": -12, "steps": "做除法：原式=(2n+3)(n^2-n+2)+15，餘式係 15。整除即係 2n+3 整除 15，又係奇數，所以 2n+3=±1、±3、±5、±15，n=-1、-2、0、-3、1、-4、6、-9，和係 -12。", "hint": "先做多項式除法睇餘式；因數要包埋負數。", "placeholder": "例如：-3", "genjs": "\nconst p=R(-4,2), qq=R(-4,4), rem=pick([6,12,15,18,21,30]);\nconst A=2*p+3, B=2*qq+3*p, C=3*qq+rem;\nconst sgn=(v)=>v<0?'-'+Math.abs(v):'+'+v;\nlet ns=[]; for(let d=1;d<=rem;d++) if(rem%d===0&&d%2===1){ns.push((d-3)/2);ns.push((-d-3)/2);}\nconst ans=ns.reduce((s,x)=>s+x,0);\nconst qs='n^2'+(p===0?'':sgn(p)+'n')+(qq===0?'':sgn(qq));\nreturn {q:'設 n 為整數，若 2n^3'+sgn(A)+'n^2'+sgn(B)+'n'+sgn(C)+' 能被 2n+3 整除，求 n 的可能值之和。',\n ans:String(ans),num:ans,\n steps:'做除法：原式=(2n+3)('+qs+')+'+rem+'，餘式係 '+rem+'。整除即係 2n+3 整除 '+rem+'，又係奇數，逐個解得 n='+ns.join('、')+'，和係 '+ans+'。',\n hint:'先做多項式除法睇餘式；因數要包埋負數。'};"}}, {"n": 20, "sec": "乙部", "tech": "連續整數邏輯推理", "main": "規律", "qhtml": "有五個整數，其中（剛好）有兩個是相同的。<br>取出其中四個計算它們之和，有 <span class=\"math\">4</span> 個可能值：<span class=\"math\">106</span>、<span class=\"math\">107</span>、<span class=\"math\">108</span> 和 <span class=\"math\">109</span>。<br>相同的那個數是多少？", "answer": "28", "formulas": ["最大和 <span class=\"math\">-</span> 最小和 <span class=\"math\">=</span> 最大數 <span class=\"math\">-</span> 最細數", "相差 <span class=\"math\">3</span> <span class=\"math\">⇒</span> <mark>四個連續整數加一個重複</mark>", "用餘數定重複嗰個喺邊個位置"], "tip": "重複嗰個係最大嗰個 <span class=\"math\">m+3=28</span>，唔係最細嗰個；五個數係 <span class=\"math\">25,26,27,28,28</span>", "video": "videos/2024-q20.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "quiz": {"n": 20, "main": "規律", "tech": "連續整數邏輯推理", "q": "有五個整數，其中（剛好）有兩個是相同的。取出其中四個計算它們之和，有 4 個可能值：76、77、78 和 79。相同的那個數是多少？", "ans": "19", "num": 19, "steps": "最大和減最小和=79-76=3，即最大數減最細數係 3。五個數係 m、m+1、m+2、m+3 再加一個重複嘅 m+k。最小和：4m+k+3=76，即 4m+k=73，73 除以 4 餘 1，所以 k=1、m=18，重複嗰個係 19。", "hint": "用最大和減最小和，定出五個數嘅範圍。", "placeholder": "例如：30", "genjs": "\nconst m=pick([R(12,22),R(30,45)]); const k=R(0,3);\nconst total=5*m+6+k; const sums=[total-(m+3),total-(m+2),total-(m+1),total-m];\nconst ans=m+k;\nreturn {q:'有五個整數，其中（剛好）有兩個是相同的。取出其中四個計算它們之和，有 4 個可能值：'+sums.join('、')+'。相同的那個數是多少？',\n ans:String(ans),num:ans,\n steps:'最大和減最小和='+sums[3]+'-'+sums[0]+'=3，即最大數減最細數係 3。五個數係 m、m+1、m+2、m+3 再加一個重複嘅 m+k。最小和俾出 4m+k='+(sums[0]-3)+'，除以 4 嘅餘數定 k='+k+'、m='+m+'，重複嗰個係 '+ans+'。',\n hint:'用最大和減最小和，定出五個數嘅範圍。'};"}}];
+const KEY='huaxiahbei'+YEAR+'-v1';
+let store=JSON.parse(localStorage.getItem(KEY)||'{"wrong":{},"main":{},"selftests":[],"session":{}}');
+function save(){localStorage.setItem(KEY,JSON.stringify(store));}
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+function fr(n,d){const g=gcd(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d;}return d===1?''+n:n+'/'+d;}
+function stack(s){
+  s=String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  s=s.replace(/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/g,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+  s=s.replace(/\^(-?\d+)/g,'<sup>$1</sup>').replace(/√/g,'√');
+  return s;
+}
+function parseNum(s){
+  if(s==null)return null; s=String(s).trim().replace(/°/g,'').replace(/，/g,',').replace(/\s+/g,'');
+  if(!s)return null;
+  let m=s.match(/^(-?\d+)(?:又| )(\d+)\/(\d+)$/); if(m)return (+m[1])+(m[1].startsWith('-')?-1:1)*(+m[2])/(+m[3]);
+  m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(m)return (+m[1])/(+m[2]);
+  m=s.match(/^x=(-?[\d.\/]+)$/i); if(m)return parseNum(m[1]);
+  const v=Number(s); return isNaN(v)?null:v;
+}
+function checkAnswer(input,item){
+  const raw=String(input||'').trim(); if(!raw)return false;
+  if(item.num!=null){const v=parseNum(raw);return v!=null&&Math.abs(v-item.num)<1e-9;}
+  const norm=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/−/g,'-');
+  return norm(raw)===norm(item.ans);
+}
+function record(main,correct){
+  if(!store.main[main])store.main[main]={try:0,ok:0};
+  store.main[main].try++; if(correct)store.main[main].ok++;
+}
+function wrongUpdate(n,correct){
+  const w=store.wrong[n]||{streak:0,mastered:false};
+  if(correct){w.streak++; if(w.streak>=2)w.mastered=true;}
+  else{w.streak=0; w.mastered=false;}
+  store.wrong[n]=w; save();
+}
+/* tabs */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='tab-'+b.dataset.tab));
+  if(b.dataset.tab==='wrong')renderWrong();
+  if(b.dataset.tab==='stats')renderStats();
+});
+function chips(el,cur,fn){
+  el.innerHTML=DATA.map(d=>'<button data-n="'+d.n+'" class="'+(d.n===cur?'on':'')+'">第 '+d.n+' 題</button>').join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.n));
+}
+/* watch */
+let curWatch=1;
+function renderWatch(n){
+  curWatch=n; chips(document.getElementById('watchChips'),n,renderWatch);
+  const d=DATA[n-1];
+  document.getElementById('watchCard').innerHTML=
+   '<div><span class="tech">奧數技巧：'+d.tech+'</span><span class="main-skill">主技巧：'+d.main+'</span></div>'+
+   '<h2>第 '+d.n+' 題 · '+d.sec+'</h2><div class="qbox">'+d.qhtml+'</div>'+
+   '<p><strong>先試吓自己答：</strong></p><input type="text" id="tryIn" placeholder="例如：12" autocomplete="off">'+
+   '<div><button class="btn" id="tryBtn">提交答案</button><button class="btn alt" id="dunnoBtn">未懂，睇解說</button></div>'+
+   '<div class="feedback" id="tryFb"></div>'+
+   '<div id="vidWrap"><video controls preload="metadata" src="'+d.video+'" onerror="vidMissing()"></video></div>'+
+   '<div class="card" style="background:#eff6ff;border-color:#93c5fd"><strong>技巧補充／同類題參考</strong>'+
+   (d.jiqiao?'<p>先睇技巧片：<a href="'+d.jiqiao+'">'+d.jiqiaoName+'</a>（通用概念，數字同呢題唔同）</p>':'')+
+   '<p><a href="'+d.ref+'">'+d.refLabel+'</a></p></div>'+
+   '<div class="formula"><strong>要記嘅公式</strong><br>'+d.formulas.join('<br>')+'</div>'+
+   (d.tip?'<p><strong>易錯位：</strong>'+d.tip+'</p>':'');
+  const fb=document.getElementById('tryFb');
+  document.getElementById('tryBtn').onclick=()=>{
+    const v=document.getElementById('tryIn').value;
+    const item={num:parseNum(d.answer),ans:d.answer};
+    if(checkAnswer(v,item)){fb.innerHTML='<span class="ok">答啱喇！答案係 '+stack(d.answer)+'。而家睇片學埋個技巧啦。</span>';}
+    else{fb.innerHTML='<span class="bad">未啱喎。唔好灰心，睇完解說片再諗吓邊度出錯。</span>';}
+  };
+  document.getElementById('dunnoBtn').onclick=()=>{fb.textContent='唔緊要，睇解說片慢慢學，片入面會講明用邊招。';const v=document.querySelector('#watchCard video'); if(v)v.play();};
+}
+/* skills */
+document.getElementById('skillCards').innerHTML=DATA.map(d=>
+ '<div class="card"><span class="tech">第 '+d.n+' 題 · '+d.tech+'</span><span class="main-skill">'+d.main+'</span>'+
+ '<div class="formula">'+d.formulas.join('<br>')+'</div>'+(d.tip?'<p><strong>易錯位：</strong>'+d.tip+'</p>':'')+
+ '<button class="btn alt" onclick="goWatch('+d.n+')">睇返解說片</button></div>').join('');
+function vidMissing(){const w=document.getElementById('vidWrap');if(w)w.innerHTML='<div class="card" style="text-align:center;padding:36px 18px;background:#fef9c3;border-color:#f97316"><strong>🎬 影片製作／上傳中</strong><br>呢題嘅解說片分批製作緊，上傳之後重新整理頁面就會播到。題目、技巧重點同小測照常可以用。等緊嗰陣，先睇下面嘅技巧片／同類題參考啦。</div>';}
+function goWatch(n){document.querySelector('nav button[data-tab=watch]').click();renderWatch(n);window.scrollTo(0,0);}
+/* quiz */
+let curQuiz=1, curItem=null;
+function genItem(d){
+  try{const f=new Function('R','pick','gcd','fr',d.quiz.genjs);return f(R,pick,gcd,fr);}
+  catch(e){return {q:d.quiz.q,ans:d.quiz.ans,num:d.quiz.num,steps:d.quiz.steps,hint:d.quiz.hint};}
+}
+function renderQuiz(n,fresh){
+  curQuiz=n; chips(document.getElementById('quizChips'),n,x=>renderQuiz(x,false));
+  const d=DATA[n-1];
+  curItem=fresh?genItem(d):{q:d.quiz.q,ans:d.quiz.ans,num:d.quiz.num,steps:d.quiz.steps,hint:d.quiz.hint};
+  document.getElementById('quizCard').innerHTML=
+   '<div><span class="tech">奧數技巧：'+d.tech+'</span><span class="main-skill">主技巧：'+d.main+'</span></div>'+
+   '<h2>小測第 '+d.n+' 題（改數練習）</h2><div class="qbox">'+stack(curItem.q)+'</div>'+
+   '<input type="text" id="quizIn" placeholder="'+(d.quiz.placeholder||'例如：12')+'" autocomplete="off">'+
+   '<div><button class="btn" id="quizBtn">提交答案</button><button class="btn alt" id="hintBtn">提示</button>'+
+   '<button class="btn warn" id="againBtn">再出一題同類題</button></div>'+
+   '<div class="feedback" id="quizFb"></div><div class="steps" id="quizSteps"></div>';
+  const fb=document.getElementById('quizFb'), st=document.getElementById('quizSteps');
+  document.getElementById('hintBtn').onclick=()=>{fb.textContent='提示：'+curItem.hint;};
+  document.getElementById('againBtn').onclick=()=>renderQuiz(n,true);
+  document.getElementById('quizBtn').onclick=()=>{
+    const v=document.getElementById('quizIn').value;
+    if(!String(v).trim()){fb.innerHTML='<span class="bad">未填答案喎，填咗先提交啦。</span>';return;}
+    const ok=checkAnswer(v,curItem);
+    record(d.main,ok); wrongUpdate(n,ok);
+    if(!(n in store.session))store.session[n]=ok;
+    save(); maybeSelfTest();
+    fb.innerHTML=ok?'<span class="ok">答啱喇！</span>':'<span class="bad">答錯咗，已經自動入咗錯題本。正確答案：'+stack(curItem.ans)+'</span>';
+    st.style.display='block'; st.innerHTML='<strong>解法：</strong>'+stack(curItem.steps);
+  };
+}
+function maybeSelfTest(){
+  if(Object.keys(store.session).length<20)return;
+  let marks=0; DATA.forEach(d=>{if(store.session[d.n])marks+=(d.n<=10?5:7);});
+  const grade=marks>=96?'一等（估計）':marks>=78?'二等（估計）':marks>=54?'三等（估計）':'未達三等估計線';
+  store.selftests.push({when:new Date().toLocaleString('zh-HK'),marks:marks,grade:grade});
+  store.session={}; save();
+  alert('完成全卷小測！得分 '+marks+'/120，預估獲獎級別：'+grade+'（估計，唔係官方結果）');
+}
+/* wrong book */
+function renderWrong(){
+  const el=document.getElementById('wrongList');
+  const items=DATA.filter(d=>store.wrong[d.n]&&!store.wrong[d.n].mastered);
+  const mastered=DATA.filter(d=>store.wrong[d.n]&&store.wrong[d.n].mastered);
+  el.innerHTML='<h2>錯題本</h2>'+(items.length?items.map(d=>
+    '<div class="card"><span class="tech">第 '+d.n+' 題 · '+d.tech+'</span>'+
+    '<p>連續答啱進度：'+(store.wrong[d.n].streak||0)+'/2（連續兩次啱先算掌握）</p>'+
+    '<button class="btn" onclick="goQuiz('+d.n+')">重練呢題</button>'+
+    '<button class="btn alt" onclick="goWatch('+d.n+')">睇返解說片</button></div>').join('')
+    :'<div class="card">錯題本係空嘅，繼續努力！</div>')+
+    (mastered.length?'<h3>已掌握</h3>'+mastered.map(d=>'<div class="card">第 '+d.n+' 題 · '+d.tech+' ✓ 已掌握</div>').join(''):'');
+}
+function goQuiz(n){document.querySelector('nav button[data-tab=quiz]').click();renderQuiz(n,true);window.scrollTo(0,0);}
+/* stats */
+function renderStats(){
+  const mains=[...new Set(DATA.map(d=>d.main))];
+  let rows=mains.map(m=>{
+    const s=store.main[m]||{try:0,ok:0};
+    const rate=s.try?Math.round(s.ok/s.try*100):0;
+    const subs=DATA.filter(d=>d.main===m);
+    const allMastered=subs.every(d=>store.wrong[d.n]&&store.wrong[d.n].mastered);
+    const status=!s.try?'未練過':allMastered?'已掌握':rate>=80?'強項':rate>=50?'有機會錯':'要加強';
+    return '<tr><td>'+m+'</td><td>'+s.try+'</td><td>'+s.ok+'</td><td>'+(s.try?rate+'%':'—')+'</td><td>'+status+'</td></tr>';
+  }).join('');
+  const tests=store.selftests.length?store.selftests.map(t=>'<tr><td>'+t.when+'</td><td>'+t.marks+'/120</td><td>'+t.grade+'</td></tr>').join(''):'<tr><td colspan="3">未有自測紀錄（做齊 20 題小測就會記錄）</td></tr>';
+  document.getElementById('statsBox').innerHTML=
+   '<h2>個人成績（按主技巧）</h2><table><tr><th>主技巧</th><th>作答</th><th>答啱</th><th>正確率</th><th>狀態</th></tr>'+rows+'</table>'+
+   '<h3>自測紀錄</h3><table><tr><th>時間</th><th>分數</th><th>預估獲獎級別</th></tr>'+tests+'</table>'+
+   '<p class="small">預估獲獎級別（估計，唔係官方）：一等 ≥96、二等 78–95、三等 54–77（全卷 120 分）。</p>';
+}
+renderWatch(1); renderQuiz(1,false);
+</script>
+</body>
+</html>
