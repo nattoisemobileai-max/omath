@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大灣盃 2026 模擬題目（二）（中一初賽）· omath</title>
+<style>:root{--navy:#0f2a52;--teal:#0d9488;--orange:#f97316;--orangeD:#c2410c;--yellow:#fef08a;--ink:#1e293b;--mut:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.65}
+header{background:var(--navy);color:#fff;padding:20px}
+header h1{margin:0;font-size:28px}
+header p{margin:4px 0 0;color:#bfdbfe;font-size:16px}
+header a{color:#bfdbfe}
+main{padding:18px 16px 40px;max-width:900px;margin:0 auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+.frac .num{border-bottom:2px solid currentColor;padding:0 5px}
+.frac .den{padding:0 5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.rules li{margin:6px 0}
+.btn{display:inline-block;border:none;border-radius:12px;padding:14px 26px;font-size:19px;font-weight:800;cursor:pointer;background:var(--orange);color:#fff}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.timerbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timerbar .t{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.timerbar.warn .t{color:#fca5a5}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.qno{font-weight:900;color:var(--navy);font-size:20px}
+.marks{background:var(--yellow);border:2px solid var(--orange);border-radius:999px;padding:1px 12px;font-weight:800;font-size:15px}
+.qtext{font-size:21px;margin:10px 0}
+.qen{color:var(--mut);font-size:16px;margin:2px 0 10px}
+.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ansrow input{font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:300px;max-width:100%}
+.ansrow input:focus{border-color:var(--teal);outline:none}
+.answered{color:var(--green);font-weight:800;font-size:15px}
+.scorebig{font-size:44px;font-weight:900;color:var(--navy)}
+.techtag{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px;margin:4px 0}
+.fbox{background:#fffbeb;border:2px solid var(--orange);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:19px}
+.fbox b{color:var(--orangeD)}
+.ok{color:var(--green);font-weight:900}
+.bad{color:var(--red);font-weight:900}
+.tabs{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 20px;font-size:17px;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.mut{color:var(--mut);font-size:16px}
+.progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--teal)}
+.sect{background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;font-size:22px;font-weight:900;margin:26px 0 4px}
+@media(max-width:560px){body{font-size:17px}.qtext{font-size:19px}.ansrow input{width:100%}}
+.modeBtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modeBtns button{font-size:17px;font-weight:700;padding:9px 18px;border:2px solid #122a56;border-radius:999px;background:#fff;color:#122a56;cursor:pointer}
+.modeBtns button.on{background:#f97316;border-color:#f97316;color:#fff}
+.hwBoard{display:none;background:#fff;border:2px solid #93c5fd;border-radius:12px;padding:12px;margin:10px 0}
+.hwBoard.on{display:block}
+.hwBoard canvas{display:block;width:100%;background:#fff;border:2px solid #94a3b8;border-radius:10px;touch-action:none;cursor:crosshair}
+.hwSteps{aspect-ratio:5/3}
+.hwTools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hwTools button{font-size:16px;font-weight:700;padding:8px 16px;border:2px solid #0d9488;border-radius:999px;background:#fff;color:#0d9488;cursor:pointer}
+.hwTools button.on{background:#0d9488;color:#fff}
+.hwTools button.hwSaveBtn{border-color:#122a56;color:#122a56}
+.hwTools button.hwRecBtn{background:#0d9488;color:#fff}
+.hwLabel{font-weight:800;margin:10px 0 4px}
+.hwNote{font-size:14px;color:#64748b;margin:8px 0 0}
+.hwOcr{font-weight:700;margin:8px 0;min-height:24px}
+.hwReviewImg{display:block;width:100%;max-width:640px;background:#fff;border:2px solid #94a3b8;border-radius:10px;margin:8px 0}
+@media(max-width:560px){.hwTools button{padding:8px 12px;font-size:15px}.modeBtns button{padding:8px 14px;font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>大灣盃 · 2026 模擬題目（二）（中一初賽）</h1>
+<p><a href="dawanbei_index.html">← 大灣盃主頁</a> · <a href="index.html">omath 主頁</a> · 練習用模擬卷，唔係正式比賽試卷</p>
+</header>
+<main>
+<div id="intro">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--navy)">考試規則（跟足大灣盃中一初賽形式）</h2>
+    <ul class="rules">
+      <li>作答時間 <b>60 分鐘</b>，時間到自動交卷。</li>
+      <li>全卷 <b>20 道填充題</b>：甲部第 1 至 10 題每題 <b>4 分</b>，乙部第 11 至 20 題每題 <b>6 分</b>，總分 <b>100 分</b>。</li>
+      <li>只需填寫答案，唔使寫步驟；唔可以用計數機。</li>
+      <li>題目係按高頻技巧改數新出，唔係真卷原題。答題期間唔會顯示技巧提示同答案；交卷之後先有逐題檢討、技巧標籤同公式。</li>
+      <li>答案可以用分數（例如 10/21）、小數、根式（例如 3.2̇8̇ 或 325/99）、因式分解形式輸入，等值答案都會計啱。</li>
+      <li>答錯嘅題會自動入「2026 模擬（二）錯題本」，連續答啱兩次先算掌握。</li>
+    </ul>
+    <button class="btn" id="startBtn">開始計時（60 分鐘）</button>
+    <p class="mut" id="lastScore"></p>
+  </div>
+  <div class="tabs"><button class="on" id="tabIntro">模擬試卷</button><button id="tabWrong">2026 模擬（二）錯題本 <span id="wbCount"></span></button></div>
+  <div id="omathScoresBar"></div>
+  <div id="wrongBook" style="display:none"></div>
+</div>
+
+<div id="exam" style="display:none">
+  <div class="timerbar" id="timerbar">
+    <span>剩餘時間 <span class="t" id="clock">60:00</span></span>
+    <span id="answeredCount">已答 0 / 20</span>
+    <button class="btn teal" id="submitBtn">交卷</button>
+  </div>
+  <div class="progress"><i id="prog" style="width:0%"></i></div>
+  <div id="qlist"></div>
+  <p style="text-align:center"><button class="btn" id="submitBtn2">交卷</button></p>
+</div>
+
+<div id="result" style="display:none">
+  <div class="card" style="text-align:center">
+    <div class="mut">你的得分</div>
+    <div class="scorebig"><span id="scoreNum">0</span> / 100</div>
+    <p id="scoreNote"></p>
+    <button class="btn" id="retryBtn">再做一次</button>
+    <button class="btn ghost" id="toWrongBtn">睇錯題本</button>
+  </div>
+  <h2 style="color:var(--navy)">逐題檢討</h2>
+  <div id="review"></div>
+</div>
+</main>
+<footer style="color:var(--mut);font-size:14px;padding:0 16px 24px;max-width:900px;margin:0 auto">大灣盃 2026 模擬題目（二） · omath 奧數比賽溫習站（練習用，唔係官方試卷）</footer>
+<script>
+function omathFmtDateTime(v){
+  if(!v) return '—';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const d=new Date(v); if(isNaN(d)) return '—';
+  const p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+  return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second;
+}
+
+const Q = [{"n": 1, "marks": 4, "tech": "分數分解（間隔裂項）", "q": "計算：<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">1×3</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3×5</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5×7</span></span> + … + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">19×21</span></span> = ______", "en": "Evaluate the sum.", "ans": "10/21", "ansShow": "<span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">21</span></span>", "formula": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k(k+2)</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k+2</span></span>)，間隔 2 要乘 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>，中間相消淨低頭尾", "sol": "逐項裂開再抽 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>：原式 = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>[(1 − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>) + (<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span>) + … + (<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">19</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">21</span></span>)] = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(1 − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">21</span></span>) = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × <span class=\"frac\"><span class=\"num\">20</span><span class=\"den\">21</span></span> = <span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">21</span></span>。"}, {"n": 2, "marks": 4, "tech": "循環小數減法", "q": "求 5.4̇6̇ − 2.1̇8̇ 的值，並以循環小數表示答案：______（亦可填分數）", "en": "Find the value of 5.4̇6̇ − 2.1̇8̇ and show your answer in recurring decimals (a fraction is also accepted).", "ans": "325/99", "ansShow": "3.2̇8̇", "formula": "兩位循環節：0.ȧḃ = <span class=\"frac\"><span class=\"num\">ab</span><span class=\"den\">99</span></span>；先轉分數相減，再轉返循環小數", "sol": "5.4̇6̇ = 5 + <span class=\"frac\"><span class=\"num\">46</span><span class=\"den\">99</span></span> = <span class=\"frac\"><span class=\"num\">541</span><span class=\"den\">99</span></span>；2.1̇8̇ = 2 + <span class=\"frac\"><span class=\"num\">18</span><span class=\"den\">99</span></span> = <span class=\"frac\"><span class=\"num\">216</span><span class=\"den\">99</span></span>。相減 = <span class=\"frac\"><span class=\"num\">325</span><span class=\"den\">99</span></span> = 3 + <span class=\"frac\"><span class=\"num\">28</span><span class=\"den\">99</span></span> = 3.2828… = 3.2̇8̇。"}, {"n": 3, "marks": 4, "tech": "正因子和公式", "q": "求數值 2026 的正因子和：______", "en": "Find the sum of all positive factor(s) of 2026.", "ans": "3042", "ansShow": "3042", "formula": "n = p<sup>a</sup>q<sup>b</sup> ⇒ 因子和 = (1+p+…+p<sup>a</sup>)(1+q+…+q<sup>b</sup>)", "sol": "2026 = 2 × 1013（1013 係質數）。因子和 = (1+2)(1+1013) = 3 × 1014 = 3042。"}, {"n": 4, "marks": 4, "tech": "韓信點兵（中國剩餘定理）", "q": "一個三位數除以 6 餘 5，除以 8 餘 3。呢個三位數最小係 ______", "en": "A 3-digit number leaves remainder 5 when divided by 6 and remainder 3 when divided by 8. Find the smallest such number.", "ans": "107", "ansShow": "107", "formula": "逐步滿足搵第一個解，之後每加 lcm(6,8)=24 餘數都唔變", "sol": "除以 8 餘 3 嘅數：3、11、19…，當中 11 除以 6 餘 5，第一個解係 11。之後加 24 跳：11、35、59、83、107…，最小三位數係 107。驗算：107÷6=17餘5，107÷8=13餘3 ✓。"}, {"n": 5, "marks": 4, "tech": "非負性質：平方和為零", "q": "若 (x + 3)² + |y − 5| = 0，求 xy = ______", "en": "If (x + 3)² + |y − 5| = 0, find xy.", "ans": "-15", "ansShow": "−15", "formula": "平方 ≥ 0、絕對值 ≥ 0；和為 0 ⇒ 每一項都係 0", "sol": "(x+3)² ≥ 0，|y−5| ≥ 0，和為 0 所以兩項都係 0：x = −3，y = 5，xy = −15。"}, {"n": 6, "marks": 4, "tech": "容斥原理（倍數計數）", "q": "1 至 50 的整數入面，3 或 5 的倍數共有 ______ 個", "en": "How many integers from 1 to 50 are multiples of 3 or 5?", "ans": "23", "ansShow": "23", "formula": "|A ∪ B| = |A| + |B| − |A ∩ B|，交集係 lcm 嘅倍數，唔好重複計", "sol": "3 嘅倍數有 16 個，5 嘅倍數有 10 個，15 嘅倍數（兩樣都係）有 3 個。合共 = 16 + 10 − 3 = 23 個。"}, {"n": 7, "marks": 4, "tech": "概率：擲骰子", "q": "同時擲兩粒公平骰子，點數之和等於 7 的概率係 ______", "en": "Two fair dice are thrown. Find the probability that the sum of the numbers is 7.", "ans": "1/6", "ansShow": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span>", "formula": "概率 = <span class=\"frac\"><span class=\"num\">合資格結果數</span><span class=\"den\">全部結果數</span></span>；兩粒骰全部結果 6×6=36 種", "sol": "和等於 7 嘅組合：(1,6)、(2,5)、(3,4)、(4,3)、(5,2)、(6,1)，共 6 種。概率 = <span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">36</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span>。"}, {"n": 8, "marks": 4, "tech": "乘法原理：排列計數", "q": "用數字 1、2、3、4、5 組成沒有重複數字的三位偶數，共有 ______ 個", "en": "How many 3-digit even numbers with no repeated digits can be formed from 1, 2, 3, 4, 5?", "ans": "24", "ansShow": "24", "formula": "有限制嘅位（個位要偶數）先揀，之後逐個位揀，揀完少一個", "sol": "個位先揀：2 或 4，共 2 個選擇；百位剩低 4 個；十位剩低 3 個。2 × 4 × 3 = 24 個。"}, {"n": 9, "marks": 4, "tech": "百分比：利潤", "q": "一件貨品成本 800 元，售價 960 元。利潤百分率係 ______%", "en": "An item costs $800 and is sold for $960. Find the profit percentage.", "ans": "20", "ansShow": "20%", "formula": "利潤百分率 = <span class=\"frac\"><span class=\"num\">售價 − 成本</span><span class=\"den\">成本</span></span> × 100%（分母係成本，唔係售價）", "sol": "利潤 = 960 − 800 = 160 元。利潤百分率 = <span class=\"frac\"><span class=\"num\">160</span><span class=\"den\">800</span></span> × 100% = 20%。"}, {"n": 10, "marks": 4, "tech": "平行線＋等腰三角形", "q": "參考附圖，AB // CD，FG = FH，∠HEC = 50°。若 ∠AGH = x°，求 x = ______<svg viewBox=\"0 0 360 240\" style=\"max-width:420px;width:100%;height:auto;display:block;margin:8px auto\" role=\"img\" aria-label=\"平行線圖\">\n<line x1=\"20\" y1=\"170\" x2=\"340\" y2=\"170\" stroke=\"#0f2a52\" stroke-width=\"2.5\"/>\n<line x1=\"55\" y1=\"35\" x2=\"112\" y2=\"218\" stroke=\"#0f2a52\" stroke-width=\"2.5\"/>\n<line x1=\"248\" y1=\"35\" x2=\"305\" y2=\"218\" stroke=\"#0f2a52\" stroke-width=\"2.5\"/>\n<line x1=\"73\" y1=\"105\" x2=\"158\" y2=\"170\" stroke=\"#f97316\" stroke-width=\"2.5\"/>\n<g font-size=\"19\" font-weight=\"700\" fill=\"#0f2a52\">\n<text x=\"42\" y=\"30\">A</text><text x=\"112\" y=\"235\">B</text><text x=\"235\" y=\"30\">C</text><text x=\"306\" y=\"235\">D</text>\n<text x=\"52\" y=\"102\">G</text><text x=\"84\" y=\"196\">F</text><text x=\"152\" y=\"196\">H</text><text x=\"286\" y=\"160\">E</text>\n<text x=\"238\" y=\"162\" fill=\"#c2410c\">50°</text></g>\n<circle cx=\"73\" cy=\"105\" r=\"3.5\" fill=\"#f97316\"/><circle cx=\"90\" cy=\"170\" r=\"3.5\" fill=\"#f97316\"/><circle cx=\"158\" cy=\"170\" r=\"3.5\" fill=\"#f97316\"/><circle cx=\"283\" cy=\"170\" r=\"3.5\" fill=\"#f97316\"/>\n</svg>", "en": "In the figure, AB // CD, FG = FH and ∠HEC = 50°. If ∠AGH = x°, find x.", "ans": "155", "ansShow": "155°", "formula": "同位角相等、直線角 180°；等腰三角形底角相等", "sol": "AB // CD，同位角：F 點左邊嗰隻角 = 50°，所以 ∠GFH = 180° − 50° = 130°。FG = FH，底角 ∠FGH = (180° − 130°) ÷ 2 = 25°。∠AGH = 180° − 25° = 155°，x = 155。（陷阱：頂角係 130° 唔係 50°。）"}, {"n": 11, "marks": 6, "tech": "絕對值零點分段（最小值）", "q": "|x + 2| + |x − 5| 的最小值係 ______", "en": "Find the minimum value of |x + 2| + |x − 5|.", "ans": "7", "ansShow": "7", "formula": "|x−a|+|x−b| 嘅最小值 = 兩個零點之間嘅距離，x 喺兩零點之間時達到", "sol": "零點係 −2 同 5，距離 = 7。當 −2 ≤ x ≤ 5，|x+2|+|x−5| = (x+2)+(5−x) = 7；範圍外會大過 7。所以最小值係 7。"}, {"n": 12, "marks": 6, "tech": "容斥原理＋組合概率", "q": "由 1 至 60 的整數卡中隨機抽一張，抽中 4 或 6 的倍數的概率係 ______", "en": "A card is drawn at random from cards numbered 1 to 60. Find the probability that it is a multiple of 4 or 6.", "ans": "1/3", "ansShow": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>", "formula": "|A ∪ B| = |A| + |B| − |A ∩ B|；交集係 lcm(4,6)=12 嘅倍數", "sol": "4 嘅倍數 15 個，6 嘅倍數 10 個，12 嘅倍數 5 個。合資格 = 15 + 10 − 5 = 20 個。概率 = <span class=\"frac\"><span class=\"num\">20</span><span class=\"den\">60</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>。"}, {"n": 13, "marks": 6, "tech": "配方法＋平方差公式", "q": "分解因式：x² − y² + 6x + 4y + 5 = ______", "en": "Factorise x² − y² + 6x + 4y + 5.", "ans": "(x+y+1)(x-y+5)", "ansShow": "(x + y + 1)(x − y + 5)", "formula": "同字母放埋一齊配完全平方（加 (b/2)²），再用平方差 a² − b² = (a+b)(a−b)", "sol": "x² + 6x 加 (6÷2)² = 9 配成 (x+3)²；−y² + 4y 減 (4÷2)² = 4 配成 −(y−2)²。常數：5 = 9 − 4，啱啱好。原式 = (x+3)² − (y−2)² = [(x+3)+(y−2)][(x+3)−(y−2)] = (x+y+1)(x−y+5)。"}, {"n": 14, "marks": 6, "tech": "分組分解＋十字相乘法", "q": "分解因式：6x²y + 21xy + 9y − 4x² − 14x − 6 = ______", "en": "Factorise 6x²y + 21xy + 9y − 4x² − 14x − 6.", "ans": "(3y-2)(2x+1)(x+3)", "ansShow": "(3y − 2)(2x + 1)(x + 3)", "formula": "跟共同字母分組抽出同一個括號，再抽公因式；十字相乘交叉和 = 中間項", "sol": "有 y 組：6x²y + 21xy + 9y = 3y(2x² + 7x + 3)；冇 y 組：−4x² − 14x − 6 = −2(2x² + 7x + 3)。同括號出現，抽出：(3y−2)(2x²+7x+3)。十字相乘 2x²+7x+3 = (2x+1)(x+3)（交叉 2x×3 + x×1 = 7x ✓）。答案 (3y−2)(2x+1)(x+3)。"}, {"n": 15, "marks": 6, "tech": "立方和與立方差公式", "q": "分解因式：8x³ + 27 = ______", "en": "Factorise 8x³ + 27.", "ans": "(2x+3)(4x^2-6x+9)", "ansShow": "(2x + 3)(4x² − 6x + 9)", "formula": "a³ + b³ = (a + b)(a² − ab + b²)；口訣「同號、異號、正號」", "sol": "8x³ = (2x)³，27 = 3³。a = 2x，b = 3：(2x+3)[(2x)² − (2x)(3) + 3²] = (2x+3)(4x²−6x+9)。（陷阱：4x²−6x+9 唔係 (2x−3)²。）"}, {"n": 16, "marks": 6, "tech": "海倫公式", "q": "一個三角形三邊長分別係 13、14、15，佢嘅面積係 ______", "en": "A triangle has sides 13, 14 and 15. Find its area.", "ans": "84", "ansShow": "84", "formula": "面積 = √[s(s−a)(s−b)(s−c)]，s = <span class=\"frac\"><span class=\"num\">a+b+c</span><span class=\"den\">2</span></span>", "sol": "s = (13+14+15)/2 = 21。面積 = √[21×(21−13)×(21−14)×(21−15)] = √(21×8×7×6) = √7056 = 84。"}, {"n": 17, "marks": 6, "tech": "等比數列求和", "q": "計算：<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">16</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">32</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">64</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">128</span></span> = ______", "en": "Evaluate the sum.", "ans": "127/128", "ansShow": "<span class=\"frac\"><span class=\"num\">127</span><span class=\"den\">128</span></span>", "formula": "S = <span class=\"frac\"><span class=\"num\">a(1 − rⁿ)</span><span class=\"den\">1 − r</span></span>（r ≠ 1）；或者補一項：S = 1 − 最後一項", "sol": "補項法：設 S 為原式，S + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">128</span></span> = 1（逐項合併：<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">128</span></span>+<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">128</span></span>=<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">64</span></span>，一路合到 1）。所以 S = 1 − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">128</span></span> = <span class=\"frac\"><span class=\"num\">127</span><span class=\"den\">128</span></span>。"}, {"n": 18, "marks": 6, "tech": "尾數週期規律", "q": "2²⁰²⁶ 嘅個位數字係 ______", "en": "Find the units digit of 2²⁰²⁶.", "ans": "4", "ansShow": "4", "formula": "2 嘅冪尾數週期：2, 4, 8, 6（每 4 個一循環）；指數除週期睇餘數", "sol": "2026 ÷ 4 餘 2，週期第二個係 4，所以個位數字係 4。"}, {"n": 19, "marks": 6, "tech": "割補法（面積法）", "q": "坐標平面上一個三角形嘅三個頂點係 (0, 0)、(9, 2)、(3, 7)，佢嘅面積係 ______", "en": "A triangle has vertices (0, 0), (9, 2) and (3, 7). Find its area.", "ans": "57/2", "ansShow": "<span class=\"frac\"><span class=\"num\">57</span><span class=\"den\">2</span></span>", "formula": "割補法：包住三角形嘅矩形面積 − 周圍三個直角三角形面積", "sol": "矩形 9 × 7 = 63。減去三個直角三角形：底邊嗰個 9×2÷2 = 9；右邊 5×6÷2 = 15；左邊 3×7÷2 = <span class=\"frac\"><span class=\"num\">21</span><span class=\"den\">2</span></span>。面積 = 63 − 9 − 15 − <span class=\"frac\"><span class=\"num\">21</span><span class=\"den\">2</span></span> = <span class=\"frac\"><span class=\"num\">57</span><span class=\"den\">2</span></span>。"}, {"n": 20, "marks": 6, "tech": "根的判別式", "q": "方程 x² + 6x + c = 0 有實根，c 的最大整數值係 ______", "en": "The equation x² + 6x + c = 0 has real roots. Find the greatest integer value of c.", "ans": "9", "ansShow": "9", "formula": "判別式 Δ = b² − 4ac ≥ 0 先有實根；極值要驗證可以達到", "sol": "Δ = 36 − 4c ≥ 0，c ≤ 9。c = 9 時方程係 (x+3)² = 0，有實根 x = −3，可以達到，所以最大整數值係 9。"}];
+const KEY = "dawanbei2026-mock2-v1";
+const $ = s => document.querySelector(s);
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {wrong:{}, mastered:[], attempts:[]}; }catch(e){ return {wrong:{}, mastered:[], attempts:[]}; } }
+function save(st){ localStorage.setItem(KEY, JSON.stringify(st)); }
+let state = load();
+
+function normalize(s){
+  if(s==null) return "";
+  s = String(s).trim().toLowerCase();
+  s = s.replace(/，/g,",").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/–/g,"-")
+       .replace(/√/g,"sqrt").replace(/度/g,"").replace(/°/g,"").replace(/%/g,"").replace(/\s+/g,"")
+       .replace(/\^/g,"**").replace(/²/g,"**2").replace(/³/g,"**3");
+  s = s.replace(/sqrt(\d+(?:\.\d+)?)/g,"sqrt($1)");
+  return s;
+}
+function evalExpr(expr, vars){
+  let i = 0;
+  function peek(){ return expr[i]; }
+  function parseExpr(){ let v = parseTerm(); while(peek()==="+"||peek()==="-"){ const op=expr[i++]; const r=parseTerm(); v = op==="+"? v+r : v-r; } return v; }
+  function parseTerm(){ let v = parsePow(); while(true){ const c=peek(); if(c==="*"&&expr[i+1]!=="*"){ i++; v*=parsePow(); } else if(c==="/"){ i++; v/=parsePow(); } else if(c==="("||/[0-9a-z]/.test(c||"")){ v*=parsePow(); } else break; } return v; }
+  function parsePow(){ let v = parseAtom(); if(expr[i]==="*"&&expr[i+1]==="*"){ i+=2; v = Math.pow(v, parsePow()); } return v; }
+  function parseAtom(){
+    if(peek()==="-"){ i++; return -parseAtom(); }
+    if(peek()==="+"){ i++; return parseAtom(); }
+    if(expr.startsWith("sqrt", i)){ i+=4; return Math.sqrt(parseAtom()); }
+    if(peek()==="("){ i++; const v=parseExpr(); if(peek()===")") i++; return v; }
+    const m = /^[0-9]*\.?[0-9]+/.exec(expr.slice(i));
+    if(m){ i+=m[0].length; return parseFloat(m[0]); }
+    const c = expr[i];
+    if(c && vars && c in vars){ i++; return vars[c]; }
+    throw new Error("bad token");
+  }
+  const v = parseExpr();
+  if(i < expr.length) throw new Error("trailing");
+  return v;
+}
+function grade(userAns, correctAns){
+  const u = normalize(userAns), c = normalize(correctAns);
+  if(!u) return false;
+  if(u === c) return true;
+  const samples = [ {x:1,y:2,a:3,b:4}, {x:3,y:-1,a:0,b:5}, {x:-2,y:4,a:2,b:-3}, {x:0.5,y:0.25,a:1.5,b:2.5} ];
+  try{
+    for(const vars of samples){
+      const uv = evalExpr(u, vars), cv = evalExpr(c, vars);
+      if(!isFinite(uv) || !isFinite(cv)) return false;
+      if(Math.abs(uv-cv) > 1e-9 * Math.max(1, Math.abs(cv))) return false;
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+let timer = null, remain = 60*60, submitted = false;
+
+/* handwriting board (same implementation as huaxiahbei year pages; GitHub static, lazy OCR) */
+const HW_KEY='dawanbei-2026-mock2-hw'; const HW_SLUG='dawanbei-2026-mock2'; const HW_LABEL='大灣盃2026模擬題目（二）';
+let hwStore={}; try{hwStore=JSON.parse(localStorage.getItem(HW_KEY)||'{}');}catch(e){hwStore={};}
+const hwMem={}; let tessPromise=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(tessPromise)return tessPromise;
+  tessPromise=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=()=>window.Tesseract?res(window.Tesseract):rej(new Error('no Tesseract'));
+    sc.onerror=()=>{tessPromise=null;rej(new Error('cdn fail'));};
+    document.head.appendChild(sc);
+  });
+  return tessPromise;
+}
+function extractAnswer(text){
+  if(!text)return null;
+  const lines=String(text).split(/\n+/).map(l=>l.trim()).filter(l=>/\d/.test(l));
+  if(!lines.length)return null;
+  for(let i=lines.length-1;i>=0;i--){
+    let l=lines[i].replace(/O/g,'0').replace(/,/g,'.').replace(/\s+/g,'');
+    l=l.replace(/^.*?(?:答案|答)[:：]?/,'');
+    if(l.includes('='))l=l.split('=').pop();
+    const toks=l.match(/-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?[°%]?|√\d+(?:\.\d+)?/g);
+    if(toks&&toks.length)return toks[toks.length-1];
+  }
+  return null;
+}
+function hwHTML(p,mode){
+  const note = mode==='mock'
+    ? '寫完撳「認答案，填入答案欄」，會自動認最後答案填入上面答案欄；認錯咗可以手改答案欄，唔會被蓋返。交卷先一次過批改。步驟會保留，交卷後檢討可以對照；GitHub 版冇 AI 批步驟。'
+    : '寫完撳「提交答案」一次就得：會自動認最後答案、填入答案欄同批改；認錯咗可以手改答案欄再提交，唔會被蓋返。步驟會保留喺頁面，可以同解說對照；GitHub 版冇 AI 批步驟。';
+  const recBtn = mode==='mock' ? '<button type="button" class="hwRecBtn" id="'+p+'Recognize">🔍 認答案，填入答案欄</button>' : '';
+  return '<div class="modeBtns"><button type="button" id="'+p+'ModeType" class="on">⌨️ 打字答</button>'+
+   '<button type="button" id="'+p+'ModeHw">✍️ 手寫板</button></div>'+
+   '<div class="hwBoard" id="'+p+'Board">'+
+   '<div class="hwTools"><button type="button" id="'+p+'Pen" class="on">✏️ 畫筆</button>'+
+   '<button type="button" id="'+p+'Erase">🧽 擦膠</button>'+
+   '<button type="button" id="'+p+'Undo">↩️ 復原</button>'+
+   '<button type="button" id="'+p+'Clear">🗑️ 清除</button>'+
+   '<button type="button" class="hwSaveBtn" id="'+p+'SaveImg">💾 儲存手寫圖</button>'+recBtn+'</div>'+
+   '<div class="hwLabel">✍️ 手寫板（寫步驟，最後一行寫答案，例如：答：24）</div>'+
+   '<canvas class="hwSteps" id="'+p+'Steps" width="1000" height="600"></canvas>'+
+   '<div class="hwOcr" id="'+p+'OcrMsg"></div>'+
+   '<p class="hwNote">'+note+'</p></div>';
+}
+function hwSave(id){
+  const st=hwMem[id]; if(!st||!st.canvas)return;
+  try{
+    const u=st.canvas.toDataURL('image/png');
+    if(u.length<450000)hwStore[id]=u; else delete hwStore[id];
+    const str=JSON.stringify(hwStore);
+    if(str.length<1800000)localStorage.setItem(HW_KEY,str);
+  }catch(e){}
+}
+function hwBoardImage(id){
+  const st=hwMem[id]; if(!st||!st.canvas)return null;
+  if(!st.strokes.length&&!st.base)return null;
+  try{return st.canvas.toDataURL('image/png');}catch(e){return null;}
+}
+function initHw(p,id,inputId,onFill){
+  const board=document.getElementById(p+'Board');
+  const bType=document.getElementById(p+'ModeType'), bHw=document.getElementById(p+'ModeHw');
+  const canvas=document.getElementById(p+'Steps');
+  if(!hwMem[id])hwMem[id]={strokes:[],base:null,baseLoaded:false,dirty:true,lastOcr:null,ocrFailed:false};
+  const st=hwMem[id]; st.canvas=canvas;
+  const ctx=canvas.getContext('2d');
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    if(st.base)ctx.drawImage(st.base,0,0,canvas.width,canvas.height);
+    st.strokes.forEach(s=>{
+      ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';
+      ctx.strokeStyle='#122a56';ctx.lineWidth=s.w;ctx.beginPath();
+      s.pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);});
+      if(s.pts.length===1)ctx.lineTo(s.pts[0][0]+0.1,s.pts[0][1]+0.1);
+      ctx.stroke();
+    });
+    ctx.globalCompositeOperation='source-over';
+  }
+  st.redraw=redraw;
+  if(hwStore[id]&&!st.baseLoaded){
+    st.baseLoaded=true;
+    const img=new Image(); img.onload=()=>{st.base=img;redraw();}; img.src=hwStore[id];
+  } else redraw();
+  let drawing=false,cur=null,eraseMode=false;
+  function pos(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height];}
+  canvas.onpointerdown=e=>{e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(err){}drawing=true;
+    cur={erase:eraseMode,w:eraseMode?36:5,pts:[pos(e)]};st.strokes.push(cur);st.dirty=true;st.ocrFailed=false;redraw();};
+  canvas.onpointermove=e=>{if(!drawing||!cur)return;e.preventDefault();cur.pts.push(pos(e));redraw();};
+  const end=()=>{if(!drawing)return;drawing=false;cur=null;hwSave(id);};
+  canvas.onpointerup=end; canvas.onpointercancel=end;
+  const penBtn=document.getElementById(p+'Pen'), erBtn=document.getElementById(p+'Erase');
+  penBtn.onclick=()=>{eraseMode=false;penBtn.classList.add('on');erBtn.classList.remove('on');};
+  erBtn.onclick=()=>{eraseMode=true;erBtn.classList.add('on');penBtn.classList.remove('on');};
+  document.getElementById(p+'Undo').onclick=()=>{st.strokes.pop();st.dirty=true;st.ocrFailed=false;redraw();hwSave(id);};
+  document.getElementById(p+'Clear').onclick=()=>{st.strokes=[];st.base=null;st.dirty=true;st.ocrFailed=false;st.lastOcr=null;redraw();hwSave(id);};
+  bType.onclick=()=>{board.classList.remove('on');bType.classList.add('on');bHw.classList.remove('on');};
+  bHw.onclick=()=>{board.classList.add('on');bHw.classList.add('on');bType.classList.remove('on');loadTesseract().catch(()=>{});};
+  const qnum=(String(id).match(/\d+/)||[''])[0];
+  document.getElementById(p+'SaveImg').onclick=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">仲未寫嘢，唔使儲存。</span>';return;}
+    const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height+56;
+    const x=out.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);
+    x.fillStyle='#122a56';x.font='bold 30px sans-serif';
+    x.fillText(HW_LABEL+' 第'+qnum+'題 手寫步驟',24,38);
+    x.drawImage(canvas,0,56);
+    const fname=HW_SLUG+'-q'+String(qnum).padStart(2,'0')+'-handwriting.png';
+    const blob=await new Promise(r=>{if(out.toBlob)out.toBlob(r,'image/png');else r(null);});
+    if(blob&&navigator.share&&window.File){
+      try{const file=new File([blob],fname,{type:'image/png'});
+        if(!navigator.canShare||navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:fname});
+          msg.textContent='已開啟分享，可以儲存去相簿／檔案。';return;
+        }}catch(e){if(e&&e.name==='AbortError')return;}
+    }
+    const a=document.createElement('a');
+    a.href=blob?URL.createObjectURL(blob):out.toDataURL('image/png');
+    a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    if(blob)setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    msg.textContent='手寫圖已儲存：'+fname;
+  };
+  window['hwRecognize_'+p]=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">手寫板未寫嘢喎，寫咗答案先，或者打字入答案。</span>';return null;}
+    msg.textContent='認緊手寫答案…（第一次要載入認字程式，等一陣）';
+    try{
+      const T=await loadTesseract();
+      const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      x.drawImage(canvas,0,0);
+      const img=x.getImageData(0,0,c.width,c.height),d=img.data;
+      for(let i=0;i<d.length;i+=4){const g=(d[i]+d[i+1]+d[i+2])/3;const v=g<160?0:255;d[i]=d[i+1]=d[i+2]=v;}
+      x.putImageData(img,0,0);
+      const worker=await T.createWorker('eng');
+      await worker.setParameters({tessedit_char_whitelist:'0123456789-. /=√°%xX',tessedit_pageseg_mode:'6'});
+      const {data}=await worker.recognize(c);
+      await worker.terminate();
+      const ans=extractAnswer(data.text);
+      if(!ans){st.ocrFailed=true;msg.innerHTML='<span class="bad">認唔到答案喎，請打字入答案欄（最後一行寫大隻啲會易認啲）。</span>';
+        const inp=document.getElementById(inputId);inp.disabled=false;inp.readOnly=false;inp.focus();return null;}
+      st.lastOcr=ans;st.dirty=false;st.ocrFailed=false;
+      const inp2=document.getElementById(inputId);inp2.disabled=false;inp2.readOnly=false;inp2.value=ans;
+      inp2.dispatchEvent(new Event('input',{bubbles:true}));
+      msg.innerHTML='認到嘅答案：<strong>'+ans+'</strong>（認錯咗可以手改答案欄，唔會被蓋返）';
+      if(onFill)onFill();
+      return ans;
+    }catch(e){
+      st.ocrFailed=true;
+      msg.innerHTML='<span class="bad">認字程式載入唔到（可能冇網絡），手寫板照用，答案請打字填。</span>';
+      const inp3=document.getElementById(inputId);inp3.disabled=false;inp3.readOnly=false;inp3.focus();return null;
+    }
+  };
+  window['hwActive_'+p]=()=>board.classList.contains('on');
+  window['hwShouldOcr_'+p]=()=>{
+    if(!board.classList.contains('on'))return false;
+    const v=document.getElementById(inputId).value.trim();
+    if(v&&v!==st.lastOcr)return false;
+    if(st.ocrFailed&&v)return false;
+    if(!v)return true;
+    if(!st.dirty&&st.lastOcr!=null)return false;
+    return true;
+  };
+  const recBtn=document.getElementById(p+'Recognize');
+  if(recBtn)recBtn.onclick=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(window['hwShouldOcr_'+p]()){await window['hwRecognize_'+p]();}
+    else{
+      const v=document.getElementById(inputId).value.trim();
+      if(v&&v!==st.lastOcr)msg.textContent='答案欄已經手改咗（'+v+'），唔會再認字蓋返；交卷會用呢個答案。';
+      else if(st.lastOcr!=null)msg.innerHTML='認到嘅答案：<strong>'+st.lastOcr+'</strong>（手寫板冇改過，唔使再認）';
+      else msg.textContent='未有嘢認，寫咗答案先。';
+    }
+  };
+}
+
+function renderQuestions(){
+  let html = "";
+  Q.forEach(q => {
+    if(q.n===1) html += `<div class="sect">甲部（第 1 至 10 題，每題 4 分）</div>`;
+    if(q.n===11) html += `<div class="sect">乙部（第 11 至 20 題，每題 6 分）</div>`;
+    html += `
+   <div class="qcard" id="qc${q.n}">
+     <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="marks">${q.marks} 分</span></div>
+     <div class="qtext">${q.q}</div>
+     <div class="qen">${q.en}</div>
+     <div class="ansrow"><label>答案：</label><input id="a${q.n}" autocomplete="off" placeholder="填寫答案"><span class="answered" id="tick${q.n}"></span></div>
+     ${hwHTML('q'+q.n,'mock')}
+   </div>`;
+  });
+  $("#qlist").innerHTML = html;
+  Q.forEach(q => { $("#a"+q.n).addEventListener("input", updateProgress); initHw('q'+q.n,'q'+q.n,'a'+q.n,updateProgress); });
+  updateProgress();
+}
+function updateProgress(){
+  const n = Q.filter(q => $("#a"+q.n).value.trim()).length;
+  $("#answeredCount").textContent = `已答 ${n} / 20`;
+  $("#prog").style.width = (n/20*100)+"%";
+  Q.forEach(q => { $("#tick"+q.n).textContent = $("#a"+q.n).value.trim() ? "✓ 已填" : ""; });
+}
+function tick(){
+  remain--;
+  const m = Math.floor(remain/60), s = remain%60;
+  $("#clock").textContent = `${m}:${String(s).padStart(2,"0")}`;
+  if(remain <= 300) $("#timerbar").classList.add("warn");
+  if(remain <= 0){ clearInterval(timer); submit(true); }
+}
+function submit(auto){
+  if(submitted) return;
+  if(!auto && !confirm("確定交卷？交卷之後唔可以再改答案。")) return;
+  submitted = true;
+  clearInterval(timer);
+  let score = 0; const results = [];
+  Q.forEach(q => {
+    const v = $("#a"+q.n).value;
+    const ok = grade(v, q.ans);
+    if(ok) score += q.marks;
+    results.push({q, v, ok, hw: hwBoardImage('q'+q.n)});
+    if(!ok && !state.mastered.includes(q.n)){ state.wrong[q.n] = {streak: 0}; }
+    if(ok && state.wrong[q.n]){ delete state.wrong[q.n]; if(!state.mastered.includes(q.n)) state.mastered.push(q.n); }
+  });
+  state.attempts.push({t: new Date().toISOString(), score});
+  save(state);
+  $("#exam").style.display = "none";
+  $("#result").style.display = "block";
+  $("#scoreNum").textContent = score;
+  (function(){ const lvl = score>=78?'一等獎':score>=64?'二等獎':score>=50?'三等獎':'未達三等獎估計線';
+    const gap = score>=78?0:score>=64?78-score:score>=50?64-score:50-score;
+    const nxt = score>=78?'':score>=64?'一等獎':score>=50?'二等獎':'三等獎';
+    const aOk = results.filter(r=>r.q.n<=10 && r.ok).length;
+    const bOk = results.filter(r=>r.q.n>10 && r.ok).length;
+    const TARGETS = {'一等獎':[[9,7],[8,8],[10,7]],'二等獎':[[7,6],[8,6],[10,4]],'三等獎':[[7,4],[8,3],[5,5]]};
+    let comboTxt = '';
+    if(nxt){
+      let best=null;
+      TARGETS[nxt].forEach(c=>{
+        const da=Math.max(0,c[0]-aOk), db=Math.max(0,c[1]-bOk);
+        const need=da+db, tot=c[0]*4+c[1]*6;
+        if(!best || need<best.need || (need===best.need && tot<best.tot)) best={c:c,da:da,db:db,need:need,tot:tot};
+      });
+      comboTxt = '最接近'+nxt+'嘅組合係甲部 '+best.c[0]+'/10＋乙部 '+best.c[1]+'/10（'+best.tot+' 分）：你甲部仲差 '+best.da+' 題、乙部仲差 '+best.db+' 題。';
+    } else {
+      comboTxt = '已經達到一等獎估計組合（甲9＋乙7／甲8＋乙8／甲10＋乙7），守住就得。';
+    }
+    $("#scoreNote").textContent = '🏆 預估獲獎級別（估計，唔係官方標準）：'+lvl+(nxt?'，距離'+nxt+'估計線仲差約 '+gap+' 分。':'。')
+      +' 你今次甲部答啱 '+aOk+' / 10、乙部答啱 '+bOk+' / 10。'+comboTxt+' '; })();
+  $("#scoreNote").textContent += (auto ? "時間到，系統已自動交卷。" : "") + `答啱 ${results.filter(r=>r.ok).length} / 20 題。答錯嘅題已入 2026 模擬（二）錯題本，連續答啱兩次先算掌握。`;
+  $("#review").innerHTML = results.map(({q, v, ok, hw}) => `
+   <div class="qcard">
+     <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="${ok?'ok':'bad'}">${ok? '✓ 答啱 +' + q.marks + ' 分' : '✗ 答錯'}</span></div>
+     <span class="techtag">技巧：${q.tech}</span>
+     <div class="qtext">${q.q}</div>
+     <p>你的答案：<b>${v.trim() || "（冇填）"}</b>　正確答案：<b>${q.ansShow}</b></p>
+     ${hw ? `<p><b>你嘅手寫步驟：</b></p><img class="hwReviewImg" src="${hw}" alt="第 ${q.n} 題手寫步驟">` : ""}
+     <div class="fbox"><b>要記嘅公式：</b> ${q.formula}</div>
+     <p>${q.sol}</p>
+   </div>`).join("");
+  window.scrollTo(0,0);
+  refreshWrongBadge();
+}
+function startExam(){
+  submitted = false; remain = 60*60;
+  $("#intro").style.display = "none";
+  $("#result").style.display = "none";
+  $("#exam").style.display = "block";
+  $("#timerbar").classList.remove("warn");
+  $("#clock").textContent = "60:00";
+  renderQuestions();
+  clearInterval(timer);
+  timer = setInterval(tick, 1000);
+  window.scrollTo(0,0);
+}
+function refreshWrongBadge(){
+  const n = Object.keys(state.wrong).length;
+  $("#wbCount").textContent = n ? `(${n})` : "";
+  const last = state.attempts[state.attempts.length-1];
+  if(last) $("#lastScore").textContent = `上次成績：${last.score} / 100（${omathFmtDateTime(last.t)}）`;
+}
+function renderWrongBook(){
+  const box = $("#wrongBook");
+  const ids = Object.keys(state.wrong).map(Number).sort((a,b)=>a-b);
+  if(!ids.length){ box.innerHTML = `<div class="card">錯題本暫時係空嘅${state.mastered.length? `；已掌握 ${state.mastered.length} 題（第 ${state.mastered.join("、")} 題）` : ""}。做一次模擬卷，答錯嘅題會自動入嚟。</div>`; return; }
+  box.innerHTML = ids.map(n => { const q = Q.find(x=>x.n===n); const w = state.wrong[n]; return `
+   <div class="qcard">
+     <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="marks">連續答啱 ${w.streak} / 2</span></div>
+     <span class="techtag">技巧：${q.tech}</span>
+     <div class="qtext">${q.q}</div>
+     <div class="fbox"><b>要記嘅公式：</b> ${q.formula}</div>
+     <div class="ansrow"><label>重做答案：</label><input id="w${q.n}" autocomplete="off"><button class="btn teal" onclick="redoWrong(${q.n})">提交</button><span id="wm${q.n}"></span></div>
+     ${hwHTML('wq'+q.n,'instant')}
+   </div>`; }).join("") + (state.mastered.length? `<div class="card">已掌握：第 ${state.mastered.join("、")} 題（連續答啱兩次）</div>`:"");
+  ids.forEach(n=>initHw('wq'+n,'wq'+n,'w'+n));
+}
+async function redoWrong(n){
+  const q = Q.find(x=>x.n===n);
+  let v = $("#w"+n).value;
+  if(window["hwShouldOcr_wq"+n]&&window["hwShouldOcr_wq"+n]()){const a=await window["hwRecognize_wq"+n](); if(a==null)return; v=a;}
+  const ok = grade(v, q.ans);
+  const msg = $("#wm"+n);
+  if(ok){
+    state.wrong[n].streak++;
+    if(state.wrong[n].streak >= 2){ delete state.wrong[n]; if(!state.mastered.includes(n)) state.mastered.push(n); msg.innerHTML = `<span class="ok">✓ 連續答啱兩次，已掌握！</span>`; }
+    else msg.innerHTML = `<span class="ok">✓ 答啱！再連續答啱一次就掌握。</span>`;
+  } else {
+    state.wrong[n].streak = 0;
+    msg.innerHTML = `<span class="bad">✗ 未啱，正確答案係 ${q.ansShow}。${q.sol}</span>`;
+  }
+  save(state); refreshWrongBadge();
+  setTimeout(renderWrongBook, ok && state.wrong[n]===undefined ? 1200 : 4000);
+}
+$("#startBtn").addEventListener("click", startExam);
+$("#submitBtn").addEventListener("click", () => submit(false));
+$("#submitBtn2").addEventListener("click", () => submit(false));
+$("#retryBtn").addEventListener("click", startExam);
+$("#toWrongBtn").addEventListener("click", () => {
+  $("#result").style.display = "none";
+  $("#intro").style.display = "block";
+  $("#tabWrong").click();
+});
+$("#tabIntro").addEventListener("click", () => {
+  $("#tabIntro").classList.add("on"); $("#tabWrong").classList.remove("on");
+  $("#wrongBook").style.display = "none";
+});
+$("#tabWrong").addEventListener("click", () => {
+  $("#tabWrong").classList.add("on"); $("#tabIntro").classList.remove("on");
+  $("#wrongBook").style.display = "block";
+  renderWrongBook();
+});
+refreshWrongBadge();
+</script>
+<script>
+/* ---- 個人成績：檢視切換（按主技巧／按題號）＋ 成績匯出/匯入備份 ---- */
+const OMATH_SCORE_KEYS=['dawanbei-quiz-v1','dawanbei2022-quiz-v1','omath-stats-2023','omath-stats-2022','omath-selftests','dawanbei2026-mock-v1','dawanbei2026-mock2-v1','huaxiahbei-mock-v1'];
+function omathView(){ try{ return localStorage.getItem('omath-stats-view')==='q' ? 'q' : 'skill'; }catch(e){ return 'skill'; } }
+function setOmathView(v){ try{ localStorage.setItem('omath-stats-view', v); }catch(e){}
+  if(typeof renderStats==='function') renderStats();
+  if(typeof renderAggregate==='function') renderAggregate(); }
+function omathStatus(att, cor){
+  if(cor>=2) return ['已掌握','#16a34a'];
+  if(att>=2 && cor/att<0.5) return ['要加強','#dc2626'];
+  if(att) return ['練習中','#64748b'];
+  return ['未開始','#64748b'];
+}
+function omathLastExport(){
+  try{ const m=JSON.parse(localStorage.getItem('omath-scores-meta')||'{}'); return m.lastExport||null; }catch(e){ return null; }
+}
+function omathBarHTML(){
+  const v=omathView();
+  const btn=(val,label)=>'<button onclick="setOmathView(\''+val+'\')" style="padding:8px 18px;border-radius:999px;border:2px solid var(--orange,#f97316);font-weight:900;font-size:16px;cursor:pointer;'+(v===val?'background:var(--orange,#f97316);color:#fff':'background:#fff;color:var(--navy,#1e3a5f)')+'">'+label+'</button>';
+  const last=omathLastExport();
+  return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0">'
+    +'<span style="font-weight:900">檢視方式：</span>'+btn('skill','按主技巧')+btn('q','按題號')
+    +'<span style="flex:1"></span>'
+    +'<button onclick="exportScores()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer">⬇ 匯出成績</button>'
+    +'<button onclick="document.getElementById(\'omathImportFile\').click()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#fff;color:#166534;font-weight:900;font-size:16px;cursor:pointer">⬆ 匯入成績</button>'
+    +'<input type="file" id="omathImportFile" accept=".json,application/json" style="display:none" onchange="importScores(this)">'
+    +'</div><p style="color:#64748b;font-size:14px;margin:4px 0 12px">成績平時存喺呢部裝置嘅瀏覽器入面。㩒「匯出成績」會下載一個 JSON 備份檔（可以自己存入 Google Drive）；換裝置或者清咗瀏覽器資料之後，用「匯入成績」揀返個檔就可以還原。'
+    +(last? '上次匯出：'+omathFmtDateTime(last)+'。' : '未匯出過，建議而家備份一次。')+'</p>' + omathSyncHTML();
+}
+function collectScores(){
+  const data={};
+  OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{ data[k]=JSON.parse(raw); }catch(e){ data[k]=raw; } } });
+  return {app:'omath-scores', version:1, exportedAt:new Date().toISOString(), data:data};
+}
+function exportScores(){
+  const payload=collectScores();
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  const name='omath-scores-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  try{ localStorage.setItem('omath-scores-meta', JSON.stringify({lastExport:payload.exportedAt})); }catch(e){}
+  if(typeof renderStats==='function') renderStats();
+  if(typeof renderAggregate==='function') renderAggregate();
+  const bar=document.getElementById('omathScoresBar'); if(bar) bar.innerHTML=omathBarHTML();
+}
+function mergeScores(cur, inc){
+  const out={};
+  const keys=new Set([].concat(Object.keys(cur||{}), Object.keys(inc||{})));
+  keys.forEach(k=>{
+    const a=(cur||{})[k], b=(inc||{})[k];
+    if(a===undefined){ out[k]=b; return; }
+    if(b===undefined){ out[k]=a; return; }
+    if(k.indexOf('omath-stats-')===0){
+      const m={}; new Set([].concat(Object.keys(a),Object.keys(b))).forEach(t=>{
+        const x=a[t]||{att:0,cor:0}, y=b[t]||{att:0,cor:0};
+        m[t]={att:Math.max(x.att||0,y.att||0), cor:Math.max(x.cor||0,y.cor||0)};
+        const last=[x.last,y.last].filter(Boolean).sort().pop(); if(last) m[t].last=last;
+      }); out[k]=m; return;
+    }
+    if(k==='omath-selftests'){
+      const seen={}, m=[];
+      [].concat(a,b).forEach(r=>{ const id=(r.time||'')+'|'+(r.label||'')+'|'+(r.marks); if(!seen[id]){seen[id]=1;m.push(r);} });
+      out[k]=m.sort((x,y)=>String(x.time).localeCompare(String(y.time))); return;
+    }
+    if(k.indexOf('mock-v1')>0){
+      const wrong={}; new Set([].concat(Object.keys(a.wrong||{}),Object.keys(b.wrong||{}))).forEach(n=>{
+        wrong[n]={streak:Math.max(((a.wrong||{})[n]||{}).streak||0, ((b.wrong||{})[n]||{}).streak||0)}; });
+      const mastered=[...new Set([].concat(a.mastered||[], b.mastered||[]))];
+      mastered.forEach(n=>{ delete wrong[n]; });
+      const seen={}, attempts=[];
+      [].concat(a.attempts||[], b.attempts||[]).forEach(r=>{ const id=(r.t||'')+'|'+r.score; if(!seen[id]){seen[id]=1;attempts.push(r);} });
+      out[k]={wrong:wrong, mastered:mastered, attempts:attempts.sort((x,y)=>String(x.t).localeCompare(String(y.t)))}; return;
+    }
+    if(k.indexOf('quiz-v1')>0){
+      const m={}; new Set([].concat(Object.keys(a),Object.keys(b))).forEach(n=>{
+        const x=a[n]||{}, y=b[n]||{};
+        const mastered=!!(x.mastered||y.mastered);
+        m[n]={streak:Math.max(x.streak||0,y.streak||0), mastered:mastered,
+              wrong: mastered? false : !!(x.wrong||y.wrong), tried:!!(x.tried||y.tried),
+              lastOk:(x.lastOk===true||y.lastOk===true)? true : (x.lastOk===false||y.lastOk===false? false : null)};
+      }); out[k]=m; return;
+    }
+    out[k]=a;
+  });
+  return out;
+}
+function importScores(input){
+  const file=input.files && input.files[0]; input.value='';
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(){
+    let payload;
+    try{ payload=JSON.parse(reader.result); }catch(e){ alert('匯入失敗：呢個檔案唔係有效嘅 JSON。'); return; }
+    if(!payload || payload.app!=='omath-scores' || !payload.data || typeof payload.data!=='object'){
+      alert('匯入失敗：呢個唔係 omath 成績備份檔（要「匯出成績」下載嗰個 JSON）。'); return; }
+    const inc={}; let count=0;
+    OMATH_SCORE_KEYS.forEach(k=>{ if(payload.data[k]!==undefined){ inc[k]=payload.data[k]; count++; } });
+    if(!count){ alert('匯入失敗：備份檔入面冇任何成績資料。'); return; }
+    const merge=confirm('備份檔有 '+count+' 組成績資料（匯出時間：'+(payload.exportedAt? omathFmtDateTime(payload.exportedAt):'不明')+'）。\n\n㩒「確定」＝合併（保留兩邊較好嘅紀錄，唔會唔見嘢）\n㩒「取消」＝下一步揀取代或者放棄');
+    let finalData;
+    if(merge){
+      const cur={}; OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{cur[k]=JSON.parse(raw);}catch(e){} } });
+      finalData=mergeScores(cur, inc);
+    }else{
+      if(!confirm('真係要用備份檔「取代」而家呢部裝置嘅全部成績？而家嘅紀錄會被覆蓋。')) return;
+      finalData=inc;
+    }
+    Object.keys(finalData).forEach(k=>localStorage.setItem(k, JSON.stringify(finalData[k])));
+    alert('匯入完成！已'+(merge?'合併':'取代')+' '+Object.keys(finalData).length+' 組成績資料，頁面會重新載入。');
+    location.reload();
+  };
+  reader.readAsText(file);
+}
+
+/* OMATH-SYNC-START — 自動同步（Google Apps Script + 你自己嘅 Drive） */
+function omathSyncConfig(){
+  try{ const c=JSON.parse(localStorage.getItem('omath-sync-config')||'null');
+    if(c && c.url && c.key) return c; }catch(e){}
+  return null;
+}
+function omathSyncMeta(){
+  try{ return JSON.parse(localStorage.getItem('omath-sync-meta')||'{}'); }catch(e){ return {}; }
+}
+function omathSyncSetMeta(m){
+  try{ localStorage.setItem('omath-sync-meta', JSON.stringify(m)); }catch(e){}
+}
+function omathEsc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function omathSyncStatusText(){
+  const cfg=omathSyncConfig(), meta=omathSyncMeta();
+  if(!cfg) return '未設定同步：跟 SETUP-同步設定.txt 部署好 Apps Script 之後，將 URL 同密碼貼入下面，手機同 PC 各設定一次，之後就會自動同步。';
+  if(meta.lastError) return '⚠️ 上次同步失敗（'+meta.lastError+'）。成績照舊存喺本機，唔會唔見；檢查網絡／URL／密碼之後㩒「立即同步」。';
+  if(meta.lastSync) return '✅ 已同步，上次同步：'+omathFmtDateTime(meta.lastSync)+'。開頁同答完題都會自動同步。';
+  return '已設定同步，㩒「立即同步」試一次。';
+}
+function omathSyncHTML(){
+  const cfg=omathSyncConfig()||{url:'',key:''};
+  const inp='style="flex:1;min-width:200px;padding:8px 12px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px"';
+  return '<div style="border:2px dashed #16a34a;border-radius:14px;padding:12px 14px;margin:10px 0;background:#f0fdf4">'
+    +'<div style="font-weight:900;font-size:17px;margin-bottom:6px">☁️ 設定同步（手機 ↔ PC 自動同步去你嘅 Google Drive）</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
+    +'<input id="omathSyncUrl" placeholder="Apps Script Web app URL（https://script.google.com/macros/s/…/exec）" value="'+omathEsc(cfg.url)+'" '+inp+'>'
+    +'<input id="omathSyncKey" type="password" placeholder="同步密碼（Code.gs 入面嘅 SECRET）" value="'+omathEsc(cfg.key)+'" '+inp+'>'
+    +'<button onclick="omathSyncSaveConfig()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#fff;color:#166534;font-weight:900;font-size:16px;cursor:pointer">儲存設定</button>'
+    +'<button onclick="omathSyncNow(true)" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer">立即同步</button>'
+    +'</div>'
+    +'<p id="omathSyncStatus" style="color:#475569;font-size:14px;margin:8px 0 0">'+omathSyncStatusText()+'</p>'
+    +'<p style="color:#94a3b8;font-size:13px;margin:4px 0 0">URL＋密碼等於你成績嘅鎖匙，唔好公開分享。匯出／匯入按鈕保留做備份。</p>'
+    +'</div>';
+}
+function omathSyncRefreshUI(){
+  const el=(typeof document!=='undefined') && document.getElementById('omathSyncStatus');
+  if(el) el.textContent=omathSyncStatusText();
+}
+function omathSyncSaveConfig(){
+  const url=(document.getElementById('omathSyncUrl').value||'').trim();
+  const key=(document.getElementById('omathSyncKey').value||'').trim();
+  if(!url || !key){ alert('請填晒 Apps Script URL 同同步密碼。'); return; }
+  try{ localStorage.setItem('omath-sync-config', JSON.stringify({url:url, key:key})); }catch(e){}
+  omathSyncRefreshUI();
+  omathSyncNow(true);
+}
+let omathSyncBusy=false, omathSyncTimer=null, omathSyncApplying=false;
+function omathSyncSchedule(){
+  if(!omathSyncConfig()) return;
+  clearTimeout(omathSyncTimer);
+  omathSyncTimer=setTimeout(()=>omathSyncNow(false), 2500);
+}
+function omathSyncApplyData(data){
+  omathSyncApplying=true;
+  try{ OMATH_SCORE_KEYS.forEach(k=>{ if(data && data[k]!==undefined) localStorage.setItem(k, JSON.stringify(data[k])); }); }
+  finally{ omathSyncApplying=false; }
+}
+function omathSyncLocalData(){
+  const cur={};
+  OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{cur[k]=JSON.parse(raw);}catch(e){} } });
+  return cur;
+}
+async function omathSyncNow(manual){
+  const cfg=omathSyncConfig();
+  if(!cfg){ if(manual) alert('未設定同步：請先貼入 Apps Script URL 同密碼，再㩒「儲存設定」。'); return false; }
+  if(omathSyncBusy) return false;
+  omathSyncBusy=true;
+  try{
+    const sep=cfg.url.indexOf('?')>=0 ? '&' : '?';
+    const getRes=await fetch(cfg.url+sep+'key='+encodeURIComponent(cfg.key), {method:'GET'});
+    if(!getRes.ok) throw new Error('下載失敗 HTTP '+getRes.status);
+    const got=await getRes.json();
+    if(!got.ok) throw new Error(got.error==='wrong key' ? '密碼唔啱' : ('伺服器錯誤：'+(got.error||'unknown')));
+    const remote=(got.payload && got.payload.data) || {};
+    const merged=mergeScores(omathSyncLocalData(), remote);
+    omathSyncApplyData(merged);
+    const payload={app:'omath-scores', version:1, exportedAt:new Date().toISOString(), data:merged};
+    const postRes=await fetch(cfg.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({key:cfg.key, payload:payload})});
+    if(!postRes.ok) throw new Error('上載失敗 HTTP '+postRes.status);
+    const posted=await postRes.json();
+    if(!posted.ok) throw new Error(posted.error==='wrong key' ? '密碼唔啱' : ('伺服器錯誤：'+(posted.error||'unknown')));
+    if(posted.payload && posted.payload.data) omathSyncApplyData(mergeScores(omathSyncLocalData(), posted.payload.data));
+    omathSyncSetMeta({lastSync:new Date().toISOString(), lastError:null});
+    omathSyncRefreshUI();
+    if(typeof renderStats==='function') renderStats();
+    if(typeof renderAggregate==='function') renderAggregate();
+    const bar=(typeof document!=='undefined') && document.getElementById('omathScoresBar');
+    if(bar && typeof omathBarHTML==='function') bar.innerHTML=omathBarHTML();
+    if(manual) alert('✅ 同步完成！手機同 PC 嘅成績已經合併。');
+    return true;
+  }catch(err){
+    const msg=(err && err.message) ? err.message : String(err);
+    omathSyncSetMeta({lastSync:omathSyncMeta().lastSync||null, lastError:msg});
+    omathSyncRefreshUI();
+    if(manual) alert('⚠️ 同步失敗：'+msg+'\n成績照舊存喺本機，唔會唔見。');
+    return false;
+  }finally{
+    omathSyncBusy=false;
+  }
+}
+/* 答完題／成績有變就自動同步：攔截成績 key 嘅寫入（debounce 2.5 秒） */
+(function(){
+  try{
+    const origSet=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){
+      origSet(k,v);
+      if(!omathSyncApplying && OMATH_SCORE_KEYS.indexOf(k)>=0) omathSyncSchedule();
+    };
+  }catch(e){}
+  /* 開頁自動同步一次（有設定先行，失敗唔影響做題） */
+  if(typeof window!=='undefined' && window.addEventListener){
+    window.addEventListener('load', ()=>setTimeout(()=>omathSyncNow(false), 800));
+  }
+})();
+/* OMATH-SYNC-END */
+
+document.getElementById('omathScoresBar').innerHTML = omathBarHTML();
+</script>
+</body>
+</html>

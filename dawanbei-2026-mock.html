@@ -46,7 +46,25 @@ main{padding:18px 16px 40px;max-width:900px;margin:0 auto}
 .progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0}
 .progress i{display:block;height:100%;background:var(--teal)}
 .sect{background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;font-size:22px;font-weight:900;margin:26px 0 4px}
-@media(max-width:560px){body{font-size:17px}.qtext{font-size:19px}.ansrow input{width:100%}}</style>
+@media(max-width:560px){body{font-size:17px}.qtext{font-size:19px}.ansrow input{width:100%}}
+.modeBtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modeBtns button{font-size:17px;font-weight:700;padding:9px 18px;border:2px solid #122a56;border-radius:999px;background:#fff;color:#122a56;cursor:pointer}
+.modeBtns button.on{background:#f97316;border-color:#f97316;color:#fff}
+.hwBoard{display:none;background:#fff;border:2px solid #93c5fd;border-radius:12px;padding:12px;margin:10px 0}
+.hwBoard.on{display:block}
+.hwBoard canvas{display:block;width:100%;background:#fff;border:2px solid #94a3b8;border-radius:10px;touch-action:none;cursor:crosshair}
+.hwSteps{aspect-ratio:5/3}
+.hwTools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hwTools button{font-size:16px;font-weight:700;padding:8px 16px;border:2px solid #0d9488;border-radius:999px;background:#fff;color:#0d9488;cursor:pointer}
+.hwTools button.on{background:#0d9488;color:#fff}
+.hwTools button.hwSaveBtn{border-color:#122a56;color:#122a56}
+.hwTools button.hwRecBtn{background:#0d9488;color:#fff}
+.hwLabel{font-weight:800;margin:10px 0 4px}
+.hwNote{font-size:14px;color:#64748b;margin:8px 0 0}
+.hwOcr{font-weight:700;margin:8px 0;min-height:24px}
+.hwReviewImg{display:block;width:100%;max-width:640px;background:#fff;border:2px solid #94a3b8;border-radius:10px;margin:8px 0}
+@media(max-width:560px){.hwTools button{padding:8px 12px;font-size:15px}.modeBtns button{padding:8px 14px;font-size:16px}}
+</style>
 </head>
 <body>
 <header>
@@ -58,14 +76,14 @@ main{padding:18px 16px 40px;max-width:900px;margin:0 auto}
   <div class="card">
     <h2 style="margin-top:0;color:var(--navy)">考試規則（跟足大灣盃中一初賽形式）</h2>
     <ul class="rules">
-      <li>限時 <b>75 分鐘</b>，時間到自動交卷。</li>
+      <li>作答時間 <b>60 分鐘</b>，時間到自動交卷。</li>
       <li>全卷 <b>20 道填充題</b>：甲部第 1 至 10 題每題 <b>4 分</b>，乙部第 11 至 20 題每題 <b>6 分</b>，總分 <b>100 分</b>。</li>
       <li>只需填寫答案，唔使寫步驟；唔可以用計數機。</li>
       <li>題目係按高頻技巧改數新出，唔係真卷原題。答題期間唔會顯示技巧提示同答案；交卷之後先有逐題檢討、技巧標籤同公式。</li>
       <li>答案可以用分數（例如 19/42）、小數、根式（例如 6√6）、因式分解形式輸入，等值答案都會計啱。</li>
       <li>答錯嘅題會自動入「2026 模擬錯題本」，連續答啱兩次先算掌握。</li>
     </ul>
-    <button class="btn" id="startBtn">開始計時（75 分鐘）</button>
+    <button class="btn" id="startBtn">開始計時（60 分鐘）</button>
     <p class="mut" id="lastScore"></p>
   </div>
   <div class="tabs"><button class="on" id="tabIntro">模擬試卷</button><button id="tabWrong">2026 模擬錯題本 <span id="wbCount"></span></button></div>
@@ -75,7 +93,7 @@ main{padding:18px 16px 40px;max-width:900px;margin:0 auto}
 
 <div id="exam" style="display:none">
   <div class="timerbar" id="timerbar">
-    <span>剩餘時間 <span class="t" id="clock">75:00</span></span>
+    <span>剩餘時間 <span class="t" id="clock">60:00</span></span>
     <span id="answeredCount">已答 0 / 20</span>
     <button class="btn teal" id="submitBtn">交卷</button>
   </div>
@@ -158,7 +176,186 @@ function grade(userAns, correctAns){
   }catch(e){ return false; }
 }
 
-let timer = null, remain = 75*60, submitted = false;
+let timer = null, remain = 60*60, submitted = false;
+
+/* handwriting board (same implementation as huaxiahbei year pages; GitHub static, lazy OCR) */
+const HW_KEY='dawanbei-2026-mock-hw'; const HW_SLUG='dawanbei-2026-mock'; const HW_LABEL='大灣盃2026模擬題目';
+let hwStore={}; try{hwStore=JSON.parse(localStorage.getItem(HW_KEY)||'{}');}catch(e){hwStore={};}
+const hwMem={}; let tessPromise=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(tessPromise)return tessPromise;
+  tessPromise=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=()=>window.Tesseract?res(window.Tesseract):rej(new Error('no Tesseract'));
+    sc.onerror=()=>{tessPromise=null;rej(new Error('cdn fail'));};
+    document.head.appendChild(sc);
+  });
+  return tessPromise;
+}
+function extractAnswer(text){
+  if(!text)return null;
+  const lines=String(text).split(/\n+/).map(l=>l.trim()).filter(l=>/\d/.test(l));
+  if(!lines.length)return null;
+  for(let i=lines.length-1;i>=0;i--){
+    let l=lines[i].replace(/O/g,'0').replace(/,/g,'.').replace(/\s+/g,'');
+    l=l.replace(/^.*?(?:答案|答)[:：]?/,'');
+    if(l.includes('='))l=l.split('=').pop();
+    const toks=l.match(/-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?[°%]?|√\d+(?:\.\d+)?/g);
+    if(toks&&toks.length)return toks[toks.length-1];
+  }
+  return null;
+}
+function hwHTML(p,mode){
+  const note = mode==='mock'
+    ? '寫完撳「認答案，填入答案欄」，會自動認最後答案填入上面答案欄；認錯咗可以手改答案欄，唔會被蓋返。交卷先一次過批改。步驟會保留，交卷後檢討可以對照；GitHub 版冇 AI 批步驟。'
+    : '寫完撳「提交答案」一次就得：會自動認最後答案、填入答案欄同批改；認錯咗可以手改答案欄再提交，唔會被蓋返。步驟會保留喺頁面，可以同解說對照；GitHub 版冇 AI 批步驟。';
+  const recBtn = mode==='mock' ? '<button type="button" class="hwRecBtn" id="'+p+'Recognize">🔍 認答案，填入答案欄</button>' : '';
+  return '<div class="modeBtns"><button type="button" id="'+p+'ModeType" class="on">⌨️ 打字答</button>'+
+   '<button type="button" id="'+p+'ModeHw">✍️ 手寫板</button></div>'+
+   '<div class="hwBoard" id="'+p+'Board">'+
+   '<div class="hwTools"><button type="button" id="'+p+'Pen" class="on">✏️ 畫筆</button>'+
+   '<button type="button" id="'+p+'Erase">🧽 擦膠</button>'+
+   '<button type="button" id="'+p+'Undo">↩️ 復原</button>'+
+   '<button type="button" id="'+p+'Clear">🗑️ 清除</button>'+
+   '<button type="button" class="hwSaveBtn" id="'+p+'SaveImg">💾 儲存手寫圖</button>'+recBtn+'</div>'+
+   '<div class="hwLabel">✍️ 手寫板（寫步驟，最後一行寫答案，例如：答：24）</div>'+
+   '<canvas class="hwSteps" id="'+p+'Steps" width="1000" height="600"></canvas>'+
+   '<div class="hwOcr" id="'+p+'OcrMsg"></div>'+
+   '<p class="hwNote">'+note+'</p></div>';
+}
+function hwSave(id){
+  const st=hwMem[id]; if(!st||!st.canvas)return;
+  try{
+    const u=st.canvas.toDataURL('image/png');
+    if(u.length<450000)hwStore[id]=u; else delete hwStore[id];
+    const str=JSON.stringify(hwStore);
+    if(str.length<1800000)localStorage.setItem(HW_KEY,str);
+  }catch(e){}
+}
+function hwBoardImage(id){
+  const st=hwMem[id]; if(!st||!st.canvas)return null;
+  if(!st.strokes.length&&!st.base)return null;
+  try{return st.canvas.toDataURL('image/png');}catch(e){return null;}
+}
+function initHw(p,id,inputId,onFill){
+  const board=document.getElementById(p+'Board');
+  const bType=document.getElementById(p+'ModeType'), bHw=document.getElementById(p+'ModeHw');
+  const canvas=document.getElementById(p+'Steps');
+  if(!hwMem[id])hwMem[id]={strokes:[],base:null,baseLoaded:false,dirty:true,lastOcr:null,ocrFailed:false};
+  const st=hwMem[id]; st.canvas=canvas;
+  const ctx=canvas.getContext('2d');
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    if(st.base)ctx.drawImage(st.base,0,0,canvas.width,canvas.height);
+    st.strokes.forEach(s=>{
+      ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';
+      ctx.strokeStyle='#122a56';ctx.lineWidth=s.w;ctx.beginPath();
+      s.pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);});
+      if(s.pts.length===1)ctx.lineTo(s.pts[0][0]+0.1,s.pts[0][1]+0.1);
+      ctx.stroke();
+    });
+    ctx.globalCompositeOperation='source-over';
+  }
+  st.redraw=redraw;
+  if(hwStore[id]&&!st.baseLoaded){
+    st.baseLoaded=true;
+    const img=new Image(); img.onload=()=>{st.base=img;redraw();}; img.src=hwStore[id];
+  } else redraw();
+  let drawing=false,cur=null,eraseMode=false;
+  function pos(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height];}
+  canvas.onpointerdown=e=>{e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(err){}drawing=true;
+    cur={erase:eraseMode,w:eraseMode?36:5,pts:[pos(e)]};st.strokes.push(cur);st.dirty=true;st.ocrFailed=false;redraw();};
+  canvas.onpointermove=e=>{if(!drawing||!cur)return;e.preventDefault();cur.pts.push(pos(e));redraw();};
+  const end=()=>{if(!drawing)return;drawing=false;cur=null;hwSave(id);};
+  canvas.onpointerup=end; canvas.onpointercancel=end;
+  const penBtn=document.getElementById(p+'Pen'), erBtn=document.getElementById(p+'Erase');
+  penBtn.onclick=()=>{eraseMode=false;penBtn.classList.add('on');erBtn.classList.remove('on');};
+  erBtn.onclick=()=>{eraseMode=true;erBtn.classList.add('on');penBtn.classList.remove('on');};
+  document.getElementById(p+'Undo').onclick=()=>{st.strokes.pop();st.dirty=true;st.ocrFailed=false;redraw();hwSave(id);};
+  document.getElementById(p+'Clear').onclick=()=>{st.strokes=[];st.base=null;st.dirty=true;st.ocrFailed=false;st.lastOcr=null;redraw();hwSave(id);};
+  bType.onclick=()=>{board.classList.remove('on');bType.classList.add('on');bHw.classList.remove('on');};
+  bHw.onclick=()=>{board.classList.add('on');bHw.classList.add('on');bType.classList.remove('on');loadTesseract().catch(()=>{});};
+  const qnum=(String(id).match(/\d+/)||[''])[0];
+  document.getElementById(p+'SaveImg').onclick=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">仲未寫嘢，唔使儲存。</span>';return;}
+    const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height+56;
+    const x=out.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);
+    x.fillStyle='#122a56';x.font='bold 30px sans-serif';
+    x.fillText(HW_LABEL+' 第'+qnum+'題 手寫步驟',24,38);
+    x.drawImage(canvas,0,56);
+    const fname=HW_SLUG+'-q'+String(qnum).padStart(2,'0')+'-handwriting.png';
+    const blob=await new Promise(r=>{if(out.toBlob)out.toBlob(r,'image/png');else r(null);});
+    if(blob&&navigator.share&&window.File){
+      try{const file=new File([blob],fname,{type:'image/png'});
+        if(!navigator.canShare||navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:fname});
+          msg.textContent='已開啟分享，可以儲存去相簿／檔案。';return;
+        }}catch(e){if(e&&e.name==='AbortError')return;}
+    }
+    const a=document.createElement('a');
+    a.href=blob?URL.createObjectURL(blob):out.toDataURL('image/png');
+    a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    if(blob)setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    msg.textContent='手寫圖已儲存：'+fname;
+  };
+  window['hwRecognize_'+p]=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">手寫板未寫嘢喎，寫咗答案先，或者打字入答案。</span>';return null;}
+    msg.textContent='認緊手寫答案…（第一次要載入認字程式，等一陣）';
+    try{
+      const T=await loadTesseract();
+      const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      x.drawImage(canvas,0,0);
+      const img=x.getImageData(0,0,c.width,c.height),d=img.data;
+      for(let i=0;i<d.length;i+=4){const g=(d[i]+d[i+1]+d[i+2])/3;const v=g<160?0:255;d[i]=d[i+1]=d[i+2]=v;}
+      x.putImageData(img,0,0);
+      const worker=await T.createWorker('eng');
+      await worker.setParameters({tessedit_char_whitelist:'0123456789-. /=√°%xX',tessedit_pageseg_mode:'6'});
+      const {data}=await worker.recognize(c);
+      await worker.terminate();
+      const ans=extractAnswer(data.text);
+      if(!ans){st.ocrFailed=true;msg.innerHTML='<span class="bad">認唔到答案喎，請打字入答案欄（最後一行寫大隻啲會易認啲）。</span>';
+        const inp=document.getElementById(inputId);inp.disabled=false;inp.readOnly=false;inp.focus();return null;}
+      st.lastOcr=ans;st.dirty=false;st.ocrFailed=false;
+      const inp2=document.getElementById(inputId);inp2.disabled=false;inp2.readOnly=false;inp2.value=ans;
+      inp2.dispatchEvent(new Event('input',{bubbles:true}));
+      msg.innerHTML='認到嘅答案：<strong>'+ans+'</strong>（認錯咗可以手改答案欄，唔會被蓋返）';
+      if(onFill)onFill();
+      return ans;
+    }catch(e){
+      st.ocrFailed=true;
+      msg.innerHTML='<span class="bad">認字程式載入唔到（可能冇網絡），手寫板照用，答案請打字填。</span>';
+      const inp3=document.getElementById(inputId);inp3.disabled=false;inp3.readOnly=false;inp3.focus();return null;
+    }
+  };
+  window['hwActive_'+p]=()=>board.classList.contains('on');
+  window['hwShouldOcr_'+p]=()=>{
+    if(!board.classList.contains('on'))return false;
+    const v=document.getElementById(inputId).value.trim();
+    if(v&&v!==st.lastOcr)return false;
+    if(st.ocrFailed&&v)return false;
+    if(!v)return true;
+    if(!st.dirty&&st.lastOcr!=null)return false;
+    return true;
+  };
+  const recBtn=document.getElementById(p+'Recognize');
+  if(recBtn)recBtn.onclick=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(window['hwShouldOcr_'+p]()){await window['hwRecognize_'+p]();}
+    else{
+      const v=document.getElementById(inputId).value.trim();
+      if(v&&v!==st.lastOcr)msg.textContent='答案欄已經手改咗（'+v+'），唔會再認字蓋返；交卷會用呢個答案。';
+      else if(st.lastOcr!=null)msg.innerHTML='認到嘅答案：<strong>'+st.lastOcr+'</strong>（手寫板冇改過，唔使再認）';
+      else msg.textContent='未有嘢認，寫咗答案先。';
+    }
+  };
+}
+
 function renderQuestions(){
   let html = "";
   Q.forEach(q => {
@@ -170,10 +367,11 @@ function renderQuestions(){
      <div class="qtext">${q.q}</div>
      <div class="qen">${q.en}</div>
      <div class="ansrow"><label>答案：</label><input id="a${q.n}" autocomplete="off" placeholder="填寫答案"><span class="answered" id="tick${q.n}"></span></div>
+     ${hwHTML('q'+q.n,'mock')}
    </div>`;
   });
   $("#qlist").innerHTML = html;
-  Q.forEach(q => { $("#a"+q.n).addEventListener("input", updateProgress); });
+  Q.forEach(q => { $("#a"+q.n).addEventListener("input", updateProgress); initHw('q'+q.n,'q'+q.n,'a'+q.n,updateProgress); });
   updateProgress();
 }
 function updateProgress(){
@@ -199,7 +397,7 @@ function submit(auto){
     const v = $("#a"+q.n).value;
     const ok = grade(v, q.ans);
     if(ok) score += q.marks;
-    results.push({q, v, ok});
+    results.push({q, v, ok, hw: hwBoardImage('q'+q.n)});
     if(!ok && !state.mastered.includes(q.n)){ state.wrong[q.n] = {streak: 0}; }
     if(ok && state.wrong[q.n]){ delete state.wrong[q.n]; if(!state.mastered.includes(q.n)) state.mastered.push(q.n); }
   });
@@ -229,12 +427,13 @@ function submit(auto){
     $("#scoreNote").textContent = '🏆 預估獲獎級別（估計，唔係官方標準）：'+lvl+(nxt?'，距離'+nxt+'估計線仲差約 '+gap+' 分。':'。')
       +' 你今次甲部答啱 '+aOk+' / 10、乙部答啱 '+bOk+' / 10。'+comboTxt+' '; })();
   $("#scoreNote").textContent += (auto ? "時間到，系統已自動交卷。" : "") + `答啱 ${results.filter(r=>r.ok).length} / 20 題。答錯嘅題已入 2026 模擬錯題本，連續答啱兩次先算掌握。`;
-  $("#review").innerHTML = results.map(({q, v, ok}) => `
+  $("#review").innerHTML = results.map(({q, v, ok, hw}) => `
    <div class="qcard">
      <div class="qhead"><span class="qno">第 ${q.n} 題</span><span class="${ok?'ok':'bad'}">${ok? '✓ 答啱 +' + q.marks + ' 分' : '✗ 答錯'}</span></div>
      <span class="techtag">技巧：${q.tech}</span>
      <div class="qtext">${q.q}</div>
      <p>你的答案：<b>${v.trim() || "（冇填）"}</b>　正確答案：<b>${q.ansShow}</b></p>
+     ${hw ? `<p><b>你嘅手寫步驟：</b></p><img class="hwReviewImg" src="${hw}" alt="第 ${q.n} 題手寫步驟">` : ""}
      <div class="fbox"><b>要記嘅公式：</b> ${q.formula}</div>
      <p>${q.sol}</p>
    </div>`).join("");
@@ -242,12 +441,12 @@ function submit(auto){
   refreshWrongBadge();
 }
 function startExam(){
-  submitted = false; remain = 75*60;
+  submitted = false; remain = 60*60;
   $("#intro").style.display = "none";
   $("#result").style.display = "none";
   $("#exam").style.display = "block";
   $("#timerbar").classList.remove("warn");
-  $("#clock").textContent = "75:00";
+  $("#clock").textContent = "60:00";
   renderQuestions();
   clearInterval(timer);
   timer = setInterval(tick, 1000);
@@ -270,11 +469,14 @@ function renderWrongBook(){
      <div class="qtext">${q.q}</div>
      <div class="fbox"><b>要記嘅公式：</b> ${q.formula}</div>
      <div class="ansrow"><label>重做答案：</label><input id="w${q.n}" autocomplete="off"><button class="btn teal" onclick="redoWrong(${q.n})">提交</button><span id="wm${q.n}"></span></div>
+     ${hwHTML('wq'+q.n,'instant')}
    </div>`; }).join("") + (state.mastered.length? `<div class="card">已掌握：第 ${state.mastered.join("、")} 題（連續答啱兩次）</div>`:"");
+  ids.forEach(n=>initHw('wq'+n,'wq'+n,'w'+n));
 }
-function redoWrong(n){
+async function redoWrong(n){
   const q = Q.find(x=>x.n===n);
-  const v = $("#w"+n).value;
+  let v = $("#w"+n).value;
+  if(window["hwShouldOcr_wq"+n]&&window["hwShouldOcr_wq"+n]()){const a=await window["hwRecognize_wq"+n](); if(a==null)return; v=a;}
   const ok = grade(v, q.ans);
   const msg = $("#wm"+n);
   if(ok){

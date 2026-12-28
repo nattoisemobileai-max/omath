@@ -20,6 +20,24 @@ button.alt{background:#ff8c1a}.ok{color:#0a7d2c;font-weight:700}.bad{color:#c039
 .sqrt{border-top:2px solid;padding:0 2px}
 .dot{position:relative}.dot::after{content:"·";position:absolute;top:-.55em;left:50%;transform:translateX(-50%);font-weight:900}
 .frac{display:inline-block;vertical-align:middle;text-align:center}.frac>span{display:block;padding:0 4px}.frac .n{border-bottom:2px solid}
+
+.modeBtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modeBtns button{font-size:17px;font-weight:700;padding:9px 18px;border:2px solid #122a56;border-radius:999px;background:#fff;color:#122a56;cursor:pointer}
+.modeBtns button.on{background:#f97316;border-color:#f97316;color:#fff}
+.hwBoard{display:none;background:#fff;border:2px solid #93c5fd;border-radius:12px;padding:12px;margin:10px 0}
+.hwBoard.on{display:block}
+.hwBoard canvas{display:block;width:100%;background:#fff;border:2px solid #94a3b8;border-radius:10px;touch-action:none;cursor:crosshair}
+.hwSteps{aspect-ratio:5/3}
+.hwTools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hwTools button{font-size:16px;font-weight:700;padding:8px 16px;border:2px solid #0d9488;border-radius:999px;background:#fff;color:#0d9488;cursor:pointer}
+.hwTools button.on{background:#0d9488;color:#fff}
+.hwTools button.hwSaveBtn{border-color:#122a56;color:#122a56}
+.hwTools button.hwRecBtn{background:#0d9488;color:#fff}
+.hwLabel{font-weight:800;margin:10px 0 4px}
+.hwNote{font-size:14px;color:#64748b;margin:8px 0 0}
+.hwOcr{font-weight:700;margin:8px 0;min-height:24px}
+.hwReviewImg{display:block;width:100%;max-width:640px;background:#fff;border:2px solid #94a3b8;border-radius:10px;margin:8px 0}
+@media(max-width:560px){.hwTools button{padding:8px 12px;font-size:15px}.modeBtns button{padding:8px 14px;font-size:16px}}
 </style></head><body><div class="wrap">
 <h1>🎯 今年最強要強化題型匯總＋掌握測試</h1>
 <p>根據 2021／2022／2023 真卷＋奧冠模擬試題＋你嘅弱項（2023 Q19 判別式、Q20 割補；2026 模擬 74 分，差 4 分到一等估計線）。</p>
@@ -38,16 +56,195 @@ const Q=[
 ["分組分解＋十字相乘","分解因式：4x²y + 10xy + 6y − 6x² − 15x − 9 = ______",["(2y-3)(2x+3)(x+1)","(x+1)(2x+3)(2y-3)","(2x+3)(x+1)(2y-3)"],"有 y 一組：2y(2x²+5x+3)；冇 y 一組：−3(2x²+5x+3)。提取共同括號得 (2y−3)(2x²+5x+3)，十字相乘 2x²+5x+3=(2x+3)(x+1)。答案 (2y−3)(2x+3)(x+1)。"],
 ["非負＋絕對值","若 |a+2| + (b−3)² = 0，求 aᵇ 的值。",["-8"],"兩項都 ≥0，和為 0 所以每項為 0：a=−2、b=3，aᵇ=(−2)³=−8。"],
 ["容斥＋概率","由 1 至 100 的整數中隨機抽一個，能被 3 或 5 整除的概率是多少？（以分數表示）",["47/100"],"能被 3 整除 33 個、被 5 整除 20 個、同時被 15 整除 6 個。容斥：33+20−6=47，概率 47/100。"],
-["循環小數","求 6.3̇7̇ − 2.0̇5̇ 的值，並以循環小數表示。",["4.32","4.3̇2̇"],"6.3̇7̇=6+37/99，2.0̇5̇=2+5/99，相減=4+32/99=4.3̇2̇。"],
+["循環小數","求 6.3̇7̇ − 2.0̇5̇ 的值，並以循環小數表示。（可用循環小數或分數表示；唔好寫成有限小數）",["4.3̇2̇","428/99"],"6.3̇7̇=6+37/99，2.0̇5̇=2+5/99，相減=4+32/99=428/99=4.3̇2̇。"],
 ["正因子和","求 2024 的正因子和。",["4320"],"2024=2³×11×23。因子和=(1+2+4+8)(1+11)(1+23)=15×12×24=4320。"],
 ["平行線＋等腰三角形","AB // CD，FG = FH，∠CEH = 40°（圖同模擬試題），求 ∠AGH。",["160","160°"],"平行線得 ∠GFH=180°−40°=140°；等腰 FG=FH，底角 ∠FGH=(180°−140°)÷2=20°；∠AGH=180°−20°=160°。"],
 ["韓信點兵","一個三位數除以 5 餘 2，除以 9 餘 4。這個三位數最小是多少？",["112"],"除以 9 餘 4：4、13、22…22 除以 5 餘 2，第一個解 22；之後加 LCM 45：22、67、112，三位數最小 112。"],
-["裂項相消","求 1/(1×2) + 1/(2×3) + … + 1/(19×20) 的值。",["19/20"],"每項拆做 1/k−1/(k+1)，中間全消，剩 1−1/20=19/20。"],
+["裂項相消","求 <span class=\"frac\"><span class=\"n\">1</span><span>1×2</span></span> + <span class=\"frac\"><span class=\"n\">1</span><span>2×3</span></span> + … + <span class=\"frac\"><span class=\"n\">1</span><span>19×20</span></span> 的值。",["19/20"],"每項拆做 <span class=\"frac\"><span class=\"n\">1</span><span>k</span></span> − <span class=\"frac\"><span class=\"n\">1</span><span>k+1</span></span>，中間全消，剩 1 − <span class=\"frac\"><span class=\"n\">1</span><span>20</span></span> = <span class=\"frac\"><span class=\"n\">19</span><span>20</span></span>。"],
 ["配方法","求 x² − 6x + 11 的最小值。",["2"],"配方：(x−3)²+2，平方 ≥0，最小值 2（x=3 時）。"],
 ["割補／海倫公式","三角形三邊長 10、10、12，求它的面積。",["48"],"s=(10+10+12)/2=16，面積=√[16×6×6×4]=√2304=48。"],
 ["時鐘追趕","7 時至 8 時之間，時針與分針第一次重疊是在 7 時幾分？（例如：38又2/11分）",["38又2/11分","38又2/11","7時38又2/11分"],"7 時正兩針相差 210°，分針每分鐘追 5.5°，210÷5.5=38又2/11 分，即 7 時 38又2/11 分。"],
 ["根的判別式","方程 x² − 4x + k = 0 有兩個不同的實根，求整數 k 的最大值。",["3"],"Δ=16−4k>0 → k<4，整數 k 最大係 3。"]
 ];
+
+/* handwriting board (same implementation as huaxiahbei year pages; GitHub static, lazy OCR) */
+const HW_KEY='qianghua-test-hw'; const HW_SLUG='qianghua'; const HW_LABEL='最強要強化掌握測試';
+let hwStore={}; try{hwStore=JSON.parse(localStorage.getItem(HW_KEY)||'{}');}catch(e){hwStore={};}
+const hwMem={}; let tessPromise=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(tessPromise)return tessPromise;
+  tessPromise=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=()=>window.Tesseract?res(window.Tesseract):rej(new Error('no Tesseract'));
+    sc.onerror=()=>{tessPromise=null;rej(new Error('cdn fail'));};
+    document.head.appendChild(sc);
+  });
+  return tessPromise;
+}
+function extractAnswer(text){
+  if(!text)return null;
+  const lines=String(text).split(/\n+/).map(l=>l.trim()).filter(l=>/\d/.test(l));
+  if(!lines.length)return null;
+  for(let i=lines.length-1;i>=0;i--){
+    let l=lines[i].replace(/O/g,'0').replace(/,/g,'.').replace(/\s+/g,'');
+    l=l.replace(/^.*?(?:答案|答)[:：]?/,'');
+    if(l.includes('='))l=l.split('=').pop();
+    const toks=l.match(/-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?[°%]?|√\d+(?:\.\d+)?/g);
+    if(toks&&toks.length)return toks[toks.length-1];
+  }
+  return null;
+}
+function hwHTML(p,mode){
+  const note = mode==='mock'
+    ? '寫完撳「認答案，填入答案欄」，會自動認最後答案填入上面答案欄；認錯咗可以手改答案欄，唔會被蓋返。交卷先一次過批改。步驟會保留，交卷後檢討可以對照；GitHub 版冇 AI 批步驟。'
+    : '寫完撳「提交答案」一次就得：會自動認最後答案、填入答案欄同批改；認錯咗可以手改答案欄再提交，唔會被蓋返。步驟會保留喺頁面，可以同解說對照；GitHub 版冇 AI 批步驟。';
+  const recBtn = mode==='mock' ? '<button type="button" class="hwRecBtn" id="'+p+'Recognize">🔍 認答案，填入答案欄</button>' : '';
+  return '<div class="modeBtns"><button type="button" id="'+p+'ModeType" class="on">⌨️ 打字答</button>'+
+   '<button type="button" id="'+p+'ModeHw">✍️ 手寫板</button></div>'+
+   '<div class="hwBoard" id="'+p+'Board">'+
+   '<div class="hwTools"><button type="button" id="'+p+'Pen" class="on">✏️ 畫筆</button>'+
+   '<button type="button" id="'+p+'Erase">🧽 擦膠</button>'+
+   '<button type="button" id="'+p+'Undo">↩️ 復原</button>'+
+   '<button type="button" id="'+p+'Clear">🗑️ 清除</button>'+
+   '<button type="button" class="hwSaveBtn" id="'+p+'SaveImg">💾 儲存手寫圖</button>'+recBtn+'</div>'+
+   '<div class="hwLabel">✍️ 手寫板（寫步驟，最後一行寫答案，例如：答：24）</div>'+
+   '<canvas class="hwSteps" id="'+p+'Steps" width="1000" height="600"></canvas>'+
+   '<div class="hwOcr" id="'+p+'OcrMsg"></div>'+
+   '<p class="hwNote">'+note+'</p></div>';
+}
+function hwSave(id){
+  const st=hwMem[id]; if(!st||!st.canvas)return;
+  try{
+    const u=st.canvas.toDataURL('image/png');
+    if(u.length<450000)hwStore[id]=u; else delete hwStore[id];
+    const str=JSON.stringify(hwStore);
+    if(str.length<1800000)localStorage.setItem(HW_KEY,str);
+  }catch(e){}
+}
+function hwBoardImage(id){
+  const st=hwMem[id]; if(!st||!st.canvas)return null;
+  if(!st.strokes.length&&!st.base)return null;
+  try{return st.canvas.toDataURL('image/png');}catch(e){return null;}
+}
+function initHw(p,id,inputId,onFill){
+  const board=document.getElementById(p+'Board');
+  const bType=document.getElementById(p+'ModeType'), bHw=document.getElementById(p+'ModeHw');
+  const canvas=document.getElementById(p+'Steps');
+  if(!hwMem[id])hwMem[id]={strokes:[],base:null,baseLoaded:false,dirty:true,lastOcr:null,ocrFailed:false};
+  const st=hwMem[id]; st.canvas=canvas;
+  const ctx=canvas.getContext('2d');
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    if(st.base)ctx.drawImage(st.base,0,0,canvas.width,canvas.height);
+    st.strokes.forEach(s=>{
+      ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';
+      ctx.strokeStyle='#122a56';ctx.lineWidth=s.w;ctx.beginPath();
+      s.pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);});
+      if(s.pts.length===1)ctx.lineTo(s.pts[0][0]+0.1,s.pts[0][1]+0.1);
+      ctx.stroke();
+    });
+    ctx.globalCompositeOperation='source-over';
+  }
+  st.redraw=redraw;
+  if(hwStore[id]&&!st.baseLoaded){
+    st.baseLoaded=true;
+    const img=new Image(); img.onload=()=>{st.base=img;redraw();}; img.src=hwStore[id];
+  } else redraw();
+  let drawing=false,cur=null,eraseMode=false;
+  function pos(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height];}
+  canvas.onpointerdown=e=>{e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(err){}drawing=true;
+    cur={erase:eraseMode,w:eraseMode?36:5,pts:[pos(e)]};st.strokes.push(cur);st.dirty=true;st.ocrFailed=false;redraw();};
+  canvas.onpointermove=e=>{if(!drawing||!cur)return;e.preventDefault();cur.pts.push(pos(e));redraw();};
+  const end=()=>{if(!drawing)return;drawing=false;cur=null;hwSave(id);};
+  canvas.onpointerup=end; canvas.onpointercancel=end;
+  const penBtn=document.getElementById(p+'Pen'), erBtn=document.getElementById(p+'Erase');
+  penBtn.onclick=()=>{eraseMode=false;penBtn.classList.add('on');erBtn.classList.remove('on');};
+  erBtn.onclick=()=>{eraseMode=true;erBtn.classList.add('on');penBtn.classList.remove('on');};
+  document.getElementById(p+'Undo').onclick=()=>{st.strokes.pop();st.dirty=true;st.ocrFailed=false;redraw();hwSave(id);};
+  document.getElementById(p+'Clear').onclick=()=>{st.strokes=[];st.base=null;st.dirty=true;st.ocrFailed=false;st.lastOcr=null;redraw();hwSave(id);};
+  bType.onclick=()=>{board.classList.remove('on');bType.classList.add('on');bHw.classList.remove('on');};
+  bHw.onclick=()=>{board.classList.add('on');bHw.classList.add('on');bType.classList.remove('on');loadTesseract().catch(()=>{});};
+  const qnum=(String(id).match(/\d+/)||[''])[0];
+  document.getElementById(p+'SaveImg').onclick=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">仲未寫嘢，唔使儲存。</span>';return;}
+    const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height+56;
+    const x=out.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);
+    x.fillStyle='#122a56';x.font='bold 30px sans-serif';
+    x.fillText(HW_LABEL+' 第'+qnum+'題 手寫步驟',24,38);
+    x.drawImage(canvas,0,56);
+    const fname=HW_SLUG+'-q'+String(qnum).padStart(2,'0')+'-handwriting.png';
+    const blob=await new Promise(r=>{if(out.toBlob)out.toBlob(r,'image/png');else r(null);});
+    if(blob&&navigator.share&&window.File){
+      try{const file=new File([blob],fname,{type:'image/png'});
+        if(!navigator.canShare||navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:fname});
+          msg.textContent='已開啟分享，可以儲存去相簿／檔案。';return;
+        }}catch(e){if(e&&e.name==='AbortError')return;}
+    }
+    const a=document.createElement('a');
+    a.href=blob?URL.createObjectURL(blob):out.toDataURL('image/png');
+    a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    if(blob)setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    msg.textContent='手寫圖已儲存：'+fname;
+  };
+  window['hwRecognize_'+p]=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">手寫板未寫嘢喎，寫咗答案先，或者打字入答案。</span>';return null;}
+    msg.textContent='認緊手寫答案…（第一次要載入認字程式，等一陣）';
+    try{
+      const T=await loadTesseract();
+      const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      x.drawImage(canvas,0,0);
+      const img=x.getImageData(0,0,c.width,c.height),d=img.data;
+      for(let i=0;i<d.length;i+=4){const g=(d[i]+d[i+1]+d[i+2])/3;const v=g<160?0:255;d[i]=d[i+1]=d[i+2]=v;}
+      x.putImageData(img,0,0);
+      const worker=await T.createWorker('eng');
+      await worker.setParameters({tessedit_char_whitelist:'0123456789-. /=√°%xX',tessedit_pageseg_mode:'6'});
+      const {data}=await worker.recognize(c);
+      await worker.terminate();
+      const ans=extractAnswer(data.text);
+      if(!ans){st.ocrFailed=true;msg.innerHTML='<span class="bad">認唔到答案喎，請打字入答案欄（最後一行寫大隻啲會易認啲）。</span>';
+        const inp=document.getElementById(inputId);inp.disabled=false;inp.readOnly=false;inp.focus();return null;}
+      st.lastOcr=ans;st.dirty=false;st.ocrFailed=false;
+      const inp2=document.getElementById(inputId);inp2.disabled=false;inp2.readOnly=false;inp2.value=ans;
+      inp2.dispatchEvent(new Event('input',{bubbles:true}));
+      msg.innerHTML='認到嘅答案：<strong>'+ans+'</strong>（認錯咗可以手改答案欄，唔會被蓋返）';
+      if(onFill)onFill();
+      return ans;
+    }catch(e){
+      st.ocrFailed=true;
+      msg.innerHTML='<span class="bad">認字程式載入唔到（可能冇網絡），手寫板照用，答案請打字填。</span>';
+      const inp3=document.getElementById(inputId);inp3.disabled=false;inp3.readOnly=false;inp3.focus();return null;
+    }
+  };
+  window['hwActive_'+p]=()=>board.classList.contains('on');
+  window['hwShouldOcr_'+p]=()=>{
+    if(!board.classList.contains('on'))return false;
+    const v=document.getElementById(inputId).value.trim();
+    if(v&&v!==st.lastOcr)return false;
+    if(st.ocrFailed&&v)return false;
+    if(!v)return true;
+    if(!st.dirty&&st.lastOcr!=null)return false;
+    return true;
+  };
+  const recBtn=document.getElementById(p+'Recognize');
+  if(recBtn)recBtn.onclick=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(window['hwShouldOcr_'+p]()){await window['hwRecognize_'+p]();}
+    else{
+      const v=document.getElementById(inputId).value.trim();
+      if(v&&v!==st.lastOcr)msg.textContent='答案欄已經手改咗（'+v+'），唔會再認字蓋返；交卷會用呢個答案。';
+      else if(st.lastOcr!=null)msg.innerHTML='認到嘅答案：<strong>'+st.lastOcr+'</strong>（手寫板冇改過，唔使再認）';
+      else msg.textContent='未有嘢認，寫咗答案先。';
+    }
+  };
+}
+
 const done={},wrong=new Set();
 function norm(s){return s.replace(/[\s　]/g,'').replace(/−/g,'-').replace(/（/g,'(').replace(/）/g,')').toLowerCase()}
 const quiz=document.getElementById('quiz');
@@ -55,19 +252,23 @@ Q.forEach((q,i)=>{
  const d=document.createElement('div');d.className='card';
  d.innerHTML=`<span class="tag">第 ${i+1} 題 · ${q[0]}</span><p>${q[1]}</p>
  <input id="in${i}" placeholder="填寫答案"><button onclick="check(${i})">提交答案</button>
+ ${hwHTML('qh'+(i+1),'instant')}
  <button class="alt" onclick="document.getElementById('sol${i}').style.display='block'">睇解說</button>
  <div id="msg${i}"></div><div class="sol" id="sol${i}">📖 ${q[3]}</div>`;
  quiz.appendChild(d);
+ initHw('qh'+(i+1),'qh'+(i+1),'in'+i);
 });
 function update(){
  const n=Object.values(done).filter(Boolean).length;
  document.getElementById('score').textContent=`已掌握：${n} / 12　錯題清單：${wrong.size?[...wrong].map(i=>'第'+(i+1)+'題').join('、'):'未有'}${n===12?'　🏆 全部掌握！':''}`;
 }
-function check(i){
- const v=norm(document.getElementById('in'+i).value);
+async function check(i){
+ let raw=document.getElementById('in'+i).value;
+ if(window['hwShouldOcr_qh'+(i+1)]&&window['hwShouldOcr_qh'+(i+1)]()){const a=await window['hwRecognize_qh'+(i+1)](); if(a==null)return; raw=a;}
+ const v=norm(raw);
  const ok=Q[i][2].some(a=>norm(a)===v);
  done[i]=ok; if(ok)wrong.delete(i); else wrong.add(i);
- document.getElementById('msg'+i).innerHTML=ok?'<p class="ok">✅ 答啱，呢招掌握！</p>':'<p class="bad">❌ 答錯，入錯題清單——睇解說後重做同類題，連續答啱兩次先算掌握。</p>';
+ document.getElementById('msg'+i).innerHTML=(document.getElementById('qh'+(i+1)+'OcrMsg').textContent.includes('認到')?'<p>'+document.getElementById('qh'+(i+1)+'OcrMsg').textContent+'</p>':'')+(ok?'<p class="ok">✅ 答啱，呢招掌握！</p>':'<p class="bad">❌ 答錯，入錯題清單——睇解說後重做同類題，連續答啱兩次先算掌握。</p>');
  if(ok)document.getElementById('sol'+i).style.display='block';
  update();
 }
