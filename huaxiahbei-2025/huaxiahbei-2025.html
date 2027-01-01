@@ -72,7 +72,7 @@ a{color:#0d9488;font-weight:700}
 <main>
 <section id="tab-watch" class="on">
 <div class="chips" id="watchChips"></div>
-<div class="card" id="pdfPanel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>原卷 PDF</b><button class="btn alt" id="pdfToggleBtn" onclick="pdfToggle()">收起試卷</button></div><iframe id="pdfFrame" src="paper.pdf" title="原卷 PDF" style="width:100%;height:55vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe><p class="small">手機上 PDF 可能要㩒入去先睇到。</p></div>
+<div class="card" id="pdfPanel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>原卷 PDF</b><button class="btn alt" id="pdfToggleBtn" onclick="pdfToggle()">📄 睇原卷 PDF</button></div><div id="pdfBody" style="display:none"></div></div>
 <div class="card" id="watchCard"></div>
 <p class="small">原卷 PDF：<a href="paper.pdf">paper.pdf</a> · 全卷完整版影片：<a href="videos/2025-combined.mp4">2025-combined.mp4</a></p>
 </section>
@@ -322,7 +322,17 @@ function figHTML(d,isQuiz){
 }
 /* watch */
 let curWatch=1;
-function pdfToggle(){const f=document.getElementById('pdfFrame'),b=document.getElementById('pdfToggleBtn');const hide=f.style.display!=='none';f.style.display=hide?'none':'';b.textContent=hide?'展開試卷 PDF':'收起試卷';}
+let pdfLoaded=false;
+async function pdfToggle(){const body=document.getElementById('pdfBody'),b=document.getElementById('pdfToggleBtn');
+ if(body.style.display!=='none'){body.style.display='none';b.textContent='📄 睇原卷 PDF';return;}
+ body.style.display='';b.textContent='收起試卷';
+ if(pdfLoaded)return; pdfLoaded=true;
+ body.innerHTML='<p class="small">載入緊原卷 PDF…</p>';
+ try{const r=await fetch('paper.pdf',{method:'HEAD'});
+  if(r.ok){body.innerHTML='<iframe title="原卷 PDF" src="paper.pdf" style="width:100%;height:55vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe><p class="small">手機上 PDF 可能要㩒入去先睇到。</p>';}
+  else{body.innerHTML='<p class="small">原卷 PDF 未上傳，暫時睇唔到原卷；逐題題目同解說照常喺下面。</p>';}
+ }catch(e){body.innerHTML='<p class="small">原卷 PDF 未上傳，暫時睇唔到原卷；逐題題目同解說照常喺下面。</p>';}
+}
 function renderWatch(n){
   curWatch=n; try{history.replaceState(null,'','#q'+n);}catch(e){} chips(document.getElementById('watchChips'),n,renderWatch);
   const d=DATA[n-1];
