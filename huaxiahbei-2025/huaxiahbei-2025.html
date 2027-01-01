@@ -478,17 +478,21 @@ function renderStats(){
     return '<tr><td>'+m+'</td><td>'+s.try+'</td><td>'+s.ok+'</td><td>'+(s.try?rate+'%':'—')+'</td><td>'+status+'</td></tr>';
   }).join('');
   const tests=store.selftests.length?store.selftests.map(t=>'<tr><td>'+t.when+'</td><td>'+t.marks+'/120</td><td>'+t.grade+'</td></tr>').join(''):'<tr><td colspan="3">未有全卷自測紀錄（做齊 20 題小測就會記錄；上面嘅即時估計唔使等做齊）</td></tr>';
-  /* 即時估計：以解說真題試答（real）最後結果為準，甲部5分／乙部7分；舊紀錄未分來源就用 perq.lastOk */
-  let estDone=0,estMarks=0,estFull=0,quizDone=0;
+  /* 即時估計：真題（real）同小測（quiz）分開兩個估計，甲部5分／乙部7分；舊紀錄未分來源就用 perq.lastOk 計真題 */
+  let estDone=0,estMarks=0,estFull=0,quizDone=0,quizMarks=0,quizFull=0;
   DATA.forEach(d=>{const q=store.perq[d.n];if(!q)return;const w=d.n<=10?5:7;
-    if(q.quiz&&q.quiz.att)quizDone++;
+    if(q.quiz&&q.quiz.att){quizDone++;quizFull+=w;if(q.quiz.lastOk)quizMarks+=w;}
     const r=q.real&&q.real.att?q.real:(q.att&&q.lastOk!==null&&!q.quiz?q:null);
     if(r){estDone++;estFull+=w;if(r.lastOk)estMarks+=w;}});
-  let estHTML;
-  if(!estDone){estHTML='<div class="card" style="background:#fef9c3;border-color:#f59e0b"><strong>📊 即時預估獲獎級別</strong><br>未開始做真題，暫時未有估計。去「解說真題」交答案，呢度即刻按真題成績推算，唔使做齊小測。</div>';}
-  else{const proj=Math.round(estMarks/estFull*120);
-    const grade=proj>=96?'一等':proj>=78?'二等':proj>=54?'三等':'未達三等估計線';
-    estHTML='<div class="card" style="background:#f0fdf4;border-color:#16a34a"><strong>📊 即時預估獲獎級別（估計，唔係官方）</strong><br>已做真題 '+estDone+'/20 題，現有分數 '+estMarks+'/'+estFull+'（按已答真題最後結果計，甲部每題 5 分、乙部每題 7 分）<br>推算全卷約 <strong>'+proj+'/120</strong> → 預估 <strong>'+grade+'</strong>'+(estDone<20?'（做得越多題，推算越準）':'')+(quizDone?'<br><span class="small">小測已做 '+quizDone+'/20 題（改數練習，只作參考，唔入呢個估計）</span>':'')+'</div>';}
+  const gradeOf=p=>p>=96?'一等':p>=78?'二等':p>=54?'三等':'未達三等估計線';
+  const estBox=(title,done,marks,full,emptyTxt)=>{
+    if(!done)return '<div style="flex:1 1 260px;border:2px solid #f59e0b;background:#fef9c3;border-radius:14px;padding:12px 14px"><strong>'+title+'</strong><br>'+emptyTxt+'</div>';
+    const proj=Math.round(marks/full*120);
+    return '<div style="flex:1 1 260px;border:2px solid #16a34a;background:#f0fdf4;border-radius:14px;padding:12px 14px"><strong>'+title+'</strong><br>已做 '+done+'/20 題，現有分數 '+marks+'/'+full+'（按最後結果計，甲部每題 5 分、乙部每題 7 分）<br>推算全卷約 <strong>'+proj+'/120</strong> → 預估 <strong>'+gradeOf(proj)+'</strong>'+(done<20?'<br><span class="small">做得越多題，推算越準</span>':'')+'</div>';};
+  const estHTML='<div class="card"><strong>📊 即時預估獲獎級別（估計，唔係官方）</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">'
+    +estBox('📄 真題估計',estDone,estMarks,estFull,'未開始做真題，暫時未有估計。去「解說真題」交答案，呢度即刻推算。')
+    +estBox('✏️ 小測估計',quizDone,quizMarks,quizFull,'未做小測，暫時未有估計。去「小測」做改數練習，呢度即刻推算。')
+    +'</div></div>';
   const qRows=DATA.map(d=>{const q=store.perq[d.n];const w=store.wrong[d.n];const mastered=(w&&w.mastered)||(q&&q.streak>=2);const st=mastered?'✅ 已掌握':q&&q.att?'練習中':'未開始';const last=q&&q.last?omathFmtDateTime(q.last).slice(5,16):'—';return '<tr><td>Q'+d.n+'</td><td>'+d.tech+'</td><td>'+d.main+'</td><td>'+(q?q.att:0)+'</td><td>'+(q?q.ok:0)+'</td><td>'+(q?(q.streak||0)+'/2':'—')+'</td><td>'+(q&&q.lastOk===true?'✅ 答啱':q&&q.lastOk===false?'❌ 答錯':'—')+'<br><span class="small">'+last+'</span></td><td>'+st+'</td></tr>';}).join('');
   document.getElementById('statsBox').innerHTML=
    '<h2>個人成績</h2>'+syncBannerHTML()+'<div class="modeBtns"><span style="font-weight:900;align-self:center">檢視方式：</span>'+
