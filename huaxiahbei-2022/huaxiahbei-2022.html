@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2022 香港華夏盃初一初賽 · 逐題解說</title>
+<style>
+*{box-sizing:border-box}:root{--navy:#0f2a52;--teal:#0d9488;--orange:#f97316;--yellow:#fef08a;--ink:#1e293b;--mut:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}body{margin:0;font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden}
+header{background:var(--navy);color:#fff;padding:18px 16px}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#93c5fd;font-size:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#fff;border-bottom:2px solid #e2e8f0;position:sticky;top:0;z-index:5}
+nav button{font-size:18px;font-weight:700;padding:10px 18px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+nav button.on{background:#f97316;border-color:#f97316;color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;-webkit-overflow-scrolling:touch}
+.chips button{flex:0 0 auto;font-size:16px;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
+.chips button.on{background:#f97316;color:#fff;border-color:#f97316}
+.card{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:18px;margin:14px 0}
+.tech{display:inline-block;background:#f97316;color:#fff;font-weight:800;padding:4px 14px;border-radius:999px;font-size:16px}
+.main-skill{display:inline-block;background:#fef08a;color:var(--navy);font-weight:700;padding:4px 12px;border-radius:999px;font-size:15px;margin-left:6px}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pillrow .main-skill{margin-left:0}
+.dw-badge{display:inline-block;background:#0d9488;color:#fff;font-weight:700;padding:4px 12px;border-radius:999px;font-size:15px}
+.dw-badge a{color:#fff;text-decoration:underline}
+.qbox{background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:16px;font-size:21px;margin:12px 0;overflow-x:auto}
+.qfig{margin:10px 0;text-align:center}
+.qfig img{max-width:min(520px,100%);height:auto;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px;cursor:zoom-in}
+.qfig img.big{max-width:100%;cursor:zoom-out}
+.qfig figcaption{font-size:14px;color:#64748b;margin-top:4px}
+.fignote{background:#fffbeb;border:2px dashed #f97316;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:16px}
+video{width:100%;border-radius:12px;background:#000}
+input[type=text]{font-size:20px;padding:10px 12px;border:2px solid #94a3b8;border-radius:10px;width:min(320px,100%)}
+.btn{font-size:18px;font-weight:700;padding:10px 20px;border-radius:10px;border:none;background:#0d9488;color:#fff;cursor:pointer;margin:6px 6px 6px 0}
+.btn.alt{background:var(--navy)}.btn.warn{background:#f97316}
+.feedback{font-weight:700;margin:10px 0;min-height:28px}.ok{color:#16a34a}.bad{color:#dc2626}
+.formula{background:#fef9c3;border:3px solid #f97316;border-radius:12px;padding:14px 18px;font-size:20px;margin:10px 0}
+mark{background:#fef08a;padding:0 3px;border-radius:3px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}
+.frac .num{border-bottom:2px solid currentColor;padding:0 4px;line-height:1.25}
+.frac .den{padding:0 4px;line-height:1.25}
+.math{font-family:Georgia,"Times New Roman",serif}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #cbd5e1;padding:9px;text-align:left}
+th{background:#e2e8f0}
+.small{font-size:15px;color:#64748b}.steps{background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:14px;margin:10px 0;display:none}
+a{color:#0d9488;font-weight:700}
+.modeBtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modeBtns button{font-size:17px;font-weight:700;padding:9px 18px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+.modeBtns button.on{background:#f97316;border-color:#f97316;color:#fff}
+.hwBoard{display:none;background:#fff;border:2px solid #93c5fd;border-radius:12px;padding:12px;margin:10px 0}
+.hwBoard.on{display:block}
+.hwBoard canvas{display:block;width:100%;background:#fff;border:2px solid #94a3b8;border-radius:10px;touch-action:none;cursor:crosshair}
+.hwSteps{aspect-ratio:5/3}
+.hwAns{aspect-ratio:10/3;border-color:#f97316!important;background:#fffbeb!important}
+.hwTools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hwTools button{font-size:16px;font-weight:700;padding:8px 16px;border:2px solid #0d9488;border-radius:999px;background:#fff;color:#0d9488;cursor:pointer}
+.hwTools button.on{background:#0d9488;color:#fff}
+.hwLabel{font-weight:800;margin:10px 0 4px}
+.hwNote{font-size:14px;color:#64748b;margin:8px 0 0}
+.hwOcr{font-weight:700;margin:8px 0;min-height:24px}
+@media(max-width:560px){body{font-size:17px}header h1{font-size:22px}.qbox{font-size:19px}nav button{padding:9px 13px;font-size:16px}.hwTools button{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header><p style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px"><a href="../huaxiahbei.html" style="display:inline-block;padding:8px 16px;border-radius:999px;border:2px solid #fff;color:#fff;font-weight:900;font-size:16px;text-decoration:none">← 華夏盃主頁</a><a href="../index.html" style="display:inline-block;padding:8px 16px;border-radius:999px;border:2px solid #fff;color:#fff;font-weight:900;font-size:16px;text-decoration:none">🏠 omath 主頁</a></p><h1>2022 香港華夏盃 · 初一初賽</h1><p>甲部第 1–10 題（每題 5 分）· 乙部第 11–20 題（每題 7 分）· 全卷 120 分 · 廣東話逐題解說</p></header>
+<nav>
+<button data-tab="watch" class="on">解說真題</button>
+<button data-tab="skills">技巧重點</button>
+<button data-tab="quiz">小測</button>
+<button data-tab="wrong">錯題本</button>
+<button data-tab="stats">個人成績</button>
+<button data-tab="paper">📄 原卷PDF</button>
+</nav>
+<main>
+<section id="tab-watch" class="on">
+<div class="chips" id="watchChips"></div>
+<div class="card" id="watchCard"></div>
+<p class="small">影片製作中，逐題影片將放喺 videos/2022-qNN.mp4。</p>
+</section>
+<section id="tab-skills"><div id="skillCards"></div></section>
+<section id="tab-quiz">
+<div class="chips" id="quizChips"></div>
+<div class="card" id="quizCard"></div>
+<p class="small">小測係同技巧、改咗數字嘅練習題，唔係真題原題。答錯自動入錯題本；同一題型連續答啱兩次先算掌握。做齊 20 題會記錄一次自測成績（/120）。</p>
+</section>
+<section id="tab-wrong"><div id="wrongList"></div></section>
+<section id="tab-stats"><div id="statsBox"></div></section>
+<section id="tab-paper">
+<div class="card">
+<p style="margin:0 0 10px"><strong>2022 香港華夏盃初一初賽 · 原卷 PDF</strong>　<a href="paper.pdf" target="_blank" rel="noopener">新視窗開啟 ↗</a></p>
+<div id="paperBox"><p class="small">載入緊原卷…</p></div>
+<p class="small">手機上 PDF 可能要㩒「新視窗開啟」先睇得清楚。</p>
+</div>
+</section>
+</main>
+<footer style="color:var(--mut);font-size:14px;text-align:center;padding:20px"><a href="../huaxiahbei.html">華夏盃主頁</a> · <a href="../index.html">omath 主頁</a></footer>
+<script>
+const YEAR=2022;
+const DATA=[{"n": 1, "sec": "甲部", "tech": "一元一次方程", "main": "方程消元", "qhtml": "已知 <span class=\"math\">x</span> 為實數，且 <span class=\"math\">20(x−22)=8(x−1)</span>，求 <span class=\"math\">x</span> 的值。", "answer": "36", "formulas": ["展開：<span class=\"math\">20x−440=8x−8</span>", "移項：<span class=\"math\">12x=432</span>", "<mark><span class=\"math\">x=36</span></mark>"], "tip": "括號外面個數要乘晒入面每一項", "video": "videos/2022-q01.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 1, "main": "方程消元", "tech": "一元一次方程", "q": "已知 x 為實數，且 15(x−10)=5(x+2)，求 x 的值。", "ans": "16", "num": 16.0, "steps": "15x−150=5x+10，10x=160，x=16。", "hint": "先展開，再移項。", "placeholder": "例如：123", "genjs": "var a=R(12,20),b=R(3,8),c=R(5,15),d=R(1,9);var x=(a*c+b*d)/(a-b);if(x!==Math.round(x))x=16,a=15,b=5,c=10,d=2;return {q:'已知 x 為實數，且 '+a+'(x−'+c+')='+b+'(x+'+d+')，求 x 的值。',ans:''+x,num:x,steps:'展開移項：'+(a-b)+'x='+(a*c+b*d)+'，x='+x+'。',hint:'先展開，再移項。'};"}}, {"n": 2, "sec": "甲部", "tech": "展開式係數", "main": "代數變形", "qhtml": "若 <span class=\"math\">(5x−1)(3x<sup>3</sup>−x<sup>2</sup>+2)</span> 的展開式中 <span class=\"math\">x<sup>3</sup></span> 項的係數是 <span class=\"math\">k</span>，求 <span class=\"math\">k</span> 的值。", "answer": "-8", "formulas": ["<span class=\"math\">x<sup>3</sup></span> 嚟自 <span class=\"math\">5x×(−x<sup>2</sup>)=−5x<sup>3</sup></span> 同 <span class=\"math\">(−1)×3x<sup>3</sup>=−3x<sup>3</sup></span>", "<mark><span class=\"math\">k=−5−3=−8</span></mark>"], "tip": "唔使全展開，淨搵乘出 x³ 嘅配對", "video": "videos/2022-q02.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 2, "main": "代數變形", "tech": "展開式係數", "q": "若 (4x−1)(2x³−x²+3) 的展開式中 x³ 項的係數是 k，求 k 的值。", "ans": "-6", "num": -6.0, "steps": "x³ 嚟自 4x×(−x²)=−4x³ 同 (−1)×2x³=−2x³，k=−6。", "hint": "淨搵乘出 x³ 嘅配對。", "placeholder": "例如：123", "genjs": "var a=R(3,7),b=R(2,5);var k=-a-b;return {q:'若 ('+a+'x−1)('+b+'x³−x²+3) 的展開式中 x³ 項的係數是 k，求 k 的值。',ans:''+k,num:k,steps:'x³ 嚟自 '+a+'x×(−x²) 同 (−1)×'+b+'x³，k=−'+a+'−'+b+'='+k+'。',hint:'淨搵乘出 x³ 嘅配對。'};"}}, {"n": 3, "sec": "甲部", "tech": "等差數列求和", "main": "數列規律", "qhtml": "求 <span class=\"math\">2022+2000+1978+1956+…+1780+1758</span> 的值。", "answer": "24570", "formulas": ["每項差 <span class=\"math\">22</span>，項數 <span class=\"math\">(2022−1758)÷22+1=13</span>", "和 <span class=\"math\">=(2022+1758)×13÷2=24570</span>"], "tip": "項數要 +1，唔好漏", "video": "videos/2022-q03.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 3, "main": "數列規律", "tech": "等差數列求和", "q": "求 100+94+88+…+52+46 的值。", "ans": "730", "num": 730.0, "steps": "差 6，項數=(100−46)÷6+1=10，和=(100+46)×10÷2=730。", "hint": "先計項數。", "placeholder": "例如：123", "genjs": "var a=R(80,120),d=R(3,9),n=R(8,14),last=a-d*(n-1),s=(a+last)*n/2;return {q:'求 '+a+'+'+(a-d)+'+'+(a-2*d)+'+…+'+(last+d)+'+'+last+' 的值。',ans:''+s,num:s,steps:'差 '+d+'，項數='+n+'，和=('+a+'+'+last+')×'+n+'÷2='+s+'。',hint:'先計項數。'};"}}, {"n": 4, "sec": "甲部", "tech": "周角（同頂角）", "main": "幾何", "qhtml": "參考附圖，求 <span class=\"math\">x</span> 的值。", "answer": "10", "formulas": ["一點周圍 <span class=\"math\">x°+2x°+…+8x°=360°</span>", "<span class=\"math\">36x=360</span>，<mark><span class=\"math\">x=10</span></mark>"], "tip": "周角係 360°，唔係 180°", "video": "videos/2022-q04.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "data:image/webp;base64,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", "figNote": "原卷附圖（裁自原卷 PDF）", "quizFig": false, "quiz": {"n": 4, "main": "幾何", "tech": "周角（同頂角）", "q": "一點周圍的角依次是 x°、2x°、3x°、4x°、5x°、6x°、7x°、8x°，求 x 的值。", "ans": "10", "num": 10.0, "steps": "總和 36x°=360°，x=10。", "hint": "周角 360°。", "placeholder": "例如：123"}}, {"n": 5, "sec": "甲部", "tech": "餘數運算", "main": "數論", "qhtml": "求 <span class=\"math\">2021+2022×2023−2024</span> 的值被 <span class=\"math\">17</span> 除時的餘數。", "answer": "14", "formulas": ["各數除 <span class=\"math\">17</span> 餘數：<span class=\"math\">15、16、0、1</span>", "<span class=\"math\">15+16×0−1=14</span>"], "tip": "先換餘數再計，唔使計大數", "video": "videos/2022-q05.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 5, "main": "數論", "tech": "餘數運算", "q": "求 100+101×102−103 的值被 9 除時的餘數。", "ans": "3", "num": 3, "steps": "各數除9餘數1、2、3、4：1+2×3−4=3。", "hint": "先換餘數。", "placeholder": "例如：123"}}, {"n": 6, "sec": "甲部", "tech": "分類計數（組合）", "main": "計數概率", "qhtml": "參考附圖，圓形鏢靶分為四部分，分數分別是 <span class=\"math\">−8、−2、+4、+10</span>。小華擲三支飛鏢且均擲中鏢靶。若所得分數剛好是 <span class=\"math\">0</span> 分，在不考慮中靶次序下各部分的中鏢數目有多少種組合？", "answer": "3", "formulas": ["組合：<span class=\"math\">(−8,−2,+10)</span>、<span class=\"math\">(−8,+4,+4)</span>、<span class=\"math\">(−2,−2,+4)</span>", "共 <mark>3 種</mark>"], "tip": "逐個試最大分嗰支，唔好漏重複分數組合", "video": "videos/2022-q06.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "data:image/webp;base64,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", "figNote": "原卷附圖（裁自原卷 PDF）", "quizFig": false, "quiz": {"n": 6, "main": "計數概率", "tech": "分類計數（組合）", "q": "鏢靶四部分分數是 −6、−1、+3、+8。擲三支均中靶，總分剛好 0 分，不考慮次序有多少種組合？", "ans": "1", "num": 1, "steps": "只有 (−6,+3,+3)=0 一種。", "hint": "逐個試。", "placeholder": "例如：123"}}, {"n": 7, "sec": "甲部", "tech": "排隊邏輯推理", "main": "邏輯推理", "qhtml": "小華、小夏、小貝和小奧四人在排隊。已知：（1）小華的前面有 14 人；（2）小華和小貝之間有 10 人；（3）小夏和小奧之間有 22 人；（4）小奧的後面有 8 人。若小夏的位置比小貝的位置較前，那麼最多有多少人在排隊？", "answer": "56", "formulas": ["次序：<span class=\"math\">14人、華、9人、夏、貝、21人、奧、8人</span>（示意）", "<span class=\"math\">14+1+9+1+1+21+1+8=56</span>"], "tip": "「之間有 n 人」唔包兩端嗰兩個人", "video": "videos/2022-q07.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 7, "main": "邏輯推理", "tech": "排隊邏輯推理", "q": "四人排隊：小華前面有 10 人；小華和小貝之間有 6 人；小夏和小奧之間有 15 人；小奧後面有 5 人。小夏比小貝較前，最多有多少人在排隊？", "ans": "38", "num": 38, "steps": "次序：10人、華、5人、夏、貝、14人、奧、5人，總數=10+1+5+1+1+14+1+5=38。", "hint": "畫次序圖。", "placeholder": "例如：123"}}, {"n": 8, "sec": "甲部", "tech": "折扣與利潤", "main": "方程消元", "qhtml": "某件商品按成本價的百分之五十為利潤定價。後來為了促銷，分別進行了兩次割價，最後售價為 99 元。若兩次割價分別是八折和五五折，那麼這件商品的成本是多少元？", "answer": "150", "formulas": ["設成本 <span class=\"math\">c</span>：<span class=\"math\">c×1.5×0.8×0.55=99</span>", "<span class=\"math\">c=99÷0.66=150</span> 元"], "tip": "官方答案欄寫 15 係筆誤，解析計到 150", "video": "videos/2022-q08.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 8, "main": "方程消元", "tech": "折扣與利潤", "q": "某件商品按成本價的百分之五十為利潤定價，兩次割價分別是八折和五折，最後售價 90 元。成本是多少元？", "ans": "150", "num": 150.0, "steps": "c×1.5×0.8×0.5=90，0.6c=90，c=150。", "hint": "定價=成本×1.5。", "placeholder": "例如：123"}}, {"n": 9, "sec": "甲部", "tech": "不等式＋定義域", "main": "代數變形", "qhtml": "已知 <span class=\"math\">x</span> 為正整數，且 <span class=\"math\">2x+19−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">x−3</span></span> ≥ 3x+5−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">x−3</span></span></span>，求 <span class=\"math\">x</span> 的可能值之和。", "answer": "102", "formulas": ["兩邊同減 <span class=\"math\"><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">x−3</span></span></span>，但要 <span class=\"math\">x≠3</span>", "<span class=\"math\">2x+19≥3x+5</span>，<span class=\"math\">x≤14</span>", "正整數 <span class=\"math\">1…14</span> 除 <span class=\"math\">3</span>，和 <span class=\"math\">=105−3=102</span>"], "tip": "分母唔可以係 0，x=3 要剔走", "video": "videos/2022-q09.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 9, "main": "代數變形", "tech": "不等式＋定義域", "q": "已知 x 為正整數，且 3x+20−1/(x−2) ≥ 4x+8−1/(x−2)，求 x 的可能值之和。", "ans": "76", "num": 76.0, "steps": "化簡 x≤12，x≠2，和=(1+…+12)−2=78−2=76。", "hint": "記得剔走分母為零。", "placeholder": "例如：123"}}, {"n": 10, "sec": "甲部", "tech": "絕對值定義", "main": "絕對值", "qhtml": "設 <span class=\"math\">n</span> 為實數，定義 <span class=\"math\">|n|=n（n≥0）</span>、<span class=\"math\">|n|=−n（n<0）</span>。已知 <span class=\"math\">x</span> 為正實數，且 <span class=\"math\">|8x−1|+22=20</span>，求 <span class=\"math\">x</span> 的可能值數目。", "answer": "0", "formulas": ["<span class=\"math\">|8x−1|=−2</span>，絕對值唔可以係負數", "可能值數目 <mark>0</mark>"], "tip": "見到絕對值等於負數，即刻知無解", "video": "videos/2022-q10.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 10, "main": "絕對值", "tech": "絕對值定義", "q": "已知 x 為正實數，且 |5x−2|+10=7，求 x 的可能值數目。", "ans": "0", "num": 0.0, "steps": "|5x−2|=−3 不可能，0 個。", "hint": "絕對值唔可以係負數。", "placeholder": "例如：123"}}, {"n": 11, "sec": "乙部", "tech": "裂項相消（等距分母）", "main": "分數分解", "qhtml": "求 <span class=\"math\"><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">1×4</span></span>+<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4×7</span></span>+<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">7×10</span></span>+…+<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">97×100</span></span></span> 的值。", "answer": "99/100", "formulas": ["<span class=\"math\"><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">k(k+3)</span></span>=<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k</span></span>−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">k+3</span></span></span>", "相消淨返 <span class=\"math\">1−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">100</span></span>=<span class=\"frac\"><span class=\"num\">99</span><span class=\"den\">100</span></span></span>"], "tip": "分子 3 啱啱係分母兩數之差", "video": "videos/2022-q11.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年：<a href=\"../huaxiahbei-2025/huaxiahbei-2025.html#q20\">華夏盃 2025 Q20（裂項相消）</a></p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年：<a href=\"../dawanbei-2023/dawanbei-2023.html#q1\">大灣盃 2023 Q1（裂項相消）</a></p><p>2022年：<a href=\"../dawanbei-2022/dawanbei-2022.html#q9\">大灣盃 2022 Q9（裂項）</a></p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 11, "main": "分數分解", "tech": "裂項相消（等距分母）", "q": "求 2/(1×3)+2/(3×5)+2/(5×7)+…+2/(97×99) 的值。", "ans": "98/99", "num": 0.98989898989899, "steps": "每項=1/k−1/(k+2)，相消=1−1/99=98/99。", "hint": "裂項頭減尾。", "placeholder": "例如：123"}}, {"n": 12, "sec": "乙部", "tech": "數字和與倍數計數", "main": "數論", "qhtml": "若一個正整數的數字和是 3 的倍數，且個位是奇數，我們稱之為「好數」。求小於 2022 的「好數」數目。", "answer": "337", "formulas": ["數字和係 <span class=\"math\">3</span> 倍數 ⇔ 個數本身係 <span class=\"math\">3</span> 倍數", "小於 <span class=\"math\">2022</span> 嘅 <span class=\"math\">3</span> 倍數有 <span class=\"math\">673</span> 個，奇倍數佔一半多一個：<span class=\"math\">337</span>"], "tip": "將「好數」翻譯做 3 嘅奇倍數", "video": "videos/2022-q12.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 12, "main": "數論", "tech": "數字和與倍數計數", "q": "「好數」定義同原題。求小於 1000 的「好數」數目。", "ans": "167", "num": 167.0, "steps": "3 的倍數小於1000有333個，奇倍數：3,9,…,999 共167個。", "hint": "翻譯做3的奇倍數。", "placeholder": "例如：123"}}, {"n": 13, "sec": "乙部", "tech": "整體相減消元", "main": "方程消元", "qhtml": "已知 <span class=\"math\">x</span> 和 <span class=\"math\">y</span> 皆為實數，且 <span class=\"math\">x+9y=25</span> 及 <span class=\"math\">y−3x=13</span>，求 <span class=\"math\">x+2y</span> 的值。", "answer": "3", "formulas": ["兩式相減：<span class=\"math\">(x+9y)−(y−3x)=25−13</span>", "<span class=\"math\">4x+8y=12</span>，<span class=\"math\">x+2y=3</span>"], "tip": "唔使逐個解 x、y，整體相減", "video": "videos/2022-q13.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年：<a href=\"../huaxiahbei-2025/huaxiahbei-2025.html#q14\">華夏盃 2025 Q14（整體相加消元）</a></p><p>2024年：<a href=\"../huaxiahbei-2024/huaxiahbei-2024.html#q8\">華夏盃 2024 Q8（整體相減消元）</a></p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 13, "main": "方程消元", "tech": "整體相減消元", "q": "已知 x+7y=20 及 y−2x=10，求 x+2y 的值。", "ans": "10/3", "num": 3.3333333333333335, "steps": "兩式相減：(x+7y)−(y−2x)=3x+6y=10，x+2y=10/3。", "hint": "整體相減。", "placeholder": "例如：123"}}, {"n": 14, "sec": "乙部", "tech": "追趕問題（相對速度）", "main": "方程消元", "qhtml": "小華、小夏和小貝從同一地點同時出發，追趕前方遠處的自行車。他們分別花了 2 分鐘、3 分鐘和 5 分鐘追上自行車。假設期間三人和自行車的速率保持不變，若小華和小夏的速率分別是每小時 18 公里和 15 公里，那麼小貝的速率是每小時多少公里？", "answer": "12.6", "formulas": ["小華 <span class=\"math\">300</span> 米/分，小夏 <span class=\"math\">250</span> 米/分", "自行車速度 <span class=\"math\">(250×3−300×2)÷(3−2)=150</span> 米/分", "小貝追上時行 <span class=\"math\">1050</span> 米，<span class=\"math\">1050÷5=210</span> 米/分 <span class=\"math\">=12.6</span> 公里/時"], "tip": "先用頭兩個人計自行車速度", "video": "videos/2022-q14.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年：<a href=\"../huaxiahbei-2024/huaxiahbei-2024.html#q15\">華夏盃 2024 Q15（追趕問題）</a></p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 14, "main": "方程消元", "tech": "追趕問題（相對速度）", "q": "三人追趕自行車，分別花 2、4、6 分鐘追上。頭兩人速率每小時 24 公里和 18 公里，第三人速率是多少？", "ans": "20", "num": 20, "steps": "頭兩人400、300米/分。自行車=(300×4−400×2)÷2=200米/分。第三人行程=200×6+400×2=2000米，2000÷6米/分=20公里/時。", "hint": "先計自行車速度。", "placeholder": "例如：123"}}, {"n": 15, "sec": "乙部", "tech": "平行線＋五邊形內角和", "main": "幾何", "qhtml": "參考附圖，若圖中標示角 <span class=\"math\">∠A=a°、∠B=b°、∠C=c°、∠D=d°</span> 和 <span class=\"math\">∠E=e°</span>，且 <span class=\"math\">a+b−c−d−e=x</span>，求 <span class=\"math\">x</span> 的值。", "answer": "-180", "formulas": ["延長 <span class=\"math\">AB</span> 交 <span class=\"math\">E</span> 點直線於 <span class=\"math\">F</span>，成五邊形 <span class=\"math\">CDEFB</span>", "<span class=\"math\">(180−a)+(180−b)+c+d+e=540</span>", "<mark><span class=\"math\">x=a+b−c−d−e=−180</span></mark>"], "tip": "五邊形內角和 540°", "video": "videos/2022-q15.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "data:image/webp;base64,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", "figNote": "原卷附圖（裁自原卷 PDF）", "quizFig": false, "quiz": {"n": 15, "main": "幾何", "tech": "平行線＋五邊形內角和", "q": "同原題圖，∠A=a°、∠B=b°、∠C=c°、∠D=d°、∠E=e°，求 c+d+e−a−b 的值。", "ans": "180", "num": 180.0, "steps": "由原題 a+b−c−d−e=−180，相反數=180。", "hint": "五邊形內角和540°。", "placeholder": "例如：123"}}, {"n": 16, "sec": "乙部", "tech": "矩形對角線最小值", "main": "幾何", "qhtml": "已知一矩形的面積是 <span class=\"math\">450</span> 平方厘米，求它的對角線長度的最小可能值。", "answer": "30", "formulas": ["設邊 <span class=\"math\">p、q</span>，<span class=\"math\">pq=450</span>，對角線 <span class=\"math\">√(p²+q²)</span>", "<span class=\"math\">p²+q²≥2pq=900</span>，最小 <span class=\"math\">√900=30</span> 厘米"], "tip": "正方形嗰陣對角線最短", "video": "videos/2022-q16.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 16, "main": "幾何", "tech": "矩形對角線最小值", "q": "一矩形面積是 200 平方厘米，對角線長度的最小可能值是多少？", "ans": "20", "num": 20.0, "steps": "p²+q²≥2pq=400，最小對角線=20。", "hint": "正方形最短。", "placeholder": "例如：123"}}, {"n": 17, "sec": "乙部", "tech": "韓信點兵（餘數）", "main": "數論", "qhtml": "已知 <span class=\"math\">N</span> 為四位數，且 <span class=\"math\">N</span> 被 <span class=\"math\">17</span> 和 <span class=\"math\">18</span> 除的餘數分別是 <span class=\"math\">5</span> 和 <span class=\"math\">7</span>，求 <span class=\"math\">N</span> 的最大可能值。", "answer": "9763", "formulas": ["週期 <span class=\"math\">17×18=306</span>，合條件最細 <span class=\"math\">277</span>", "最大四位 <span class=\"math\">306×31+277=9763</span>"], "tip": "先搵最細合條件數，再加週期", "video": "videos/2022-q17.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年：<a href=\"../huaxiahbei-2025/huaxiahbei-2025.html#q17\">華夏盃 2025 Q17（韓信點兵）</a></p><p>2024年：<a href=\"../huaxiahbei-2024/huaxiahbei-2024.html#q18\">華夏盃 2024 Q18（中國剩餘）</a></p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 17, "main": "數論", "tech": "韓信點兵（餘數）", "q": "N 為四位數，被 11 和 13 除的餘數分別是 3 和 5，求 N 的最大可能值。", "ans": "9859", "num": 9859, "steps": "週期143，合條件最細135，最大=135+143×68=9859。", "hint": "先搵最細，再加週期。", "placeholder": "例如：123"}}, {"n": 18, "sec": "乙部", "tech": "不定方程枚舉", "main": "數論", "qhtml": "已知 <span class=\"math\">x</span> 和 <span class=\"math\">y</span> 皆為非負整數，且 <span class=\"math\">4x+9y=108</span>，求 <span class=\"math\">x+y</span> 的可能值之和。", "answer": "78", "formulas": ["<span class=\"math\">(x,y)=(0,12),(9,8),(18,4),(27,0)</span>", "<span class=\"math\">x+y=12,17,22,27</span>，和 <span class=\"math\">=78</span>"], "tip": "y 要係 4 嘅倍數，逐個試", "video": "videos/2022-q18.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 18, "main": "數論", "tech": "不定方程枚舉", "q": "x、y 非負整數，3x+5y=60，求 x+y 的可能值之和。", "ans": "80", "num": 80, "steps": "(x,y)=(0,12),(5,9),(10,6),(15,3),(20,0)，x+y=12,14,16,18,20，和=80。", "hint": "逐個試倍數。", "placeholder": "例如：123"}}, {"n": 19, "sec": "乙部", "tech": "定義運算＋等差求和", "main": "數列規律", "qhtml": "設 <span class=\"math\">a、b</span> 為正整數且 <span class=\"math\">a≤b</span>。定義 <span class=\"math\">a⊕b=a+(a+1)+…+b</span>，求 <span class=\"math\">(1⊕8)⊕(20⊕22)</span> 的值。", "answer": "1386", "formulas": ["<span class=\"math\">1⊕8=36</span>，<span class=\"math\">20⊕22=63</span>", "<span class=\"math\">36⊕63=36+37+…+63=1386</span>"], "tip": "由入面計起，唔好跳步", "video": "videos/2022-q19.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年（華夏盃）冇相同題型出現</p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "", "figNote": "", "quizFig": false, "quiz": {"n": 19, "main": "數列規律", "tech": "定義運算＋等差求和", "q": "定義 a⊕b=a+(a+1)+…+b，求 (1⊕5)⊕(10⊕12) 的值。", "ans": "456", "num": 456, "steps": "1⊕5=15，10⊕12=33，15⊕33=(15+33)×19÷2=456。", "hint": "由入面計起。", "placeholder": "例如：123"}}, {"n": 20, "sec": "乙部", "tech": "立體規律＋表面積", "main": "幾何", "qhtml": "參考附圖，圖一是一個單位正方體（棱長 1 厘米），圖二由四個單位正方體組成，圖三由十個單位正方體組成，如此類推，圖十的表面積是多少平方厘米？", "answer": "330", "formulas": ["圖 <span class=\"math\">n</span> 每個方向投影 <span class=\"math\">=1+2+…+n</span> 個面", "圖十表面積 <span class=\"math\">=6×(1+2+…+10)=6×55=330</span> 平方厘米"], "tip": "六個方向投影一樣，乘 6", "video": "videos/2022-q20.mp4", "jiqiao": "", "jiqiaoName": "", "ref": "../jiqiao-all.html", "refLabel": "技巧參考：終極技巧大匯合（通用概念）", "badge": "", "same": "<div class=\"card\" style=\"background:#f0fdf4;border-color:#86efac\"><strong>🔁 同類題型出處</strong><p>2025年（華夏盃）冇相同題型出現</p><p>2024年：<a href=\"../huaxiahbei-2024/huaxiahbei-2024.html#q14\">華夏盃 2024 Q14（立體規律＋三視圖）</a></p><p>2023年（大灣盃）冇相同題型出現</p><p>2022年（大灣盃）冇相同題型出現</p><p>2021年（大灣盃）冇相同題型出現</p></div>", "fig": "data:image/webp;base64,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", "figNote": "原卷附圖（裁自原卷 PDF）", "quizFig": false, "quiz": {"n": 20, "main": "幾何", "tech": "立體規律＋表面積", "q": "同原題堆法，圖五的表面積是多少平方厘米？", "ans": "90", "num": 90.0, "steps": "6×(1+2+3+4+5)=6×15=90。", "hint": "六方向投影乘6。", "placeholder": "例如：123"}}];
+const KEY='huaxiahbei'+YEAR+'-v1';
+let store; try{store=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){store={};}
+store.wrong=store.wrong||{}; store.main=store.main||{}; store.selftests=store.selftests||[]; store.session=store.session||{}; store.perq=store.perq||{};
+/* migrate old wrong-only records so attempted questions don't show 未開始 */
+Object.keys(store.wrong).forEach(n=>{ if(!store.perq[n]){const w=store.wrong[n]; store.perq[n]={att:Math.max(1,w.streak||0),ok:w.streak||0,streak:w.streak||0,lastOk:w.mastered?true:null,last:null};} });
+function save(){localStorage.setItem(KEY,JSON.stringify(store)); if(typeof omathSyncSchedule==='function')omathSyncSchedule();}
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+function fr(n,d){const g=gcd(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d;}return d===1?''+n:n+'/'+d;}
+function stack(s){
+  s=String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  s=s.replace(/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/g,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+  s=s.replace(/\^(-?\d+)/g,'<sup>$1</sup>').replace(/√/g,'√');
+  return s;
+}
+function parseNum(s){
+  if(s==null)return null; s=String(s).trim().replace(/°/g,'').replace(/，/g,',').replace(/\s+/g,'');
+  if(!s)return null;
+  let m=s.match(/^(-?\d+)(?:又| )(\d+)\/(\d+)$/); if(m)return (+m[1])+(m[1].startsWith('-')?-1:1)*(+m[2])/(+m[3]);
+  m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if(m)return (+m[1])/(+m[2]);
+  m=s.match(/^x=(-?[\d.\/]+)$/i); if(m)return parseNum(m[1]);
+  const v=Number(s); return isNaN(v)?null:v;
+}
+function checkAnswer(input,item){
+  const raw=String(input||'').trim(); if(!raw)return false;
+  if(item.num!=null){const v=parseNum(raw);return v!=null&&Math.abs(v-item.num)<1e-9;}
+  const norm=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/−/g,'-');
+  return norm(raw)===norm(item.ans);
+}
+function record(main,correct){
+  if(!store.main[main])store.main[main]={try:0,ok:0};
+  store.main[main].try++; if(correct)store.main[main].ok++;
+}
+function wrongUpdate(n,correct){
+  const w=store.wrong[n]||{streak:0,mastered:false};
+  if(correct){w.streak++; if(w.streak>=2)w.mastered=true;}
+  else{w.streak=0; w.mastered=false;}
+  store.wrong[n]=w;
+}
+function recordAnswer(n,main,correct,src){
+  record(main,correct); wrongUpdate(n,correct);
+  const q=store.perq[n]||{att:0,ok:0,streak:0,lastOk:null,last:null};
+  q.att++; if(correct){q.ok++; q.streak++;}else q.streak=0;
+  q.lastOk=!!correct; q.last=new Date().toISOString();
+  const key=(src==='quiz')?'quiz':'real';
+  const s=q[key]||{att:0,ok:0,lastOk:null,last:null};
+  s.att++; if(correct)s.ok++; s.lastOk=!!correct; s.last=q.last; q[key]=s;
+  store.perq[n]=q; save();
+}
+/* tabs */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='tab-'+b.dataset.tab));
+  if(b.dataset.tab==='wrong')renderWrong();
+  if(b.dataset.tab==='stats')renderStats();
+  if(b.dataset.tab==='paper')loadPaper();
+});
+/* 原卷 PDF tab: lazy-load only on first open; HEAD check so a missing paper.pdf shows a friendly note, not GitHub 404 */
+let paperLoaded=false;
+function loadPaper(){
+  if(paperLoaded)return; paperLoaded=true;
+  const box=document.getElementById('paperBox');
+  fetch('paper.pdf',{method:'HEAD'}).then(r=>{
+    if(r.ok){box.innerHTML='<iframe src="paper.pdf" title="原卷 PDF" style="width:100%;height:80vh;min-height:480px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>';}
+    else{box.innerHTML='<p>原卷 PDF 未上傳，暫時睇唔到原卷；逐題題目同解說照常喺「解說真題」。</p>';}
+  }).catch(()=>{box.innerHTML='<p>原卷 PDF 未上傳，暫時睇唔到原卷；逐題題目同解說照常喺「解說真題」。</p>';});
+}
+function chips(el,cur,fn){
+  el.innerHTML=DATA.map(d=>'<button data-n="'+d.n+'" class="'+(d.n===cur?'on':'')+'">第 '+d.n+' 題</button>').join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.n));
+}
+/* handwriting board (GitHub static: one board, submit -> OCR -> autofill -> grade) */
+const HW_KEY='huaxiahbei'+YEAR+'-hw';
+let hwStore={}; try{hwStore=JSON.parse(localStorage.getItem(HW_KEY)||'{}');}catch(e){hwStore={};}
+const hwMem={};
+let tessPromise=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(tessPromise)return tessPromise;
+  tessPromise=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=()=>window.Tesseract?res(window.Tesseract):rej(new Error('no Tesseract'));
+    sc.onerror=()=>{tessPromise=null;rej(new Error('cdn fail'));};
+    document.head.appendChild(sc);
+  });
+  return tessPromise;
+}
+function extractAnswer(text){
+  if(!text)return null;
+  const lines=String(text).split(/\n+/).map(l=>l.trim()).filter(l=>/\d/.test(l));
+  if(!lines.length)return null;
+  for(let i=lines.length-1;i>=0;i--){
+    let l=lines[i].replace(/O/g,'0').replace(/,/g,'.').replace(/\s+/g,'');
+    l=l.replace(/^.*?(?:答案|答)[:：]?/,'');
+    if(l.includes('='))l=l.split('=').pop();
+    const toks=l.match(/-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?[°%]?|√\d+(?:\.\d+)?/g);
+    if(toks&&toks.length)return toks[toks.length-1];
+  }
+  return null;
+}
+function hwHTML(p){
+  return '<div class="modeBtns"><button type="button" id="'+p+'ModeType" class="on">⌨️ 打字答</button>'+
+   '<button type="button" id="'+p+'ModeHw">✍️ 手寫板</button></div>'+
+   '<div class="hwBoard" id="'+p+'Board">'+
+   '<div class="hwTools"><button type="button" id="'+p+'Pen" class="on">✏️ 畫筆</button>'+
+   '<button type="button" id="'+p+'Erase">🧽 擦膠</button>'+
+   '<button type="button" id="'+p+'Undo">↩️ 復原</button>'+
+   '<button type="button" id="'+p+'Clear">🗑️ 清除</button>'+
+   '<button type="button" id="'+p+'SaveImg">💾 儲存手寫圖</button></div>'+
+   '<div class="hwLabel">✍️ 手寫板（寫步驟，最後一行寫答案，例如：答：24）</div>'+
+   '<canvas class="hwSteps" id="'+p+'Steps" width="1000" height="600"></canvas>'+
+   '<div class="hwOcr" id="'+p+'OcrMsg"></div>'+
+   '<p class="hwNote">寫完撳「提交答案」一次就得：會自動認最後答案、填入答案欄同批改。步驟會保留喺頁面，交答案後可以同解說對照；GitHub 版冇 AI 批步驟。</p>'+
+   '</div>';
+}
+function hwSave(id){
+  const st=hwMem[id]; if(!st||!st.canvas)return;
+  try{
+    const u=st.canvas.toDataURL('image/png');
+    if(u.length<450000)hwStore[id]=u; else delete hwStore[id];
+    const str=JSON.stringify(hwStore);
+    if(str.length<1800000)localStorage.setItem(HW_KEY,str);
+  }catch(e){/* quota: in-memory only */}
+}
+function initHw(p,id,inputId){
+  const board=document.getElementById(p+'Board');
+  const bType=document.getElementById(p+'ModeType'), bHw=document.getElementById(p+'ModeHw');
+  const canvas=document.getElementById(p+'Steps');
+  if(!hwMem[id])hwMem[id]={strokes:[],base:null,baseLoaded:false,dirty:true,lastOcr:null,ocrFailed:false};
+  const st=hwMem[id]; st.canvas=canvas;
+  const ctx=canvas.getContext('2d');
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    if(st.base)ctx.drawImage(st.base,0,0,canvas.width,canvas.height);
+    st.strokes.forEach(s=>{
+      ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';
+      ctx.strokeStyle='var(--navy)';ctx.lineWidth=s.w;ctx.beginPath();
+      s.pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);});
+      if(s.pts.length===1)ctx.lineTo(s.pts[0][0]+0.1,s.pts[0][1]+0.1);
+      ctx.stroke();
+    });
+    ctx.globalCompositeOperation='source-over';
+  }
+  st.redraw=redraw;
+  if(hwStore[id]&&!st.baseLoaded){
+    st.baseLoaded=true;
+    const img=new Image(); img.onload=()=>{st.base=img;redraw();}; img.src=hwStore[id];
+  } else redraw();
+  let drawing=false,cur=null,eraseMode=false;
+  function pos(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height];}
+  canvas.onpointerdown=e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;
+    cur={erase:eraseMode,w:eraseMode?36:5,pts:[pos(e)]};st.strokes.push(cur);st.dirty=true;st.ocrFailed=false;redraw();};
+  canvas.onpointermove=e=>{if(!drawing||!cur)return;e.preventDefault();cur.pts.push(pos(e));redraw();};
+  const end=()=>{if(!drawing)return;drawing=false;cur=null;hwSave(id);};
+  canvas.onpointerup=end; canvas.onpointercancel=end;
+  const penBtn=document.getElementById(p+'Pen'), erBtn=document.getElementById(p+'Erase');
+  penBtn.onclick=()=>{eraseMode=false;penBtn.classList.add('on');erBtn.classList.remove('on');};
+  erBtn.onclick=()=>{eraseMode=true;erBtn.classList.add('on');penBtn.classList.remove('on');};
+  document.getElementById(p+'Undo').onclick=()=>{st.strokes.pop();st.dirty=true;st.ocrFailed=false;redraw();hwSave(id);};
+  document.getElementById(p+'Clear').onclick=()=>{st.strokes=[];st.base=null;st.dirty=true;st.ocrFailed=false;st.lastOcr=null;redraw();hwSave(id);};
+  /* save handwriting image: PNG with header, share sheet on iOS, else download */
+  window['hwExport_'+p]=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">仲未寫嘢，唔使儲存。</span>';return null;}
+    const isQuiz=id.indexOf('quiz')===0;
+    const qn=parseInt(id.replace(/\D+/g,''),10)||0;
+    const label='華夏盃 '+YEAR+(isQuiz?' 小測':' 初賽')+' 第'+qn+'題 手寫步驟';
+    const filename='huaxiahbei-'+YEAR+(isQuiz?'-quiz':'')+'-q'+String(qn).padStart(2,'0')+'-handwriting.png';
+    const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height+64;
+    const x=out.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);
+    x.fillStyle='#0f2a52';x.font='700 34px "PingFang HK","Microsoft JhengHei",sans-serif';
+    x.textBaseline='middle';x.fillText(label,24,32);
+    x.strokeStyle='#cbd5e1';x.lineWidth=2;x.beginPath();x.moveTo(0,64);x.lineTo(out.width,64);x.stroke();
+    x.drawImage(canvas,0,64);
+    const dataUrl=out.toDataURL('image/png');
+    let blob=null;
+    try{blob=await new Promise(r=>out.toBlob?out.toBlob(r,'image/png'):r(null));}catch(e){blob=null;}
+    if(!blob){try{const bin=atob(dataUrl.split(',')[1]);const arr=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);blob=new Blob([arr],{type:'image/png'});}catch(e){blob=null;}}
+    let shared=false;
+    try{
+      if(blob&&navigator.share&&navigator.canShare){
+        const file=new File([blob],filename,{type:'image/png'});
+        if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:label});shared=true;}
+      }
+    }catch(e){if(e&&e.name==='AbortError')return {filename,dataUrl,shared:false,cancelled:true};}
+    if(!shared){
+      const a=document.createElement('a');a.href=dataUrl;a.download=filename;
+      document.body.appendChild(a);a.click();a.remove();
+    }
+    msg.innerHTML=shared?'手寫圖已開啟分享，可以儲存去相簿／檔案。':'手寫圖已儲存：'+filename;
+    return {filename,dataUrl,shared};
+  };
+  document.getElementById(p+'SaveImg').onclick=()=>{window['hwExport_'+p]();};
+  bType.onclick=()=>{board.classList.remove('on');bType.classList.add('on');bHw.classList.remove('on');};
+  bHw.onclick=()=>{board.classList.add('on');bHw.classList.add('on');bType.classList.remove('on');
+    loadTesseract().catch(()=>{});};
+  /* returns recognised answer string, or null; caller grades */
+  window['hwRecognize_'+p]=async()=>{
+    const msg=document.getElementById(p+'OcrMsg');
+    if(!st.strokes.length&&!st.base){msg.innerHTML='<span class="bad">手寫板未寫嘢喎，寫咗答案先提交，或者打字入答案。</span>';return null;}
+    msg.textContent='認緊手寫答案…（第一次要載入認字程式，等一陣）';
+    try{
+      const T=await loadTesseract();
+      const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      x.drawImage(canvas,0,0);
+      const img=x.getImageData(0,0,c.width,c.height),d=img.data;
+      for(let i=0;i<d.length;i+=4){const g=(d[i]+d[i+1]+d[i+2])/3;const v=g<160?0:255;d[i]=d[i+1]=d[i+2]=v;}
+      x.putImageData(img,0,0);
+      const worker=await T.createWorker('eng');
+      await worker.setParameters({tessedit_char_whitelist:'0123456789-. /=√°%xX',tessedit_pageseg_mode:'6'});
+      const {data}=await worker.recognize(c);
+      await worker.terminate();
+      const ans=extractAnswer(data.text);
+      if(!ans){st.ocrFailed=true;msg.innerHTML='<span class="bad">認唔到答案喎，請打字入答案欄再提交（最後一行寫大隻啲會易認啲）。</span>';
+        const inp=document.getElementById(inputId);inp.disabled=false;inp.readOnly=false;inp.focus();return null;}
+      st.lastOcr=ans;st.dirty=false;st.ocrFailed=false;
+      const inp2=document.getElementById(inputId);inp2.disabled=false;inp2.readOnly=false;inp2.value=ans;
+      msg.innerHTML='認到嘅答案：<strong>'+ans+'</strong>';
+      return ans;
+    }catch(e){
+      st.ocrFailed=true;
+      msg.innerHTML='<span class="bad">認字程式載入唔到（可能冇網絡），手寫板照用，答案請打字填。</span>';
+      const inp3=document.getElementById(inputId);inp3.disabled=false;inp3.readOnly=false;inp3.focus();return null;
+    }
+  };
+  window['hwActive_'+p]=()=>board.classList.contains('on');
+  /* OCR only when board changed since last recognition and the input was not
+     manually edited away from the last OCR-filled value. A typed correction
+     always wins and is graded as typed (never overwritten by re-OCR). */
+  window['hwShouldOcr_'+p]=()=>{
+    if(!board.classList.contains('on'))return false;
+    const v=document.getElementById(inputId).value.trim();
+    if(v&&v!==st.lastOcr)return false; /* manual edit / typed answer */
+    if(st.ocrFailed&&v)return false;
+    if(!v)return true; /* empty input: (re)recognise board */
+    if(!st.dirty&&st.lastOcr!=null)return false; /* already recognised, grade filled value */
+    return true;
+  };
+}
+/* original-paper figure (base64 embedded; quiz reuse only where shape unchanged) */
+function figHTML(d,isQuiz){
+  let h='';
+  if(d.fig&&(!isQuiz||d.quizFig)){
+    const cap=isQuiz?'原題附圖（圖形同原題一樣，比例未必跟新數字；撳圖放大）':(d.figNote?'撳圖放大':'原卷附圖（撳圖放大）');
+    h+='<figure class="qfig"><img src="'+d.fig+'" alt="第 '+d.n+' 題附圖" title="撳圖放大／縮細" onclick="this.classList.toggle(\'big\')"><figcaption>'+cap+'</figcaption></figure>';
+  }
+  if(d.figNote&&!isQuiz)h+='<div class="fignote">'+d.figNote+'</div>';
+  return h;
+}
+/* watch */
+let curWatch=1;
+function renderWatch(n){
+  curWatch=n; try{history.replaceState(null,'','#q'+n);}catch(e){} chips(document.getElementById('watchChips'),n,renderWatch);
+  const d=DATA[n-1];
+  document.getElementById('watchCard').innerHTML=
+   '<div class="pillrow"><span class="tech">奧數技巧：'+d.tech+'</span><span class="main-skill">主技巧：'+d.main+'</span>'+(d.badge||'')+'</div>'+
+   '<h2>第 '+d.n+' 題 · '+d.sec+'</h2><div class="qbox">'+d.qhtml+'</div>'+figHTML(d,false)+
+   '<p><strong>先試吓自己答：</strong></p>'+hwHTML('w')+'<input type="text" id="tryIn" placeholder="例如：12" autocomplete="off">'+
+   '<div><button class="btn" id="tryBtn">提交答案</button><button class="btn alt" id="dunnoBtn">未懂，睇解說</button></div>'+
+   '<div class="feedback" id="tryFb"></div>'+
+   '<div id="vidWrap"><video controls preload="metadata" playsinline src="'+d.video+'" onerror="vidMissing()"></video></div>'+
+   '<div><button class="btn alt" id="prevBtn">上一題</button><button class="btn" id="nextBtn">下一題</button>'+
+   '<label style="font-size:16px;margin:0 8px"><input type="checkbox" id="autoNext" checked> 播完自動下一題</label>'+
+   '<button class="btn alt" onclick="goQuiz('+d.n+')">去小測做呢題</button></div>'+
+   '<div class="card" style="background:#eff6ff;border-color:#93c5fd"><strong>技巧補充／同類題參考</strong>'+
+   (d.jiqiao?'<p>先睇技巧片：<a href="'+d.jiqiao+'">'+d.jiqiaoName+'</a>（通用概念，數字同呢題唔同）</p>':'')+
+   (d.same?'':'<p><a href="'+d.ref+'">'+d.refLabel+'</a></p>')+'</div>'+(d.same||'')+
+   '<div class="formula"><strong>要記嘅公式</strong><br>'+d.formulas.join('<br>')+'</div>'+
+   (d.tip?'<p><strong>易錯位：</strong>'+d.tip+'</p>':'');
+  const fb=document.getElementById('tryFb');
+  initHw('w','watch'+n,'tryIn');
+  document.getElementById('tryBtn').onclick=async()=>{
+    let v=document.getElementById('tryIn').value, rec='';
+    if(window.hwShouldOcr_w&&hwShouldOcr_w()){const a=await hwRecognize_w(); if(a==null)return; v=a; rec='認到嘅答案：'+a+'。';}
+    if(!String(v).trim()){fb.innerHTML='<span class="bad">未填答案喎，填咗先提交啦。</span>';return;}
+    const item={num:parseNum(d.answer),ans:d.answer};
+    const okTry=checkAnswer(v,item); recordAnswer(n,d.main,okTry,'real');
+    if(okTry){fb.innerHTML=rec+'<span class="ok">答啱喇！答案係 '+stack(d.answer)+'。而家睇片學埋個技巧啦。</span>';}
+    else{fb.innerHTML=rec+'<span class="bad">未啱喎。認錯咗可以改答案欄再提交。唔好灰心，睇完解說片再諗吓邊度出錯。</span>';}
+  };
+  document.getElementById('prevBtn').onclick=()=>renderWatch(Math.max(1,n-1));
+  document.getElementById('nextBtn').onclick=()=>renderWatch(Math.min(20,n+1));
+  const _v=document.querySelector('#watchCard video'); if(_v)_v.onended=()=>{const a=document.getElementById('autoNext'); if(a&&a.checked&&n<20)renderWatch(n+1);};
+  document.getElementById('dunnoBtn').onclick=()=>{fb.textContent='唔緊要，睇解說片慢慢學，片入面會講明用邊招。';const v=document.querySelector('#watchCard video'); if(v)v.play();};
+}
+/* skills */
+document.getElementById('skillCards').innerHTML='<h2>技巧地圖（主技巧）</h2><div class="card">'+[...new Set(DATA.map(d=>d.main))].map(m=>'<p><span class="main-skill">'+m+'</span> '+DATA.filter(d=>d.main===m).map(d=>'Q'+d.n).join('、')+'（'+DATA.filter(d=>d.main===m).length+' 題）</p>').join('')+'</div><h2>逐題技巧卡</h2>'+DATA.map(d=>
+ '<div class="card"><span class="tech">第 '+d.n+' 題 · '+d.tech+'</span><span class="main-skill">'+d.main+'</span>'+
+ '<div class="formula">'+d.formulas.join('<br>')+'</div>'+(d.tip?'<p><strong>易錯位：</strong>'+d.tip+'</p>':'')+
+ '<button class="btn alt" onclick="goWatch('+d.n+')">睇返解說片</button></div>').join('');
+function vidMissing(){const w=document.getElementById('vidWrap');if(w)w.innerHTML='<div class="card" style="text-align:center;padding:36px 18px;background:#fef9c3;border-color:#f97316"><strong>🎬 影片製作／上傳中</strong><br>呢題嘅解說片分批製作緊，上傳之後重新整理頁面就會播到。題目、技巧重點同小測照常可以用。等緊嗰陣，先睇下面嘅技巧片／同類題參考啦。</div>';}
+function goWatch(n){document.querySelector('nav button[data-tab=watch]').click();renderWatch(n);window.scrollTo(0,0);}
+/* quiz */
+let curQuiz=1, curItem=null;
+function genItem(d){
+  try{const f=new Function('R','pick','gcd','fr',d.quiz.genjs);return f(R,pick,gcd,fr);}
+  catch(e){return {q:d.quiz.q,ans:d.quiz.ans,num:d.quiz.num,steps:d.quiz.steps,hint:d.quiz.hint};}
+}
+function renderQuiz(n,fresh){
+  curQuiz=n; chips(document.getElementById('quizChips'),n,x=>renderQuiz(x,false));
+  const d=DATA[n-1];
+  curItem=fresh?genItem(d):{q:d.quiz.q,ans:d.quiz.ans,num:d.quiz.num,steps:d.quiz.steps,hint:d.quiz.hint};
+  document.getElementById('quizCard').innerHTML=
+   '<div><span class="tech">奧數技巧：'+d.tech+'</span><span class="main-skill">主技巧：'+d.main+'</span></div>'+
+   '<h2>小測第 '+d.n+' 題（改數練習）</h2><div class="qbox">'+stack(curItem.q)+'</div>'+figHTML(d,true)+
+   '<p><strong>先試吓自己答：</strong></p>'+hwHTML('q')+
+   '<input type="text" id="quizIn" placeholder="'+(d.quiz.placeholder||'例如：12')+'" autocomplete="off">'+
+   '<div><button class="btn" id="quizBtn">提交答案</button><button class="btn alt" id="hintBtn">提示</button>'+
+   '<button class="btn warn" id="againBtn">再出一題同類題</button><button class="btn alt" id="quizNextBtn">下一題</button></div>'+
+   '<p class="small">今次小測已答 '+Object.keys(store.session).length+'/20 題（做齊 20 題記錄一次自測）。</p>'+
+   '<div class="feedback" id="quizFb"></div><div class="steps" id="quizSteps"></div>';
+  const fb=document.getElementById('quizFb'), st=document.getElementById('quizSteps');
+  initHw('q','quiz'+n,'quizIn');
+  document.getElementById('hintBtn').onclick=()=>{fb.textContent='提示：'+curItem.hint;};
+  document.getElementById('againBtn').onclick=()=>renderQuiz(n,true);
+  document.getElementById('quizNextBtn').onclick=()=>renderQuiz(Math.min(20,n+1),false);
+  const itemSnap=curItem;
+  document.getElementById('quizBtn').onclick=async()=>{
+    let v=document.getElementById('quizIn').value, rec='';
+    if(window.hwShouldOcr_q&&hwShouldOcr_q()){const a=await hwRecognize_q(); if(a==null)return; v=a; rec='認到嘅答案：'+a+'。';}
+    if(!String(v).trim()){fb.innerHTML='<span class="bad">未填答案喎，填咗先提交啦。</span>';return;}
+    const ok=checkAnswer(v,itemSnap);
+    recordAnswer(n,d.main,ok,'quiz');
+    if(!(n in store.session))store.session[n]=ok;
+    save(); maybeSelfTest();
+    fb.innerHTML=rec+(ok?'<span class="ok">答啱喇！</span>':'<span class="bad">答錯咗（認錯咗可以改答案欄再提交），已經自動入咗錯題本。正確答案：'+stack(itemSnap.ans)+'</span>');
+    st.style.display='block'; st.innerHTML='<strong>解法：</strong>'+stack(itemSnap.steps);
+  };
+}
+function maybeSelfTest(){
+  if(Object.keys(store.session).length<20)return;
+  let marks=0; DATA.forEach(d=>{if(store.session[d.n])marks+=(d.n<=10?5:7);});
+  const grade=marks>=96?'一等（估計）':marks>=78?'二等（估計）':marks>=54?'三等（估計）':'未達三等估計線';
+  store.selftests.push({when:new Date().toLocaleString('zh-HK'),marks:marks,grade:grade});
+  store.session={}; save();
+  alert('完成全卷小測！得分 '+marks+'/120，預估獲獎級別：'+grade+'（估計，唔係官方結果）');
+}
+/* wrong book */
+function renderWrong(){
+  const el=document.getElementById('wrongList');
+  const items=DATA.filter(d=>store.wrong[d.n]&&!store.wrong[d.n].mastered);
+  const mastered=DATA.filter(d=>store.wrong[d.n]&&store.wrong[d.n].mastered);
+  el.innerHTML='<h2>錯題本</h2>'+(items.length?items.map(d=>
+    '<div class="card"><span class="tech">第 '+d.n+' 題 · '+d.tech+'</span>'+
+    '<p>連續答啱進度：'+(store.wrong[d.n].streak||0)+'/2（連續兩次啱先算掌握）</p>'+
+    '<button class="btn" onclick="goQuiz('+d.n+')">重練呢題</button>'+
+    '<button class="btn alt" onclick="goWatch('+d.n+')">睇返解說片</button></div>').join('')
+    :'<div class="card">錯題本係空嘅，繼續努力！</div>')+
+    (mastered.length?'<h3>已掌握</h3>'+mastered.map(d=>'<div class="card">第 '+d.n+' 題 · '+d.tech+' ✓ 已掌握</div>').join(''):'');
+}
+function goQuiz(n){document.querySelector('nav button[data-tab=quiz]').click();renderQuiz(n,true);window.scrollTo(0,0);}
+/* stats */
+function hxView(){try{return localStorage.getItem('omath-stats-view')==='q'?'q':'skill';}catch(e){return 'skill';}}
+function setHxView(v){try{localStorage.setItem('omath-stats-view',v);}catch(e){} renderStats();}
+function syncBannerHTML(){
+  const cfg=(typeof omathSyncConfig==='function')?omathSyncConfig():null;
+  const meta=(typeof omathSyncMeta==='function')?omathSyncMeta():{};
+  let txt,bg,bd;
+  if(!cfg){txt='⚠️ 未設定同步：成績只存喺呢部機，refresh 唔會唔見，但換機睇唔到。';bg='#fef9c3';bd='#f59e0b';}
+  else if(meta.lastError){txt='⚠️ 同步失敗：'+meta.lastError+'（成績照存本機）';bg='#fef2f2';bd='#ef4444';}
+  else if(meta.lastSync){txt='✅ 已同步去 Google Drive，上次同步：'+omathFmtDateTime(meta.lastSync);bg='#f0fdf4';bd='#16a34a';}
+  else{txt='☁️ 已設定同步，答完題會自動同步。';bg='#eff6ff';bd='#3b82f6';}
+  return '<div id="syncBanner" style="border:2px solid '+bd+';background:'+bg+';border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:700"><span id="syncBannerText">'+txt+'</span> <button class="btn alt" onclick="document.getElementById(\'omathScoresBar\').scrollIntoView({behavior:\'smooth\'})">去設定同步</button></div>';
+}
+function renderStats(){
+  const viewQ=hxView()==='q';
+  const mains=[...new Set(DATA.map(d=>d.main))];
+  let rows=mains.map(m=>{
+    const s=store.main[m]||{try:0,ok:0};
+    const rate=s.try?Math.round(s.ok/s.try*100):0;
+    const subs=DATA.filter(d=>d.main===m);
+    const allMastered=subs.every(d=>store.wrong[d.n]&&store.wrong[d.n].mastered);
+    const status=!s.try?'未練過':allMastered?'已掌握':rate>=80?'強項':rate>=50?'有機會錯':'要加強';
+    return '<tr><td>'+m+'</td><td>'+s.try+'</td><td>'+s.ok+'</td><td>'+(s.try?rate+'%':'—')+'</td><td>'+status+'</td></tr>';
+  }).join('');
+  const tests=store.selftests.length?store.selftests.map(t=>'<tr><td>'+t.when+'</td><td>'+t.marks+'/120</td><td>'+t.grade+'</td></tr>').join(''):'<tr><td colspan="3">未有全卷自測紀錄（做齊 20 題小測就會記錄；上面嘅即時估計唔使等做齊）</td></tr>';
+  /* 即時估計：真題（real）同小測（quiz）分開兩個估計，甲部5分／乙部7分；舊紀錄未分來源就用 perq.lastOk 計真題 */
+  let estDone=0,estMarks=0,estFull=0,quizDone=0,quizMarks=0,quizFull=0;
+  DATA.forEach(d=>{const q=store.perq[d.n];if(!q)return;const w=d.n<=10?5:7;
+    if(q.quiz&&q.quiz.att){quizDone++;quizFull+=w;if(q.quiz.lastOk)quizMarks+=w;}
+    const r=q.real&&q.real.att?q.real:(q.att&&q.lastOk!==null&&!q.quiz?q:null);
+    if(r){estDone++;estFull+=w;if(r.lastOk)estMarks+=w;}});
+  const gradeOf=p=>p>=96?'一等':p>=78?'二等':p>=54?'三等':'未達三等估計線';
+  const estBox=(title,done,marks,full,emptyTxt)=>{
+    if(!done)return '<div style="flex:1 1 260px;border:2px solid #f59e0b;background:#fef9c3;border-radius:14px;padding:12px 14px"><strong>'+title+'</strong><br>'+emptyTxt+'</div>';
+    const proj=Math.round(marks/full*120);
+    return '<div style="flex:1 1 260px;border:2px solid #16a34a;background:#f0fdf4;border-radius:14px;padding:12px 14px"><strong>'+title+'</strong><br>已做 '+done+'/20 題，現有分數 '+marks+'/'+full+'（按最後結果計，甲部每題 5 分、乙部每題 7 分）<br>推算全卷約 <strong>'+proj+'/120</strong> → 預估 <strong>'+gradeOf(proj)+'</strong>'+(done<20?'<br><span class="small">做得越多題，推算越準</span>':'')+'</div>';};
+  const estHTML='<div class="card"><strong>📊 即時預估獲獎級別（估計，唔係官方）</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">'
+    +estBox('📄 真題估計',estDone,estMarks,estFull,'未開始做真題，暫時未有估計。去「解說真題」交答案，呢度即刻推算。')
+    +estBox('✏️ 小測估計',quizDone,quizMarks,quizFull,'未做小測，暫時未有估計。去「小測」做改數練習，呢度即刻推算。')
+    +'</div></div>';
+  const qRows=DATA.map(d=>{const q=store.perq[d.n];const w=store.wrong[d.n];const mastered=(w&&w.mastered)||(q&&q.streak>=2);const st=mastered?'✅ 已掌握':q&&q.att?'練習中':'未開始';const last=q&&q.last?omathFmtDateTime(q.last).slice(5,16):'—';return '<tr><td>Q'+d.n+'</td><td>'+d.tech+'</td><td>'+d.main+'</td><td>'+(q?q.att:0)+'</td><td>'+(q?q.ok:0)+'</td><td>'+(q?(q.streak||0)+'/2':'—')+'</td><td>'+(q&&q.lastOk===true?'✅ 答啱':q&&q.lastOk===false?'❌ 答錯':'—')+'<br><span class="small">'+last+'</span></td><td>'+st+'</td></tr>';}).join('');
+  document.getElementById('statsBox').innerHTML=
+   '<h2>個人成績</h2>'+syncBannerHTML()+'<div class="modeBtns"><span style="font-weight:900;align-self:center">檢視方式：</span>'+
+   '<button class="'+(viewQ?'':'on')+'" onclick="setHxView(\'skill\')">按主技巧</button>'+
+   '<button class="'+(viewQ?'on':'')+'" onclick="setHxView(\'q\')">按題號</button></div>'+
+   (viewQ?'<table><tr><th>題號</th><th>技巧</th><th>主技巧</th><th>作答</th><th>答啱</th><th>連續答啱</th><th>上次結果／時間</th><th>狀態</th></tr>'+qRows+'</table>'
+         :'<table><tr><th>主技巧</th><th>作答</th><th>答啱</th><th>正確率</th><th>狀態</th></tr>'+rows+'</table>')+
+   estHTML+'<h3>自測紀錄</h3><table><tr><th>時間</th><th>分數</th><th>預估獲獎級別</th></tr>'+tests+'</table>'+
+   '<p class="small">預估獲獎級別（估計，唔係官方）：一等 ≥96、二等 78–95、三等 54–77（全卷 120 分）。</p>'+
+   '<div id="omathScoresBar">'+omathBarHTML()+'</div>';
+}
+/* ---- 個人成績：Google Drive 自動同步＋匯出/匯入（同大灣盃／華夏盃主頁同一套） ---- */
+function omathFmtDateTime(v){
+  if(!v) return '—';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const d=new Date(v); if(isNaN(d)) return '—';
+  const p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+  return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second;
+}
+
+const OMATH_SCORE_KEYS=['dawanbei-quiz-v1','dawanbei2022-quiz-v1','omath-stats-2023','omath-stats-2022','omath-selftests','dawanbei2026-mock-v1','huaxiahbei-mock-v1','huaxiahbei2025-v1','huaxiahbei2024-v1','huaxiahbei2022-v1'];
+function omathLastExport(){
+  try{ const m=JSON.parse(localStorage.getItem('omath-scores-meta')||'{}'); return m.lastExport||null; }catch(e){ return null; }
+}
+
+function omathBarHTML(){
+  const last=omathLastExport();
+  return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0">'
+    +'<button onclick="exportScores()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer">⬇ 匯出成績</button>'
+    +'<button onclick="document.getElementById(\'omathImportFile\').click()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#fff;color:#166534;font-weight:900;font-size:16px;cursor:pointer">⬆ 匯入成績</button>'
+    +'<input type="file" id="omathImportFile" accept=".json,application/json" style="display:none" onchange="importScores(this)">'
+    +'</div><p style="color:#64748b;font-size:14px;margin:4px 0 12px">成績平時存喺呢部裝置嘅瀏覽器入面。㩒「匯出成績」會下載一個 JSON 備份檔（包晒大灣盃、華夏盃各年份同模擬卷成績，可以自己存入 Google Drive）；換裝置或者清咗瀏覽器資料之後，用「匯入成績」揀返個檔就可以還原。'
+    +(last? '上次匯出：'+omathFmtDateTime(last)+'。' : '未匯出過，建議而家備份一次。')+'</p>' + omathSyncHTML();
+}
+function collectScores(){
+  const data={};
+  OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{ data[k]=JSON.parse(raw); }catch(e){ data[k]=raw; } } });
+  return {app:'omath-scores', version:1, exportedAt:new Date().toISOString(), data:data};
+}
+
+function exportScores(){
+  const payload=collectScores();
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  const name='omath-scores-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  try{ localStorage.setItem('omath-scores-meta', JSON.stringify({lastExport:payload.exportedAt})); }catch(e){}
+  if(typeof renderStats==='function') renderStats();
+  if(typeof renderAggregate==='function') renderAggregate();
+  const bar=document.getElementById('omathScoresBar'); if(bar) bar.innerHTML=omathBarHTML();
+}
+
+function mergeScores(cur, inc){
+  const out={};
+  const keys=new Set([].concat(Object.keys(cur||{}), Object.keys(inc||{})));
+  keys.forEach(k=>{
+    const a=(cur||{})[k], b=(inc||{})[k];
+    if(a===undefined){ out[k]=b; return; }
+    if(b===undefined){ out[k]=a; return; }
+    if(k.indexOf('omath-stats-')===0){
+      const m={}; new Set([].concat(Object.keys(a),Object.keys(b))).forEach(t=>{
+        const x=a[t]||{att:0,cor:0}, y=b[t]||{att:0,cor:0};
+        m[t]={att:Math.max(x.att||0,y.att||0), cor:Math.max(x.cor||0,y.cor||0)};
+        const last=[x.last,y.last].filter(Boolean).sort().pop(); if(last) m[t].last=last;
+      }); out[k]=m; return;
+    }
+    if(k==='omath-selftests'){
+      const seen={}, m=[];
+      [].concat(a,b).forEach(r=>{ const id=(r.time||'')+'|'+(r.label||'')+'|'+(r.marks); if(!seen[id]){seen[id]=1;m.push(r);} });
+      out[k]=m.sort((x,y)=>String(x.time).localeCompare(String(y.time))); return;
+    }
+    if(k.indexOf('mock-v1')>0){
+      const wrong={}; new Set([].concat(Object.keys(a.wrong||{}),Object.keys(b.wrong||{}))).forEach(n=>{
+        wrong[n]={streak:Math.max(((a.wrong||{})[n]||{}).streak||0, ((b.wrong||{})[n]||{}).streak||0)}; });
+      const mastered=[...new Set([].concat(a.mastered||[], b.mastered||[]))];
+      mastered.forEach(n=>{ delete wrong[n]; });
+      const seen={}, attempts=[];
+      [].concat(a.attempts||[], b.attempts||[]).forEach(r=>{ const id=(r.t||'')+'|'+r.score; if(!seen[id]){seen[id]=1;attempts.push(r);} });
+      out[k]={wrong:wrong, mastered:mastered, attempts:attempts.sort((x,y)=>String(x.t).localeCompare(String(y.t)))}; return;
+    }
+    if(k.indexOf('huaxiahbei20')===0){
+      const main={}; new Set([].concat(Object.keys(a.main||{}),Object.keys(b.main||{}))).forEach(t=>{
+        const x=(a.main||{})[t]||{}, y=(b.main||{})[t]||{};
+        main[t]={try:Math.max(x.try||0,y.try||0), ok:Math.max(x.ok||0,y.ok||0)}; });
+      const wrong={}; new Set([].concat(Object.keys(a.wrong||{}),Object.keys(b.wrong||{}))).forEach(n=>{
+        const x=(a.wrong||{})[n]||{}, y=(b.wrong||{})[n]||{};
+        wrong[n]={streak:Math.max(x.streak||0,y.streak||0), mastered:!!(x.mastered||y.mastered)}; });
+      const seen={}, tests=[]; [].concat(a.selftests||[],b.selftests||[]).forEach(r=>{
+        const id=(r.when||'')+'|'+r.marks; if(!seen[id]){seen[id]=1;tests.push(r);} });
+      const perq={}; new Set([].concat(Object.keys(a.perq||{}),Object.keys(b.perq||{}))).forEach(n=>{
+        const x=(a.perq||{})[n]||{}, y=(b.perq||{})[n]||{};
+        const later=(x.last||'')>=(y.last||'')?x:y;
+        const sub=k=>{const u=x[k]||{},v=y[k]||{};if(!u.att&&!v.att)return undefined;const l=(u.last||'')>=(v.last||'')?u:v;return {att:Math.max(u.att||0,v.att||0),ok:Math.max(u.ok||0,v.ok||0),lastOk:l.lastOk==null?null:!!l.lastOk,last:l.last||null};};
+        perq[n]={att:Math.max(x.att||0,y.att||0),ok:Math.max(x.ok||0,y.ok||0),streak:Math.max(x.streak||0,y.streak||0),lastOk:later.lastOk==null?null:!!later.lastOk,last:later.last||null,real:sub('real'),quiz:sub('quiz')}; });
+      out[k]={wrong:wrong, main:main, selftests:tests, session:Object.assign({},a.session||{},b.session||{}), perq:perq}; return;
+    }
+    if(k.indexOf('quiz-v1')>0){
+      const m={}; new Set([].concat(Object.keys(a),Object.keys(b))).forEach(n=>{
+        const x=a[n]||{}, y=b[n]||{};
+        const mastered=!!(x.mastered||y.mastered);
+        m[n]={streak:Math.max(x.streak||0,y.streak||0), mastered:mastered,
+              wrong: mastered? false : !!(x.wrong||y.wrong), tried:!!(x.tried||y.tried),
+              lastOk:(x.lastOk===true||y.lastOk===true)? true : (x.lastOk===false||y.lastOk===false? false : null)};
+      }); out[k]=m; return;
+    }
+    out[k]=a;
+  });
+  return out;
+}
+
+function importScores(input){
+  const file=input.files && input.files[0]; input.value='';
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(){
+    let payload;
+    try{ payload=JSON.parse(reader.result); }catch(e){ alert('匯入失敗：呢個檔案唔係有效嘅 JSON。'); return; }
+    if(!payload || payload.app!=='omath-scores' || !payload.data || typeof payload.data!=='object'){
+      alert('匯入失敗：呢個唔係 omath 成績備份檔（要「匯出成績」下載嗰個 JSON）。'); return; }
+    const inc={}; let count=0;
+    OMATH_SCORE_KEYS.forEach(k=>{ if(payload.data[k]!==undefined){ inc[k]=payload.data[k]; count++; } });
+    if(!count){ alert('匯入失敗：備份檔入面冇任何成績資料。'); return; }
+    const merge=confirm('備份檔有 '+count+' 組成績資料（匯出時間：'+(payload.exportedAt? omathFmtDateTime(payload.exportedAt):'不明')+'）。\n\n㩒「確定」＝合併（保留兩邊較好嘅紀錄，唔會唔見嘢）\n㩒「取消」＝下一步揀取代或者放棄');
+    let finalData;
+    if(merge){
+      const cur={}; OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{cur[k]=JSON.parse(raw);}catch(e){} } });
+      finalData=mergeScores(cur, inc);
+    }else{
+      if(!confirm('真係要用備份檔「取代」而家呢部裝置嘅全部成績？而家嘅紀錄會被覆蓋。')) return;
+      finalData=inc;
+    }
+    Object.keys(finalData).forEach(k=>localStorage.setItem(k, JSON.stringify(finalData[k])));
+    alert('匯入完成！已'+(merge?'合併':'取代')+' '+Object.keys(finalData).length+' 組成績資料，頁面會重新載入。');
+    location.reload();
+  };
+  reader.readAsText(file);
+}
+
+/* OMATH-SYNC-START — 自動同步（Google Apps Script + 你自己嘅 Drive） */
+function omathSyncConfig(){
+  try{ const c=JSON.parse(localStorage.getItem('omath-sync-config')||'null');
+    if(c && c.url && c.key) return c; }catch(e){}
+  return null;
+}
+function omathSyncMeta(){
+  try{ return JSON.parse(localStorage.getItem('omath-sync-meta')||'{}'); }catch(e){ return {}; }
+}
+function omathSyncSetMeta(m){
+  try{ localStorage.setItem('omath-sync-meta', JSON.stringify(m)); }catch(e){}
+}
+function omathEsc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function omathSyncStatusText(){
+  const cfg=omathSyncConfig(), meta=omathSyncMeta();
+  if(!cfg) return '未設定同步：跟 SETUP-同步設定.txt 部署好 Apps Script 之後，將 URL 同密碼貼入下面，手機同 PC 各設定一次，之後就會自動同步。';
+  if(meta.lastError) return '⚠️ 上次同步失敗（'+meta.lastError+'）。成績照舊存喺本機，唔會唔見；檢查網絡／URL／密碼之後㩒「立即同步」。';
+  if(meta.lastSync) return '✅ 已同步，上次同步：'+omathFmtDateTime(meta.lastSync)+'。開頁同答完題都會自動同步。';
+  return '已設定同步，㩒「立即同步」試一次。';
+}
+function omathSyncHTML(){
+  const cfg=omathSyncConfig()||{url:'',key:''};
+  const inp='style="flex:1;min-width:200px;padding:8px 12px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px"';
+  return '<div style="border:2px dashed #16a34a;border-radius:14px;padding:12px 14px;margin:10px 0;background:#f0fdf4">'
+    +'<div style="font-weight:900;font-size:17px;margin-bottom:6px">☁️ 設定同步（手機 ↔ PC 自動同步去你嘅 Google Drive）</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
+    +'<input id="omathSyncUrl" placeholder="Apps Script Web app URL（https://script.google.com/macros/s/…/exec）" value="'+omathEsc(cfg.url)+'" '+inp+'>'
+    +'<input id="omathSyncKey" type="password" placeholder="同步密碼（Code.gs 入面嘅 SECRET）" value="'+omathEsc(cfg.key)+'" '+inp+'>'
+    +'<button onclick="omathSyncSaveConfig()" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#fff;color:#166534;font-weight:900;font-size:16px;cursor:pointer">儲存設定</button>'
+    +'<button onclick="omathSyncNow(true)" style="padding:8px 18px;border-radius:999px;border:2px solid #16a34a;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer">立即同步</button>'
+    +'<button onclick="omathSyncClearConfig()" style="padding:8px 18px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;color:#64748b;font-weight:900;font-size:16px;cursor:pointer">清除設定</button>'
+    +'</div>'
+    +'<p id="omathSyncStatus" style="color:#475569;font-size:14px;margin:8px 0 0">'+omathSyncStatusText()+'</p>'
+    +'<p style="color:#475569;font-size:14px;margin:6px 0 0">同大灣盃／華夏盃主頁共用同一個設定：如果嗰邊已經設定過，呢頁會自動讀返，唔使再填；未設定就喺度填一次，成個 omath 網站都會記住。</p>'
+    +'<p style="color:#94a3b8;font-size:13px;margin:4px 0 0">URL＋密碼等於你成績嘅鎖匙，唔好公開分享。匯出／匯入按鈕保留做備份。</p>'
+    +'</div>';
+}
+function omathSyncRefreshUI(){
+  const el=(typeof document!=='undefined') && document.getElementById('omathSyncStatus');
+  if(el) el.textContent=omathSyncStatusText();
+  const bn=(typeof document!=='undefined') && document.getElementById('syncBanner');
+  if(bn && typeof syncBannerHTML==='function') bn.outerHTML=syncBannerHTML();
+}
+function omathSyncSaveConfig(){
+  const url=(document.getElementById('omathSyncUrl').value||'').trim();
+  const key=(document.getElementById('omathSyncKey').value||'').trim();
+  if(!url || !key){ alert('請填晒 Apps Script URL 同同步密碼。'); return; }
+  try{ localStorage.setItem('omath-sync-config', JSON.stringify({url:url, key:key})); }catch(e){}
+  omathSyncRefreshUI();
+  omathSyncNow(true);
+}
+function omathSyncClearConfig(){
+  if(!confirm('清除呢部裝置嘅同步設定？成績唔會唔見，只係唔再自動同步（大灣盃／主頁嗰邊都會一齊冇咗設定）。')) return;
+  try{ localStorage.removeItem('omath-sync-config'); }catch(e){}
+  renderStats();
+}
+let omathSyncBusy=false, omathSyncTimer=null, omathSyncApplying=false;
+function omathSyncSchedule(){
+  if(!omathSyncConfig()) return;
+  clearTimeout(omathSyncTimer);
+  omathSyncTimer=setTimeout(()=>omathSyncNow(false), 2500);
+}
+function omathSyncApplyData(data){
+  omathSyncApplying=true;
+  try{ OMATH_SCORE_KEYS.forEach(k=>{ if(data && data[k]!==undefined) localStorage.setItem(k, JSON.stringify(data[k])); }); }
+  finally{ omathSyncApplying=false; }
+}
+function omathSyncLocalData(){
+  const cur={};
+  OMATH_SCORE_KEYS.forEach(k=>{ const raw=localStorage.getItem(k); if(raw!==null){ try{cur[k]=JSON.parse(raw);}catch(e){} } });
+  return cur;
+}
+async function omathSyncNow(manual){
+  const cfg=omathSyncConfig();
+  if(!cfg){ if(manual) alert('未設定同步：請先貼入 Apps Script URL 同密碼，再㩒「儲存設定」。'); return false; }
+  if(omathSyncBusy) return false;
+  omathSyncBusy=true;
+  try{
+    const sep=cfg.url.indexOf('?')>=0 ? '&' : '?';
+    const getRes=await fetch(cfg.url+sep+'key='+encodeURIComponent(cfg.key), {method:'GET'});
+    if(!getRes.ok) throw new Error('下載失敗 HTTP '+getRes.status);
+    const got=await getRes.json();
+    if(!got.ok) throw new Error(got.error==='wrong key' ? '密碼唔啱' : ('伺服器錯誤：'+(got.error||'unknown')));
+    const remote=(got.payload && got.payload.data) || {};
+    const merged=mergeScores(omathSyncLocalData(), remote);
+    omathSyncApplyData(merged);
+    const payload={app:'omath-scores', version:1, exportedAt:new Date().toISOString(), data:merged};
+    const postRes=await fetch(cfg.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({key:cfg.key, payload:payload})});
+    if(!postRes.ok) throw new Error('上載失敗 HTTP '+postRes.status);
+    const posted=await postRes.json();
+    if(!posted.ok) throw new Error(posted.error==='wrong key' ? '密碼唔啱' : ('伺服器錯誤：'+(posted.error||'unknown')));
+    if(posted.payload && posted.payload.data) omathSyncApplyData(mergeScores(omathSyncLocalData(), posted.payload.data));
+    omathSyncSetMeta({lastSync:new Date().toISOString(), lastError:null});
+    try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); store.wrong=store.wrong||{};store.main=store.main||{};store.selftests=store.selftests||[];store.session=store.session||{};store.perq=store.perq||{}; }catch(e){}
+    renderStats(); renderWrong();
+    if(manual) alert('✅ 同步完成！手機同 PC 嘅成績已經合併。');
+    return true;
+  }catch(err){
+    const msg=(err && err.message) ? err.message : String(err);
+    omathSyncSetMeta({lastSync:omathSyncMeta().lastSync||null, lastError:msg});
+    omathSyncRefreshUI();
+    if(manual) alert('⚠️ 同步失敗：'+msg+'\n成績照舊存喺本機，唔會唔見。');
+    return false;
+  }finally{
+    omathSyncBusy=false;
+  }
+}
+/* 答完題／成績有變就自動同步：攔截成績 key 嘅寫入（debounce 2.5 秒） */
+(function(){
+  try{
+    const origSet=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){
+      origSet(k,v);
+      if(!omathSyncApplying && OMATH_SCORE_KEYS.indexOf(k)>=0) omathSyncSchedule();
+    };
+  }catch(e){}
+  /* 開頁自動同步一次（有設定先行，失敗唔影響做題） */
+  if(typeof window!=='undefined' && window.addEventListener){
+    window.addEventListener('load', ()=>setTimeout(()=>omathSyncNow(false), 800));
+  }
+})();
+/* OMATH-SYNC-END */
+renderWatch((function(){const m=location.hash.match(/#q(\d+)/);const n=m?+m[1]:1;return n>=1&&n<=20?n:1;})()); renderQuiz(1,false);
+</script>
+</body>
+</html>
